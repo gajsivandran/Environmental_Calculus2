@@ -224,10 +224,24 @@ A Riemann sum is how you estimate a continuous total from discrete data. The def
 
 Why are Riemann sums described as a *process* rather than a final answer?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Which one is the cooking, and which one is dinner?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The sum is how you get there. The integral is where you end up.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 A Riemann sum is a **method**: it builds a total from a finite number of rectangles, piece by piece. The definite integral is what that method gives you if you keep slicing finer forever. The sum is the recipe. The integral is the dish.
+
+</details>
+
+</details>
 
 </details>
 
@@ -236,10 +250,24 @@ A Riemann sum is a **method**: it builds a total from a finite number of rectang
 
 What does shrinking \(\Delta x\) represent conceptually in an environmental context?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What's \(\Delta x\) on a data logger?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Measuring more often, or in more places
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Better measurement resolution.** Sampling more often in time (every 5 minutes instead of every hour) or more densely in space (every meter instead of every kilometer). Your discrete data get closer to the continuous process.
+
+</details>
+
+</details>
 
 </details>
 
@@ -248,10 +276,24 @@ What does shrinking \(\Delta x\) represent conceptually in an environmental cont
 
 Why do left, right, and midpoint Riemann sums converge to the same value for smooth functions?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How different can three readings be if you take them a second apart?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+In a very thin slice, all three are reading almost the same rate.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 A smooth rate barely changes over a small enough interval. As \(\Delta x \to 0\), the left, right and midpoint values in each slice become essentially the same number, so all the sums land on the same total.
+
+</details>
+
+</details>
 
 </details>
 
@@ -260,10 +302,24 @@ A smooth rate barely changes over a small enough interval. As \(\Delta x \to 0\)
 
 What assumption about the system is made when using rectangles to approximate accumulation?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The top of a rectangle is flat.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The rate is constant across each slice.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 That the rate is roughly **constant** across each subinterval. Narrower rectangles make that more believable, which is why more of them gives a better answer.
+
+</details>
+
+</details>
 
 </details>
 
@@ -272,10 +328,24 @@ That the rate is roughly **constant** across each subinterval. Narrower rectangl
 
 How does a definite integral formalize the idea behind Riemann sums?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What happens to the sum if you never stop slicing?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It's the limit of the sums as the slices get infinitely thin.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 It's defined as the **limit of Riemann sums as the slice width goes to zero**. That's the exact total the sums were estimating, and it doesn't depend on how you partitioned or where you sampled.
+
+</details>
+
+</details>
 
 </details>
 
@@ -284,10 +354,24 @@ It's defined as the **limit of Riemann sums as the slice width goes to zero**. T
 
 In what sense is a Riemann sum an environmental modeling tool?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You have a reading every hour. What do you assume about the 59 minutes in between?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It turns separate readings into a total.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 It's how field data actually get used. Readings at set times (rainfall every 15 minutes, flow every hour) stand in for what happened between them, and you add up the pieces to get a total.
+
+</details>
+
+</details>
 
 </details>
 
@@ -296,10 +380,24 @@ It's how field data actually get used. Readings at set times (rainfall every 15 
 
 Why does the definite integral not depend on whether you sample with left, right, or midpoint?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How far apart are the left end and the right end of a very thin slice?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The whole slice has almost the same rate, so it doesn't matter where you read it.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 As the slices get thinner, every sample point in a slice is reading almost the *same* rate. Where you sample stops mattering, and all the methods converge.
+
+</details>
+
+</details>
 
 </details>
 
@@ -308,10 +406,24 @@ As the slices get thinner, every sample point in a slice is reading almost the *
 
 What conceptual role does the limit play in connecting Riemann sums to integrals?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What choices did you have to make to build your rectangles?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It takes away the choices and leaves one answer.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 The limit **gets rid of the arbitrary choices**: rectangle width, sample point, how you partitioned. What's left is the one total that every reasonable approximation is closing in on.
+
+</details>
+
+</details>
 
 </details>
 
@@ -467,10 +579,24 @@ In each case the integral tells you how much changed, in which direction, over w
 
 Why is a definite integral better interpreted as *accumulation* rather than *area*?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Can an area be negative? Can a bank balance go down?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Because it has units and a sign
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 A definite integral is the **total change built up from a rate**, with a sign and units. "Area" is a useful picture, since it's what you see on the graph. "Accumulation" is what it means physically: kilograms of carbon exchanged, liters of water passed, individuals added.
+
+</details>
+
+</details>
 
 </details>
 
@@ -479,10 +605,24 @@ A definite integral is the **total change built up from a rate**, with a sign an
 
 What does the sign of a definite integral tell you about a system?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Did the lake fill up or empty?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Which way it went overall
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 The **direction of the net change**. Positive: the quantity went up overall (water arrived, carbon was fixed). Negative: it went down (water evaporated, carbon was respired). Zero: gains and losses balanced.
+
+</details>
+
+</details>
 
 </details>
 
@@ -491,10 +631,24 @@ The **direction of the net change**. Positive: the quantity went up overall (wat
 
 Why does a zero net integral not imply that "nothing happened"?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
++80, then −80
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The ups and downs can cancel.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Zero means the positive and negative contributions canceled. **Big gains and losses can still be hiding in there.** A forest that fixed 80 kg C during the day and respired 80 kg C overnight has a net flux of zero, but a lot happened.
+
+</details>
+
+</details>
 
 </details>
 
@@ -503,10 +657,24 @@ Zero means the positive and negative contributions canceled. **Big gains and los
 
 How do units help verify the interpretation of a definite integral?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Multiply the rate's units by the variable's units.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+If the units aren't what you expected, something's wrong.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 The units of an integral are the rate's units times the variable's units. If they **don't match the quantity you think you're computing**, your setup is wrong. "mg C / m² / hr × hr = mg C / m²" makes sense. "mg C / m² × hr" doesn't, and that tells you to go back and check.
+
+</details>
+
+</details>
 
 </details>
 
@@ -515,10 +683,24 @@ The units of an integral are the rate's units times the variable's units. If the
 
 Why is the phrase "area under the curve" incomplete without the Riemann-sum perspective?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Where does each little bit of area come from?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+"Area" doesn't tell you that you're adding up rate times width.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 On its own, "area" sounds **purely geometric**. The Riemann sum shows where the area comes from: adding up **rate × width** pieces. That's why the answer has units and a sign, and why it stands for something real.
+
+</details>
+
+</details>
 
 </details>
 
@@ -545,6 +727,7 @@ F'(x) = f(x).
 \(F\) is called an **antiderivative** of \(f\).
 
 Examples:
+
 - If \(f(x) = x^2\), then \(F(x) = \tfrac{x^3}{3}\)
 - If \(f(x) = e^x\), then \(F(x) = e^x\)
 - If \(f(x) = \cos x\), then \(F(x) = \sin x\)
@@ -627,10 +810,24 @@ Every definite integral you evaluate follows the same three moves: **find an ant
 
 Why does integrating a constant rate reduce to "rate × duration"?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How many rectangles do you need if the top is already flat?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Every slice is the same, so it's one big rectangle.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 With a constant rate, every slice contributes the same amount. Adding them up is just rate × interval length. There's no variation to keep track of, so the integral collapses to the formula you learned in grade school.
+
+</details>
+
+</details>
 
 </details>
 
@@ -639,10 +836,24 @@ With a constant rate, every slice contributes the same amount. Adding them up is
 
 Why does the constant of integration not affect a definite integral?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Put \(+C\) in both terms and subtract.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It cancels.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 A definite integral measures **change between two points**. In \(F(b) - F(a)\), the same \(C\) appears in both terms and cancels, leaving just the change.
+
+</details>
+
+</details>
 
 </details>
 
@@ -651,10 +862,24 @@ A definite integral measures **change between two points**. In \(F(b) - F(a)\), 
 
 What does \(F(b) - F(a)\) represent conceptually?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+One odometer reading minus another
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+What was added between \(a\) and \(b\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 The **net change between \(a\) and \(b\)**, not the value at either point. \(F(a)\) is the running total at \(a\), \(F(b)\) is the running total at \(b\), and the difference is what accumulated *between* them.
+
+</details>
+
+</details>
 
 </details>
 
@@ -663,10 +888,24 @@ The **net change between \(a\) and \(b\)**, not the value at either point. \(F(a
 
 Why can definite integrals be trusted even when real environmental data come in discrete chunks?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What are your Riemann sums heading toward?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The integral is the target your data are aiming at.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Riemann sums show how discrete measurements approximate a continuous total. The definite integral is the **continuous benchmark** they're approaching. So even with data every 15 minutes, you know what you're estimating and how to make the estimate better.
+
+</details>
+
+</details>
 
 </details>
 
@@ -968,10 +1207,24 @@ That's rate × duration. It's also a good sanity check: if a rate is roughly con
 
 Why is linearity of the integral consistent with physical intuition?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Two taps running into one bath
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Two rates together give you two totals together.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Separate processes add up at every moment. If rain is adding water to a lake at one rate and groundwater at another, the lake gains the *sum*. Add the rates and you add their totals.
+
+</details>
+
+</details>
 
 </details>
 
@@ -980,10 +1233,24 @@ Separate processes add up at every moment. If rain is adding water to a lake at 
 
 What does the additivity property of integrals say about breaking an interval into pieces?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How much did you drink today? How much before lunch, and how much after?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Add up the pieces and you get the whole.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 The total over a long interval is the **sum of the totals over its pieces**. The volume past a gauge from 9 AM to 5 PM is what passed from 9 to noon plus what passed from noon to 5.
+
+</details>
+
+</details>
 
 </details>
 
@@ -992,10 +1259,24 @@ The total over a long interval is the **sum of the totals over its pieces**. The
 
 Why does reversing the limits of integration change the sign of the integral?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Play the film backwards. What does a filling bath look like?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+You're undoing the change.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Swapping the limits **runs the accumulation backward**. Instead of "how much built up going forward?" you're asking "how much would undo that going back?" Same size, opposite sign.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1224,10 +1505,24 @@ In plain language: if you know the rate at every moment, you can build the total
 
 What conceptual role does the accumulation function \(A(x)\) play?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Think of the odometer in a car. It doesn't stop at one number.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It's the running total.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 It's the **running total from a fixed start up to wherever you stop**. Instead of one number for the whole interval, \(A(x)\) answers "how much had built up by time \(x\)?" for every \(x\).
+
+</details>
+
+</details>
 
 </details>
 
@@ -1236,10 +1531,24 @@ It's the **running total from a fixed start up to wherever you stop**. Instead o
 
 According to the Fundamental Theorem of Calculus (Part I), why is \(A'(x) = f(x)\) reasonable?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Water runs into a tank at 5 liters per minute. How fast is the amount in the tank going up?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The total grows at whatever the rate is right now.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Step forward a little, by \(\Delta x\), and the total grows by about \(f(x)\,\Delta x\). Divide by \(\Delta x\): the **rate the total is growing equals the original rate**.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1248,10 +1557,24 @@ Step forward a little, by \(\Delta x\), and the total grows by about \(f(x)\,\De
 
 Why are differentiation and integration considered inverse processes?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Speed to distance. Distance back to speed.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Each one undoes the other.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Integration **builds a total from a rate**. Differentiation **gets the rate back from the total**. Each undoes the other, like multiplying and dividing by the same number.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1260,10 +1583,24 @@ Integration **builds a total from a rate**. Differentiation **gets the rate back
 
 How does the Fundamental Theorem of Calculus unify the main ideas of calculus?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What does a derivative tell you? What does an integral tell you?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It connects rates with totals.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 It shows that **rates and accumulation** are two views of the same process. The derivative looks at one instant. The integral adds the instants back up into a total.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1272,10 +1609,24 @@ It shows that **rates and accumulation** are two views of the same process. The 
 
 How does understanding Riemann sums prevent misuse of the Fundamental Theorem of Calculus?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What are you adding up?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+You remember that the answer is an amount of something.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 It keeps you clear that **a definite integral is an amount**, with units and a sign. The FTC is a fast way to compute it, but the thing itself is defined by adding up pieces.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1797,10 +2148,24 @@ It's tempting to treat \(F(b) - F(a)\) as a recipe and stop thinking. That's how
 
 Why do antiderivatives differ by a constant?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Slide a curve straight up. Did any of the slopes change?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Moving a curve up or down doesn't change its slope.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Adding a constant **slides a function up or down without changing its slope**. The derivative only cares about slope, so all the shifted copies have the same derivative, and they're all antiderivatives of the same rate.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1809,10 +2174,24 @@ Adding a constant **slides a function up or down without changing its slope**. T
 
 Why is treating the Fundamental Theorem of Calculus as "plug-and-chug" dangerous?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You get \(-40\). Is it wrong?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+You can get a number and have no idea what it means.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Without the meaning, it's easy to **misread the sign, the units or what the number is**. A negative integral isn't a mistake. It tells you something. If you can't see what's accumulating, you'll misread the answer.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1821,10 +2200,24 @@ Without the meaning, it's easy to **misread the sign, the units or what the numb
 
 Why is it misleading to think of Riemann sums and definite integrals as separate formulas?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+One is the limit of the other.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+They're the same idea. One is finished and the other isn't.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 They're the **same idea at different stages**. The Riemann sum shows how the total is built. The definite integral is the limit it builds toward. Treat them as separate and you miss that the FTC is just a fast way to get that limit.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1833,10 +2226,24 @@ They're the **same idea at different stages**. The Riemann sum shows how the tot
 
 How does refining a Riemann sum connect to the idea of "perfect measurement"?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What if your gauge never stopped recording?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+More slices is like measuring more often, until nothing is missed.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Refining the sum is like **measuring more and more often**. The definite integral is the total with nothing missed: what your gauge would report if it sampled continuously.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1845,10 +2252,24 @@ Refining the sum is like **measuring more and more often**. The definite integra
 
 What is gained conceptually by teaching Riemann sums before antiderivatives?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Would you rather know what a thing is, or just how to work the calculator?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+You know what the answer means before you learn the quick way to get it.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 You learn *what an integral is* before you learn the shortcut. Antiderivatives then show up as a **way to compute it**, not as what it means. That stops the integral turning into "whatever \(F(b) - F(a)\) spits out."
+
+</details>
+
+</details>
 
 </details>
 
@@ -1878,8 +2299,18 @@ Evaluate the definite integral:
 \]
 using linearity.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Two easy integrals are better than one hard one.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+16
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Split using linearity:
 \[
@@ -1901,6 +2332,11 @@ Add:
 \[
 \boxed{16}
 \]
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -1911,8 +2347,18 @@ Evaluate:
 \int_1^3 5e^x\,dx.
 \]
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The 5 can wait outside.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(5(e^3 - e) \approx 86.8\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Factor out the constant:
 \[
@@ -1932,6 +2378,11 @@ Evaluate:
 \[
 \boxed{5(e^3 - e)}
 \]
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -1942,8 +2393,18 @@ Evaluate:
 \int_{-1}^1 (2x - 3)\,dx.
 \]
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Watch your signs at \(x = -1\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(-6\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Antiderivative:
 \[
@@ -1958,6 +2419,11 @@ Evaluate:
 \[
 \boxed{-6}
 \]
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -1968,8 +2434,18 @@ Evaluate:
 \int_0^1 (6x^3 - 4x + 2)\,dx.
 \]
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+One term at a time
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{3}{2}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Apply linearity:
 \[
@@ -1984,6 +2460,11 @@ Compute:
 \[
 \boxed{\tfrac{3}{2}}
 \]
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -2001,8 +2482,18 @@ Find:
 \int_0^9 f(x)\,dx.
 \]
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You don't need to know \(f\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+2
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 By additivity:
 \[
@@ -2012,6 +2503,11 @@ By additivity:
 \[
 \boxed{2}
 \]
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -2022,8 +2518,18 @@ Evaluate:
 \int_{-2}^2 3x^2\,dx.
 \]
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What's \((-2)^3\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+16
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Antiderivative:
 \[
@@ -2038,6 +2544,11 @@ Evaluate:
 \[
 \boxed{16}
 \]
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -2048,8 +2559,18 @@ Evaluate:
 \int_0^{\pi} (4\sin x + 2)\,dx.
 \]
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The antiderivative of \(\sin x\) is \(-\cos x\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(8 + 2\pi \approx 14.3\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Split:
 \[
@@ -2064,6 +2585,11 @@ Compute:
 \[
 \boxed{8 + 2\pi}
 \]
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -2074,8 +2600,18 @@ Evaluate:
 \int_1^2 (3x^2 - e^x)\,dx.
 \]
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(e^x\) is its own antiderivative.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(7 + e - e^2 \approx 2.33\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Antiderivative:
 \[
@@ -2090,6 +2626,11 @@ Evaluate:
 \[
 \boxed{7 + e - e^2}
 \]
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -2101,8 +2642,18 @@ Evaluate:
 \]
 by splitting the interval at \(x = 0\).
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Do \(-1\) to 0 first, then 0 to 3.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+4
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Split:
 \[
@@ -2122,6 +2673,11 @@ Compute:
 \[
 \boxed{4}
 \]
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -2132,8 +2688,18 @@ Evaluate:
 \int_0^2 (5 - 3x)\,dx.
 \]
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(3x\) turns into \(\frac{3}{2}x^2\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+4
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Antiderivative:
 \[
@@ -2148,6 +2714,11 @@ Evaluate:
 \[
 \boxed{4}
 \]
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -2166,14 +2737,29 @@ Find
 \]
 and interpret the result.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Add the pieces, sign and all.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+7, a net gain
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 By additivity,
 \[
 \int_0^7 f(x)\,dx = 10 + (-3) = 7.
 \]
 There was a net gain of 7 units over the whole interval, even though the quantity was falling for part of it (from 4 to 7).
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -2188,8 +2774,18 @@ measured in **kg/day**, where \(t\) is time in days.
 
 Find the **net nutrient input** between \(t = 2\) days and \(t = 5\) days.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You have kg/day and you want kg.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+42 kg
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Step 1: Identify an antiderivative**
 
@@ -2214,6 +2810,18 @@ F(5) - F(2) = 50 - 8 = 42
 
 **Interpretation:**  
 The wetland received a **net input of 42 kg of nutrients** over this time interval.
+
+```{r p12-nutrients, fig.cap="The area from day 2 to day 5 is 42 kg.", fig.alt="Straight line rising from the origin with the area between day 2 and day 5 shaded.", echo=FALSE, fig.height=4}
+f <- function(x) 4*x + 0*x
+z <- seq(2, 5, length.out = 600); plot(NA, xlim = c(0, 6), ylim = range(0, f(seq(0, 6, length.out = 600))), xlab = "Time (days)", ylab = "Nutrient rate (kg/day)")
+polygon(c(2, z, 5), c(0, pmax(f(z), 0), 0), col = "#1a5e3a44", border = NA); polygon(c(2, z, 5), c(0, pmin(f(z), 0), 0), col = "#9a282044", border = NA)
+abline(h = 0, col = "gray40"); curve(f, 0, 6, n = 600, lwd = 3, col = "#1a4b8c", add = TRUE)
+```
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -2227,8 +2835,18 @@ measured in **kg/hr**, where \(t\) is time in hours.
 
 Find the **net carbon released** between \(t = 0\) and \(t = 2\).
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(e^0\) isn't zero.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(6e^2 - 6 \approx 38.3\) kg
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Step 1: Identify an antiderivative**
 
@@ -2248,11 +2866,23 @@ F(0) = 6e^0 = 6
 **Step 3: Subtract**
 
 \[
-6e^2 - 6
+6e^2 - 6 \approx 38.3 \text{ kg}
 \]
 
 **Interpretation:**  
-This represents the **net carbon released** over the two-hour period, measured in kilograms.
+The soil released about **38.3 kg of carbon** over the two hours.
+
+```{r p13-soil, fig.cap="Most of the 38 kg comes out in the second hour.", fig.alt="Curve rising from 6 to about 44 kilograms per hour over two hours with the area underneath shaded.", echo=FALSE, fig.height=4}
+f <- function(x) 6*exp(x) + 0*x
+z <- seq(0, 2, length.out = 600); plot(NA, xlim = c(0, 2), ylim = range(0, f(seq(0, 2, length.out = 600))), xlab = "Time (hr)", ylab = "Carbon release (kg/hr)")
+polygon(c(0, z, 2), c(0, pmax(f(z), 0), 0), col = "#1a5e3a44", border = NA); polygon(c(0, z, 2), c(0, pmin(f(z), 0), 0), col = "#9a282044", border = NA)
+abline(h = 0, col = "gray40"); curve(f, 0, 2, n = 600, lwd = 3, col = "#1a4b8c", add = TRUE)
+```
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -2266,8 +2896,18 @@ measured in **liters/day**, where \(t\) is time in days.
 
 Find the **net change in stored water** from \(t = 1\) to \(t = 4\).
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Use the Power Rule backwards, then be careful subtracting a negative.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A gain of 9 liters
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Step 1: Identify an antiderivative**
 
@@ -2292,6 +2932,18 @@ F(4) - F(1) = \tfrac{16}{3} - \left(-\tfrac{11}{3}\right) = 9
 
 **Interpretation:**  
 The plot **gained 9 liters** on net. It was losing water until day 2 (where \(f(t) < 0\)) and gaining after.
+
+```{r p14-water, fig.cap="A small loss in red, then a bigger gain in green.", fig.alt="Parabola that is below the axis from day 1 to day 2, shaded red, and above it from day 2 to day 4, shaded green.", echo=FALSE, fig.height=4}
+f <- function(x) x^2 - 4 + 0*x
+z <- seq(1, 4, length.out = 600); plot(NA, xlim = c(1, 4), ylim = range(0, f(seq(1, 4, length.out = 600))), xlab = "Time (days)", ylab = "Rate (liters/day)")
+polygon(c(1, z, 4), c(0, pmax(f(z), 0), 0), col = "#1a5e3a44", border = NA); polygon(c(1, z, 4), c(0, pmin(f(z), 0), 0), col = "#9a282044", border = NA)
+abline(h = 0, col = "gray40"); curve(f, 1, 4, n = 600, lwd = 3, col = "#1a4b8c", add = TRUE)
+```
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -2305,8 +2957,18 @@ measured in **J/s**, where \(t\) is time in seconds.
 
 Find the **net energy transferred** from \(t = 0\) to \(t = \pi\).
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(\cos \pi = -1\)
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+10 J
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Step 1: Identify an antiderivative**
 
@@ -2331,6 +2993,18 @@ F(0) = -5(1) = -5
 
 **Interpretation:**  
 A net **10 joules** were transferred. The rate is never negative on \([0, \pi]\), so the net and total are the same here.
+
+```{r p15-energy, fig.cap="One hump of a sine curve. The area is 10 J.", fig.alt="One arch of a sine curve from 0 to pi with the area under it shaded.", echo=FALSE, fig.height=4}
+f <- function(x) 5*sin(x) + 0*x
+z <- seq(0, pi, length.out = 600); plot(NA, xlim = c(0, pi), ylim = range(0, f(seq(0, pi, length.out = 600))), xlab = "Time (s)", ylab = "Energy rate (J/s)")
+polygon(c(0, z, pi), c(0, pmax(f(z), 0), 0), col = "#1a5e3a44", border = NA); polygon(c(0, z, pi), c(0, pmin(f(z), 0), 0), col = "#9a282044", border = NA)
+abline(h = 0, col = "gray40"); curve(f, 0, pi, n = 600, lwd = 3, col = "#1a4b8c", add = TRUE)
+```
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -2344,8 +3018,18 @@ measured in **individuals/year**, where \(t\) is time in years.
 
 Find the **net population change** between \(t = 1\) and \(t = 4\).
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Find \(F(4) - F(1)\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+13.5 individuals
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Step 1: Identify an antiderivative**
 
@@ -2370,6 +3054,18 @@ F(1) = 12 - 1.5 = 10.5
 
 **Interpretation:**  
 The population increased by **13.5 individuals**. In reality that's 13 or 14 animals. The model is continuous, so the answer doesn't have to be a whole number.
+
+```{r p16-pop, fig.cap="The growth rate falls to zero at year 4. The triangle is 13.5 individuals.", fig.alt="Falling straight line that reaches zero at year 4, with the triangle between year 1 and year 4 shaded.", echo=FALSE, fig.height=4}
+f <- function(x) 12 - 3*x + 0*x
+z <- seq(1, 4, length.out = 600); plot(NA, xlim = c(0, 5), ylim = range(0, f(seq(0, 5, length.out = 600))), xlab = "Time (years)", ylab = "Growth rate (individuals/year)")
+polygon(c(1, z, 4), c(0, pmax(f(z), 0), 0), col = "#1a5e3a44", border = NA); polygon(c(1, z, 4), c(0, pmin(f(z), 0), 0), col = "#9a282044", border = NA)
+abline(h = 0, col = "gray40"); curve(f, 0, 5, n = 600, lwd = 3, col = "#1a4b8c", add = TRUE)
+```
+
+</details>
+
+</details>
+
 </details>
 
 
@@ -2383,8 +3079,18 @@ Q(t) = 3t^2 \quad \text{(L/min)},
 \]
 where \(t\) is minutes after the sensor started recording. Use the Fundamental Theorem of Calculus to find the **total volume of water** that ran through the downspout between \(t = 1\) and \(t = 4\) minutes.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What do you differentiate to get \(3t^2\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+63 L
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 The total volume is
 \[
@@ -2402,6 +3108,10 @@ An antiderivative of \(3t^2\) is \(t^3\), so
 
 </details>
 
+</details>
+
+</details>
+
 ---
 
 ### Problem 18: Net Carbon Exchange Over a Morning {-}
@@ -2412,8 +3122,18 @@ f(t) = t^2 - 1 \quad \text{(g C / m}^2\text{ / hr)},
 \]
 with \(t\) measured in hours after dawn. Compute the **net carbon exchange** between \(t = 0\) and \(t = 3\) hours, and interpret the sign.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+When is \(t^2 - 1\) negative?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(+6\) g C/m², so it's a sink
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Net carbon exchange:
 \[
@@ -2429,6 +3149,17 @@ Net carbon exchange:
 \boxed{+6 \text{ g C / m}^2\text{ (net uptake)}.}
 \]
 
+```{r p18-carbon, fig.cap="A source for the first hour and a sink after that.", fig.alt="Parabola that is below the axis for the first hour, shaded red, and above it until hour 3, shaded green.", echo=FALSE, fig.height=4}
+f <- function(x) x^2 - 1 + 0*x
+z <- seq(0, 3, length.out = 600); plot(NA, xlim = c(0, 3), ylim = range(0, f(seq(0, 3, length.out = 600))), xlab = "Hours after dawn", ylab = "Carbon exchange (g C per square meter per hr)")
+polygon(c(0, z, 3), c(0, pmax(f(z), 0), 0), col = "#1a5e3a44", border = NA); polygon(c(0, z, 3), c(0, pmin(f(z), 0), 0), col = "#9a282044", border = NA)
+abline(h = 0, col = "gray40"); curve(f, 0, 3, n = 600, lwd = 3, col = "#1a4b8c", add = TRUE)
+```
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -2441,8 +3172,18 @@ L(t) = 4t \quad \text{(mg / s)},
 \]
 with \(t\) measured in seconds since the start of monitoring. Find the **total mass of contaminant** delivered to the lake between \(t = 0\) and \(t = 60\) seconds.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You'll get milligrams. How many are in a gram?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+7.2 g
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Total mass:
 \[
@@ -2461,6 +3202,10 @@ This is the kind of calculation a regulator uses to turn a sensor record into on
 
 </details>
 
+</details>
+
+</details>
+
 ---
 
 ### Problem 20: Net Population Change with a Rate That Rises and Falls {-}
@@ -2471,8 +3216,18 @@ N'(t) = 6t - t^2 \quad \text{(fish/day)},
 \]
 where \(t\) is days from the start of monitoring. Compute the **net change in population** between \(t = 0\) and \(t = 6\) days, and describe what the rate function says happens within that window.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Factor the rate: \(t(6-t)\). Is it ever negative on this interval?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+36 fish
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Net change:
 \[
@@ -2487,5 +3242,16 @@ Net change:
 \[
 \boxed{+36 \text{ fish (net gain over the six-day window)}.}
 \]
+
+```{r p20-salmon, fig.cap="The rate peaks on day 3 and is never negative.", fig.alt="Upside-down parabola from 0 at day 0 to 9 at day 3 and back to 0 at day 6, with the area shaded green.", echo=FALSE, fig.height=4}
+f <- function(x) 6*x - x^2 + 0*x
+z <- seq(0, 6, length.out = 600); plot(NA, xlim = c(0, 6), ylim = range(0, f(seq(0, 6, length.out = 600))), xlab = "Time (days)", ylab = "Net change (fish/day)")
+polygon(c(0, z, 6), c(0, pmax(f(z), 0), 0), col = "#1a5e3a44", border = NA); polygon(c(0, z, 6), c(0, pmin(f(z), 0), 0), col = "#9a282044", border = NA)
+abline(h = 0, col = "gray40"); curve(f, 0, 6, n = 600, lwd = 3, col = "#1a4b8c", add = TRUE)
+```
+
+</details>
+
+</details>
 
 </details>

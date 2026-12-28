@@ -1,6 +1,6 @@
 # Introduction to Calculus II
 
-Snow on the Cascades melts at a rate of a few millimeters a day in April and a lot faster in June. The melt rate matters, but it isn't what water reource managers plan around. They plan around the total: how much water will come off the mountains this year, and when.
+Snow on the Cascades melts at a rate of a few millimeters a day in April and a lot faster in June. The melt rate matters, but it isn't what water resource managers plan around. They plan around the total: how much water will come off the mountains this year, and when.
 
 That's the shift in this course. In Calculus I you asked how fast something is changing. In Calculus II you ask how much has built up.
 
@@ -101,37 +101,93 @@ For each question below, decide whether the quantity is a **rate of change** (de
 
 **1. A weather station reports that rain is currently falling at 8 mm/hour. Is this a rate or an accumulation?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Look at the units. Is there a "per" in there?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A rate
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 A **rate**. It tells you how fast water is arriving *right now*, in mm per hour.
 
 </details>
 
+</details>
+
+</details>
+
 **2. A storm has produced 42 mm of rain over the past 6 hours. Is this a rate or an accumulation?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Look at the units again.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+An accumulation
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 An **accumulation**. It's the *total* rain that has piled up over a period of time.
 
 </details>
 
+</details>
+
+</details>
+
 **3. A salmon counting station records that fish are passing at 120 fish per day during the peak of the run. Is this a rate or an accumulation?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Fish *per day*
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A rate
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 A **rate**. Fish per day is a rate, no matter how many days the run lasts.
 
 </details>
 
+</details>
+
+</details>
+
 **4. Over the whole season, 38,000 salmon passed the counting station. Is this a rate or an accumulation?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Is there a "per" anywhere?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+An accumulation
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 An **accumulation**. The seasonal total is what you get by adding up the daily counts: an integral of the rate over the season.
+
+</details>
+
+</details>
 
 </details>
 
@@ -156,7 +212,7 @@ The thing that trips people up in 292 usually isn't the calculus. It's the algeb
 
 ### Accumulation
 
-Most environmental processes happen gradually. Rain builds up drop by drop. A stream carries nutrients continuously. A forest takes up carbon all day as the light changes. The total is the sum of a many small contributions.
+Most environmental processes happen gradually. Rain builds up drop by drop. A stream carries nutrients continuously. A forest takes up carbon all day as the light changes. The total is the sum of many small contributions.
 
 Integrals are how you add those up when the rate changes over time, space or depth. In environmental science the total is often the number that matters most. A single reading tells you about one moment.
 
@@ -172,19 +228,47 @@ For each of the following, ask yourself: *am I being told a rate, or a total?*
 
 **1. A research vessel logs that sea-surface heat flux into the mixed layer was 180 W/m² yesterday at noon. To find the total energy that entered a 1 m² patch of ocean over a 24-hour period, what kind of operation do you need to do?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You have a rate, and you want a total.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Integrate the heat flux over the 24 hours.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 You need to **accumulate (integrate)** the heat flux over the 24 hours. The flux is a rate (W/m² = J/s/m²), and adding it up over time gives total energy (J/m²). You could only multiply 180 × 24 × 3600 if the flux were constant, and it isn't: sunlight changes through the day.
 
 </details>
 
+</details>
+
+</details>
+
 **2. A pollutant enters a lake from a single inflow stream. You have continuous measurements of the inflow rate (m³/s) and the pollutant concentration (mg/L) every minute. To compute the total mass of pollutant delivered to the lake over a week, what are you doing conceptually?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How much mass comes in during one minute? Now you have a week of minutes.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Adding up a lot of small masses
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 You're **adding up a lot of small contributions**. Each minute, the rate that mass enters is roughly (concentration) × (flow rate). Multiply that by the length of the interval to get a small mass, then add up all the small masses over the week. That's the structure of an integral.
+
+</details>
+
+</details>
 
 </details>
 
@@ -218,19 +302,47 @@ A field crew measures soil respiration (the rate at which microbes release CO₂
 
 **1. To get the total carbon released over the 24-hour period, what do they do with \(R(t)\) conceptually?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(R(t)\) is a rate. They want a total.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+They integrate it.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 They **integrate** \(R(t)\) over the 24 hours. Each small time slice \(\Delta t\) contributes roughly \(R(t)\,\Delta t\) grams of carbon per square meter. Adding up all those slices, in the limit as they get very small, gives the total release.
 
 </details>
 
+</details>
+
+</details>
+
 **2. Suppose instead they have a function \(C(t)\) that tells them the total carbon released *up to* time \(t\). What does \(C'(t)\) represent?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(C\) is a total. What do you get when you differentiate a total?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The rate of carbon release, \(R(t)\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \(C'(t)\) is the **rate of carbon release at time \(t\)**, which is exactly \(R(t)\). That's the Fundamental Theorem of Calculus: differentiate the accumulation and you get the rate back.
+
+</details>
+
+</details>
 
 </details>
 
@@ -254,28 +366,70 @@ Which of these statements describe a *differential equation*, meaning they expre
 
 **1. "The size of a fish population at year 10 is 4,200 individuals."**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Does it say anything about change?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+No
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Not a differential equation.** It's a snapshot of the population at one point in time. There's no rate of change in it.
 
 </details>
 
+</details>
+
+</details>
+
 **2. "A pollutant decays at a rate proportional to the amount currently present."**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+"At a rate" is your first clue. What does the rate depend on?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Yes
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Yes. This is a differential equation in words.** Mathematically: \(\dfrac{dC}{dt} = -kC\), where \(C\) is the concentration. The rate \(\dfrac{dC}{dt}\) depends on the current amount \(C\).
 
 </details>
 
+</details>
+
+</details>
+
 **3. "The temperature of a small pond changes at a rate proportional to the difference between the pond temperature and the surrounding air temperature."**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What does the rate depend on?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Yes. It's Newton's Law of Cooling.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Yes.** This is Newton's Law of Cooling: \(\dfrac{dT}{dt} = -k(T - T_{\text{air}})\). The rate of change depends on the current temperature.
+
+</details>
+
+</details>
 
 </details>
 
@@ -340,19 +494,47 @@ Suppose you're trying to estimate the total volume of water that flowed past a s
 
 **1. To estimate the total volume, what would you do with each measurement?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Rate times time. Watch your units: the flow is per *second*.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Multiply it by 900 seconds, then add them all up.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 For each 15-minute interval, multiply the flow rate (m³/s) by the length of the interval (15 minutes = 900 seconds). That gives an approximate volume in m³ for that interval. Then add up the volumes across the whole storm. That's a *Riemann sum*: each slice is width × height, and the sum estimates the total.
 
 </details>
 
+</details>
+
+</details>
+
 **2. If you instead had measurements every 1 minute, would your total be more or less accurate?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What could the river do in 15 minutes that you'd miss?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+More accurate
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **More accurate.** Smaller slices follow the changes in flow more closely, so you're less likely to miss a sudden surge or assume the rate held steady when it didn't. Shrink the slices toward zero and you get the definite integral.
+
+</details>
+
+</details>
 
 </details>
 
@@ -372,19 +554,47 @@ If your units don't come out as the quantity you were after, something went wron
 
 **1. A wind turbine's instantaneous power output is measured in kilowatts (kW = kJ/s). If you integrate this power over a 24-hour period, what are the units of your result?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+A kilowatt is a kilojoule *per second*. What happens to the "per second"?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Energy: kilojoules or kilowatt-hours
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 You get **energy**. Integrate kW over hours and the natural unit is **kilowatt-hours (kWh)**. Integrate kW (= kJ/s) over seconds and you get **kilojoules (kJ)**. Either way, the "per time" in the rate cancels with the time you integrate over.
 
 </details>
 
+</details>
+
+</details>
+
 **2. A scientist integrates a function with units of "kg of carbon per hectare per year" over a region measured in hectares, and then over a time interval measured in years. What are the units of the final result?**
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Cancel one "per" at a time.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Kilograms of carbon
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Kilograms of carbon (kg C).** Integrating over hectares cancels the "per hectare" and leaves kg/year. Integrating *that* over years cancels the "per year" and leaves kg.
+
+</details>
+
+</details>
 
 </details>
 

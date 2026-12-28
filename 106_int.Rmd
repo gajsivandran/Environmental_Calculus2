@@ -16,10 +16,9 @@ Some problems are meant to fail if you pick the wrong method. Spotting *why* a m
 
 ## Section 1: Reverse Differentiation (Basic Antiderivative Rules)
 
-Before learning new techniques, it is essential to be fluent with **basic antiderivatives**.  
-Most integration problems become difficult only because these foundations are shaky.
+Before we learn anything new, you need to know your **basic antiderivatives** without having to think about them. A lot of trouble with integration is really trouble with these.
 
-This section focuses on building the habit of **recognition first, computation second**.
+Practice recognizing them first. Then compute.
 
 ---
 
@@ -104,11 +103,9 @@ So the antiderivative is immediate.
 
 **Why This Was Easy**
 
-Nothing was nested.  
-Nothing was multiplied in a way that required restructuring.  
-This integral matched a known derivative exactly.
+Nothing was nested, and nothing was multiplied by anything awkward. It matched a derivative you already know. Always check for that first.
 
-This is the *ideal* situation. Always check for it first.
+
 
 ---
 
@@ -127,6 +124,34 @@ Before computing:
 
 Now compute the integral.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The power goes down by one when you differentiate. So where did it start?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(x^4 + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. \(x^4\), because its derivative is \(4x^3\).
+2. None. The 4 comes from the power, so it's already taken care of.
+3. No. It's the power rule and nothing else.
+
+\[
+\int 4x^3\,dx = \frac{4x^4}{4} + C = x^4 + C
+\]
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Independent Practice
@@ -144,6 +169,46 @@ Evaluate each integral using basic rules only.
 5. \(\displaystyle \int (3x^2 + 5x - 1) dx\)
 
 (*Use linearity and constant multiples where appropriate.*)
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Add one to the power, then divide by the new power. One of these is a special case.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. \(\frac{x^8}{8} + C\)
+2. \(\frac{10x^3}{3} + C\)
+3. \(-\frac{1}{2x^2} + C\)
+4. \(\ln\lvert x\rvert + C\)
+5. \(x^3 + \frac{5}{2}x^2 - x + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**1.** \(\int x^7\,dx = \frac{x^8}{8} + C\)
+
+**2.** Leave the 10 outside: \(10 \cdot \frac{x^3}{3} + C = \frac{10x^3}{3} + C\)
+
+**3.** Adding one to \(-3\) gives you \(-2\):
+\[
+\frac{x^{-2}}{-2} + C = -\frac{1}{2x^2} + C
+\]
+
+**4.** This is the special case. The power rule would have you divide by zero. \(\int \frac{1}{x}\,dx = \ln|x| + C\).
+
+**5.** One term at a time:
+\[
+\int (3x^2 + 5x - 1)\,dx = x^3 + \frac{5}{2}x^2 - x + C
+\]
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -166,14 +231,39 @@ Answer briefly:
 - Why should basic rules always be checked **before** trying substitution or integration by parts?
 - Which integrals in the practice set required linearity?
 
-Fluency with reverse differentiation is the foundation for everything that follows.
+Everything else in this workbook ends with one of these.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Which ones could you do without writing anything down?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+You can do it straight away when every term is in your dictionary. Check for that first, because it's the quickest way. Question 5 needed linearity.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Can I do it immediately?** Yes, if each term is a power of \(x\), a \(\frac{1}{x}\), an \(e^x\), or a basic trig function, with nothing inside it but \(x\).
+
+**Why check the basic rules first?** Substitution and parts are more work, and more work means more places to make a mistake. Don't get the ladder out to reach the bottom shelf.
+
+**Linearity:** question 5 has three terms, and you integrate them one at a time. Question 2 uses the constant multiple half of the rule.
+
+</details>
+
+</details>
+
+</details>
+
 
 ## Section 2: Substitution (The Chain Rule in Reverse)
 
-Many integrals are not difficult because they are complicated, but because they are **nested**.
-Substitution is the technique that allows us to temporarily simplify a nested structure by changing variables.
+Some integrals look hard because one function is sitting inside another. Substitution renames the inside so you can deal with what's left.
 
-Conceptually, substitution is nothing more than the **chain rule in reverse**.
+It's the **chain rule in reverse**.
 
 ---
 
@@ -303,6 +393,35 @@ Before computing, answer:
 
 Write your setup before integrating.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Look at the bottom of the fraction. What's its derivative?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(2\ln(x^2 + 7) + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. The inner function is \(x^2 + 7\).
+2. Its derivative is \(2x\).
+3. We have \(4x\), so it's off by a constant (a factor of 2). That's fine.
+4. \(u = x^2 + 7\), so \(du = 2x\,dx\) and \(4x\,dx = 2\,du\).
+
+\[
+\int \frac{4x}{x^2 + 7}\,dx = \int \frac{2}{u}\,du = 2\ln|u| + C = 2\ln(x^2 + 7) + C
+\]
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Independent Practice
@@ -325,6 +444,53 @@ For each integral:
 
 (*At least one of these is **not** a substitution problem.*)
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+For each one, find the inside function and differentiate it. Is that derivative sitting there somewhere?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. Yes. \(\frac{(x^2+5)^4}{4} + C\)
+2. Yes. \(\frac{1}{4}\sin(4x) + C\)
+3. No. There's no \(x\) outside.
+4. Yes. \(3\ln\lvert x^2 - 1\rvert + C\)
+5. No. It's integration by parts.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**1.** \(u = x^2 + 5\), \(du = 2x\,dx\). It's all there:
+\[
+\int u^3\,du = \frac{u^4}{4} + C = \frac{(x^2 + 5)^4}{4} + C
+\]
+
+**2.** \(u = 4x\), \(du = 4\,dx\), so \(dx = \frac{1}{4}\,du\):
+\[
+\frac{1}{4}\int \cos u\,du = \frac{1}{4}\sin(4x) + C
+\]
+
+**3.** The inside is \(x^2 + 5\) and its derivative is \(2x\). There's no \(x\) outside the bracket, and you can't just invent one. Expand it instead:
+\[
+\int (x^6 + 15x^4 + 75x^2 + 125)\,dx = \frac{x^7}{7} + 3x^5 + 25x^3 + 125x + C
+\]
+
+**4.** \(u = x^2 - 1\), \(du = 2x\,dx\), so \(6x\,dx = 3\,du\):
+\[
+\int \frac{3}{u}\,du = 3\ln|x^2 - 1| + C
+\]
+Keep the absolute value this time. \(x^2 - 1\) can be negative.
+
+**5.** \(x\) and \(e^x\) are multiplied. Neither one is inside the other. That's a product, so save it for the next section. (The answer is \(xe^x - e^x + C\).)
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Common Mistakes to Watch For
@@ -346,15 +512,40 @@ Answer briefly:
 - When is “off by a constant” acceptable?
 - How can you tell that substitution is *not* the right method?
 
-Being able to confidently reject substitution is just as important as using it correctly.
+Knowing when *not* to use it is half the skill.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What makes question 3 different from question 1?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The inner function is whatever is inside the brackets, the root, the exponent or the denominator. A missing number is fine. A missing \(x\) isn't.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Finding the inner function:** look at what's inside something else. Inside a power, inside a root, up in an exponent, inside a sine, or on the bottom of a fraction.
+
+**Off by a constant:** always fine, because constants can move in and out of an integral. If you need \(2x\) and you have \(6x\), multiply by 3 and keep going.
+
+**When it's not the right method:** if you've written \(du\) and there's still an \(x\) left over that you can't get rid of, stop. Try expanding it, or try parts.
+
+</details>
+
+</details>
+
+</details>
+
 
 ## Section 3: Integration by Parts (The Product Rule in Reverse)
 
 Substitution helps when a function is **nested** inside another function.  
 Integration by parts is used when an integrand is a **product** of two functions.
 
-Conceptually, this technique is not new mathematics.  
-It is the **product rule, rearranged** to answer a different question.
+It's the **product rule**, rearranged.
 
 ---
 
@@ -392,8 +583,7 @@ This is the integration by parts formula:
 \int u\,dv = uv - \int v\,du
 \]
 
-This formula is not meant to be memorized in isolation.  
-It encodes the product rule.
+If you forget it, start from the product rule and you can get it back.
 
 ---
 
@@ -533,6 +723,34 @@ Before computing, answer:
 
 Write your choices before applying the formula.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You want the leftover integral to be easier than the one you started with.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(-x\cos x + \sin x + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. \(x\). Its derivative is 1.
+2. \(u = x\), so \(du = dx\).
+3. \(dv = \sin x\,dx\), so \(v = -\cos x\).
+
+\[
+\int x\sin x\,dx = -x\cos x - \int (-\cos x)\,dx = -x\cos x + \sin x + C
+\]
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Independent Practice
@@ -556,6 +774,59 @@ For each integral:
 
 (*At least one of these should **not** use integration by parts.*)
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Check for a substitution before you do any of these by parts.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. \(x\sin x + \cos x + C\)
+2. \(x\ln x - x + C\)
+3. \(e^x(x^2 - 2x + 2) + C\)
+4. Not parts. It's a substitution: \(e^{x^2} + C\)
+5. Not parts. Expand it: \(\frac{x^7}{7} + \frac{3x^5}{5} + x^3 + x + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**1.** \(u = x\), \(dv = \cos x\,dx\), so \(v = \sin x\):
+\[
+x\sin x - \int \sin x\,dx = x\sin x + \cos x + C
+\]
+
+**2.** It's a product with 1. \(u = \ln x\), \(dv = dx\), so \(v = x\):
+\[
+x\ln x - \int x \cdot \frac{1}{x}\,dx = x\ln x - x + C
+\]
+
+**3.** \(u = x^2\), \(dv = e^x\,dx\):
+\[
+x^2 e^x - 2\int x e^x\,dx
+\]
+That last integral is the worked example, \(xe^x - e^x\):
+\[
+x^2 e^x - 2(x e^x - e^x) + C = e^x(x^2 - 2x + 2) + C
+\]
+
+**4.** \(2x\) is the derivative of the \(x^2\) in the exponent. \(u = x^2\), \(du = 2x\,dx\):
+\[
+\int e^u\,du = e^{x^2} + C
+\]
+
+**5.** There's one function here, to a power. It isn't a product of two different things. Multiply it out:
+\[
+\int (x^6 + 3x^4 + 3x^2 + 1)\,dx = \frac{x^7}{7} + \frac{3x^5}{5} + x^3 + x + C
+\]
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Common Mistakes to Watch For
@@ -575,13 +846,36 @@ Answer briefly:
 - What does it mean for an integral to become “simpler”?
 - How can a failed attempt guide your next method choice?
 
-Integration by parts is powerful when used deliberately.  
-When used mechanically, it often makes problems worse.
+If you use integration by parts on everything, you'll make some easy integrals very hard.
 
-Learning to recognize when, and why, it works is the real goal.
+Always check for a substitution first.
 
 
-\newpage
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Compare \(\int x e^x\,dx\) with what you're left with if you choose \(u = e^x\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Differentiate the one that gets simpler. If the new integral is worse than the old one, swap your choices or change methods.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Which factor to differentiate?** The one that gets simpler. Powers of \(x\) drop by one each time. \(\ln x\) turns into \(\frac{1}{x}\).
+
+**What does "simpler" mean?** A lower power, or fewer functions. \(x\) turning into 1 is simpler. \(e^x\) turning into \(e^x\) isn't.
+
+**What can a failed attempt tell you?** If the powers are going *up*, you've got \(u\) and \(dv\) the wrong way round. If nothing changes, look again for a substitution.
+
+</details>
+
+</details>
+
+</details>
+
 
 ## Section 4: Partial Fractions (Breaking Rational Functions Apart)
 
@@ -615,8 +909,7 @@ Instead, you:
 2. Integrate each piece using basic logarithm or power rules
 
 
-Nothing new happens at the integration step.  
-All the work is in the algebra.
+The integration is the easy part. The work is in the algebra.
 
 ---
 
@@ -680,6 +973,7 @@ Each term integrates using basic power rules:
 \]
 
 Notice that:
+
 - the first term produces a logarithm,
 - the second produces a rational function,
 - no substitution is required.
@@ -705,8 +999,7 @@ You may see references to:
 
 These require additional decomposition rules and lead to arctangent-type integrals.
 
-They exist, but they are **out of scope for this course**.  
-Our focus is on structure, not exhaustive case handling.
+They're **out of scope for this course**.
 
 ---
 
@@ -762,6 +1055,41 @@ Write:
 
 Solve for \(A\) and \(B\), then integrate each term using basic rules.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Clear the denominators. Then put in \(x = 1\), and after that \(x = -2\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{8}{3}\ln\lvert x-1\rvert + \frac{13}{3}\ln\lvert x+2\rvert + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Predict:** yes, it's a rational function. Yes, the bottom factors. The factors are linear and different from each other, so each one gets one term.
+
+Multiply both sides by \((x-1)(x+2)\):
+\[
+7x + 1 = A(x + 2) + B(x - 1)
+\]
+
+- Put in \(x = 1\): \(8 = 3A\), so \(A = \frac{8}{3}\)
+- Put in \(x = -2\): \(-13 = -3B\), so \(B = \frac{13}{3}\)
+
+Then integrate:
+\[
+\int \left(\frac{8/3}{x - 1} + \frac{13/3}{x + 2}\right)dx = \frac{8}{3}\ln|x - 1| + \frac{13}{3}\ln|x + 2| + C
+\]
+
+</details>
+
+</details>
+
+</details>
+
+
 
 
 ### Worked Example (Instructor-Led)
@@ -801,6 +1129,41 @@ Write:
 Each power of the repeated linear factor requires its own term.
 
 Solve for \(A\) and \(B\), then integrate each term using basic rules.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Clear the denominators, then put in \(x = 1\). That gives you \(B\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(5\ln\lvert x-1\rvert - \frac{8}{x-1} + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Predict:** it's a rational function, the bottom factors, and this time the factor is repeated. So it needs two terms.
+
+Multiply both sides by \((x-1)^2\):
+\[
+5x + 3 = A(x - 1) + B
+\]
+
+- Put in \(x = 1\): \(B = 8\)
+- Match the \(x\)'s: \(A = 5\)
+
+Then integrate:
+\[
+\int \left(\frac{5}{x - 1} + \frac{8}{(x - 1)^2}\right)dx = 5\ln|x - 1| - \frac{8}{x - 1} + C
+\]
+
+</details>
+
+</details>
+
+</details>
+
 
 ### Your Turn
 
@@ -853,12 +1216,27 @@ Evaluate each integral using partial fractions.
 
 
 
-<details>
-<summary><strong>Click to reveal answer key</strong></summary>
-
-**Answer Key**
 
 
+
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Factor the bottom first, every time. Two of these have a repeated factor.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. \(\ln\lvert x-2\rvert - \ln\lvert x+1\rvert + C\)
+2. \(4\ln\lvert x+3\rvert + \ln\lvert x-1\rvert + C\)
+3. \(-\frac{4}{x-2} + C\)
+4. \(6\ln\lvert x+1\rvert + \frac{5}{x+1} + C\)
+5. \(\frac{1}{5}\ln\lvert x+3\rvert + \frac{9}{5}\ln\lvert x-2\rvert + C\)
+6. \(-11\ln\lvert x-2\rvert + 18\ln\lvert x-3\rvert + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Solution 1**
 \[
@@ -1123,12 +1501,12 @@ So:
 -11\ln|x-2|+18\ln|x-3|+C
 \]
 
+</details>
 
 </details>
 
+</details>
 
-
-\newpage
 
 
 
@@ -1221,6 +1599,49 @@ You do **not** need to evaluate the integral.
 \int x e^{-x}\, dx
 \]
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Go in order. Can I do it straight away? Is there an inside function with its derivative outside? Is it a product? Is it a fraction I can factor?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A: 1, 8, 16. B: 2, 3, 4, 9, 12, 14. C: 5, 7, 10, 13, 15, 18. D: 6, 11, 17.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Where there are two letters, the first one is quicker.
+
+| | Method | Why |
+|:-:|:-:|:--|
+| 1 | A | One function to a power, and there's no \(x\) outside for a substitution. Multiply it out. |
+| 2 | B | \(x\) is the derivative of the exponent, give or take a 2. |
+| 3 | B, D | The bottom is \((x+2)^2\). Let \(u = x + 2\) and it's a power rule. Partial fractions gives you nothing new. |
+| 4 | B | \(6x\) is 3 times the derivative of the bottom. |
+| 5 | C | A product, and \(x^2\) gets simpler. You'll go around twice. |
+| 6 | D | The bottom is already factored. |
+| 7 | C | A product with a \(\ln x\) in it |
+| 8 | A, B | \(\frac{1}{5}e^{5x}\). You may just know it. If you don't, let \(u = 5x\). |
+| 9 | B, D | \(u = x + 1\) turns the top into \(2u - 1\). Partial fractions works too. |
+| 10 | C | A product, and \(x\) gets simpler. |
+| 11 | D | The bottom factors into \((x-1)(x+1)\). |
+| 12 | B | The inside is \((3x-2)^2\), and its derivative is \(6(3x-2)\). |
+| 13 | C | Think of it as \(\ln x \cdot 1\). |
+| 14 | B | \(x\) is half the derivative of \(x^2 - 4\). |
+| 15 | C | A product. You'll go around three times. |
+| 16 | A | Multiply it out. There's no \(x\) outside. |
+| 17 | D | Two different linear factors |
+| 18 | C | A product, and \(x\) gets simpler. |
+
+</details>
+
+</details>
+
+</details>
+
+
 ### Evaluate each integral using **substitution** {-}
 
 **1.**
@@ -1249,123 +1670,22 @@ You do **not** need to evaluate the integral.
 \int (4x-1)^5\,dx
 \]
 
----
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-### Practice: Integration by Parts {-}
+Let \(u\) be the inside every time.
 
-Evaluate each integral using **integration by parts**.
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
 
-**1.**
-\[
-\int x e^{-3x}\,dx
-\]
+1. \(\frac{(2x^2-3)^7}{7} + C\)
+2. \(\frac{7}{2}\ln(x^2+1) + C\)
+3. \(\frac{1}{5}e^{5x+2} + C\)
+4. \(3\sqrt{x^2-4} + C\)
+5. \(\frac{(4x-1)^6}{24} + C\)
 
-
-**2.**
-\[
-\int x^3 e^{x}\,dx
-\]
-
-
-
-**3.**
-\[
-\int x\ln(2x)\,dx
-\]
-*Hint: \[ \frac{d (ln(g(x))}{dx} = \frac{g'(x))}{g(x)}\]*
-
-
-**4.**
-\[
-\int (x^2+3x)\sin x\,dx
-\]
-
-*Hint: using Linearity might help keep things organized*
-
-
-
-**5.**
-\[
-\int x^{-2}\ln(x)\,dx
-=
-\int \frac{\ln x}{x^2}\,dx.
-\]
-
-
-### Practice: Partial Fractions (Factorable Quadratics) {-}
-
-Evaluate each integral using **partial fractions**.  
-All denominators are **quadratic and factorable** (repeated factors may appear).
-
-
-
-**1.**
-\[
-\int \frac{8}{x^2-16}\,dx
-\]
-
-
-
-**2.**
-\[
-\int \frac{5x}{x^2-3x}\,dx
-\]
-
-
-
-**3.**
-\[
-\int \frac{2x-7}{x^2-9x+18}\,dx
-\]
-
-
-**4.**
-\[
-\int \frac{6x+2}{x^2+2x+1}\,dx
-\]
-
-
-
-**5.**
-\[
-\int \frac{x+3}{(x+1)(x+3)}\,dx
-\]
-
-*Hint: Can you see a shortcut?*
-
-
-<details open>
-<summary><strong>Click to Unlock Solutions</strong></summary>
-
-<div id="sol_set1" hidden markdown="1" style="margin-top:0.75rem;">
-
-
-
-### Answer Key (Most Appropriate \(\rightarrow\) Least)
-
-1. **A**  
-2. **B**  
-3. **B, D**  
-4. **B**  
-5. **C**  
-6. **D**  
-7. **C**  
-8. **A,B**  
-9. **B,D**  
-10. **C**  
-11. **D**  
-12. **B**  
-13. **C**  
-14. **B**  
-15. **C**  
-16. **A**  
-17. **D**  
-18. **C**
-
-**Worked Solutions (Technique + Setup + Full Evaluation)**
-
-
-### Practice: Substitution (u-sub) {-}
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **1.**
 \[
@@ -1578,7 +1898,71 @@ Back-substitute:
 \boxed{\frac{(4x-1)^6}{24}+C}
 \]
 
-### Solutions: Integration by Parts {-}
+</details>
+
+</details>
+
+</details>
+
+
+---
+
+### Practice: Integration by Parts {-}
+
+Evaluate each integral using **integration by parts**.
+
+**1.**
+\[
+\int x e^{-3x}\,dx
+\]
+
+
+**2.**
+\[
+\int x^3 e^{x}\,dx
+\]
+
+
+
+**3.**
+\[
+\int x\ln(2x)\,dx
+\]
+*Hint:* \(\frac{d}{dx}\ln(g(x)) = \frac{g'(x)}{g(x)}\)
+
+
+**4.**
+\[
+\int (x^2+3x)\sin x\,dx
+\]
+
+*Hint: using Linearity might help keep things organized*
+
+
+
+**5.**
+\[
+\int x^{-2}\ln(x)\,dx
+=
+\int \frac{\ln x}{x^2}\,dx.
+\]
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+If there's a \(\ln\), that's your \(u\). If there isn't, it's the power of \(x\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. \(-\left(\frac{x}{3} + \frac{1}{9}\right)e^{-3x} + C\)
+2. \(e^x(x^3 - 3x^2 + 6x - 6) + C\)
+3. \(\frac{x^2}{2}\ln(2x) - \frac{x^2}{4} + C\)
+4. \(-x^2\cos x - 3x\cos x + 2x\sin x + 3\sin x + 2\cos x + C\)
+5. \(-\frac{\ln x + 1}{x} + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 ---
 
@@ -1752,7 +2136,7 @@ Split the integral:
 
 ---
 
-#### Part A: \( \displaystyle \int x^2\sin x\,dx \){-}
+**Part A: \( \displaystyle \int x^2\sin x\,dx \)**
 
 Use integration by parts with
 \[
@@ -1797,7 +2181,7 @@ So
 
 ---
 
-#### Part B: \( \displaystyle 3\int x\sin x\,dx \){-}
+**Part B: \( \displaystyle 3\int x\sin x\,dx \)**
 
 First compute \( \displaystyle \int x\sin x\,dx \) by parts.
 
@@ -1826,7 +2210,7 @@ Multiply by 3:
 
 ---
 
-#### Combine results {-}
+**Combine results**
 
 \[
 \int (x^2+3x)\sin x\,dx
@@ -1854,7 +2238,7 @@ Evaluate
 
 ---
 
-#### Step 1: Choose \(u\) and \(dv\) {-}
+**Step 1: Choose \(u\) and \(dv\)**
 
 Let
 \[
@@ -1866,7 +2250,7 @@ dv=x^{-2}\,dx \quad\Rightarrow\quad v=\int x^{-2}\,dx=-x^{-1}.
 
 ---
 
-#### Step 2: Apply integration by parts {-}
+**Step 2: Apply integration by parts**
 
 Recall:
 \[
@@ -1887,7 +2271,7 @@ Simplify:
 
 ---
 
-#### Step 3: Evaluate the remaining integral {-}
+**Step 3: Evaluate the remaining integral**
 
 \[
 \int \frac{1}{x^2}\,dx = \int x^{-2}\,dx = -x^{-1}.
@@ -1895,7 +2279,7 @@ Simplify:
 
 ---
 
-#### Step 4: Combine terms {-}
+**Step 4: Combine terms**
 
 \[
 -\frac{\ln x}{x}-\frac{1}{x}+C
@@ -1905,13 +2289,79 @@ Simplify:
 
 ---
 
-### Final Answer{-} 
+**Final Answer**
 \[
 \boxed{-\frac{\ln x+1}{x}+C}
 \]
 
+</details>
 
-### Solutions: Partial Fractions (Factorable Quadratics) {-}
+</details>
+
+</details>
+
+
+
+### Practice: Partial Fractions (Factorable Quadratics) {-}
+
+Evaluate each integral using **partial fractions**.  
+All denominators are **quadratic and factorable** (repeated factors may appear).
+
+
+
+**1.**
+\[
+\int \frac{8}{x^2-16}\,dx
+\]
+
+
+
+**2.**
+\[
+\int \frac{5x}{x^2-3x}\,dx
+\]
+
+
+
+**3.**
+\[
+\int \frac{2x-7}{x^2-9x+18}\,dx
+\]
+
+
+**4.**
+\[
+\int \frac{6x+2}{x^2+2x+1}\,dx
+\]
+
+
+
+**5.**
+\[
+\int \frac{x+3}{(x+1)(x+3)}\,dx
+\]
+
+*Hint: Can you see a shortcut?*
+
+
+Every answer is now with its question.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Factor first. In two of these, something cancels.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. \(\ln\left\lvert\frac{x-4}{x+4}\right\rvert + C\)
+2. \(5\ln\lvert x-3\rvert + C\)
+3. \(\frac{1}{3}\ln\lvert x-3\rvert + \frac{5}{3}\ln\lvert x-6\rvert + C\)
+4. \(6\ln\lvert x+1\rvert + \frac{4}{x+1} + C\)
+5. \(\ln\lvert x+1\rvert + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 ---
 
@@ -2115,35 +2565,14 @@ Integrate:
 \boxed{\ln|x+1|+C}
 \]
 
+</details>
 
-</div>
+</details>
 
-<form onsubmit="unlock_set1(); return false;" id="gate_set1" style="margin-top:0.75rem;">
-  <input type="password" id="pwd_set1" placeholder="Enter password" aria-label="Answer key password">
-  <button type="submit">Unlock</button>
-  <span id="msg_set1" style="margin-left:0.5rem;" aria-live="polite"></span>
-</form>
+</details>
 
-<script>
-function unlock_set1() {
-  var input = document.getElementById('pwd_set1');
-  var msg   = document.getElementById('msg_set1');
-  var sol   = document.getElementById('sol_set1');
-  var gate  = document.getElementById('gate_set1');
-  var pw    = (input.value || '').trim();
-  var det   = gate.closest('details'); if (det) det.open = true;
 
-  if (pw === 'straya') {
-    sol.hidden = false;
-    gate.hidden = true;
-    input.value = '';
-    msg.textContent = '';
-  } else {
-    msg.textContent = 'Stop guessing :) Ask a TA';
-    input.value = '';
-    input.focus();
-  }
-}
-</script>
+
+
 
 

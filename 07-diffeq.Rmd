@@ -353,8 +353,18 @@ A differential equation doesn't hand you a function. It gives you a *rule for ho
 
 What distinguishes a *differential equation* from an algebraic equation or a derivative formula?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What are you solving for: a number or a function?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It has an unknown function *and* its derivative in it.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 A **differential equation** involves an unknown function *and its derivatives*.
 
@@ -364,17 +374,35 @@ A **differential equation** involves an unknown function *and its derivatives*.
 
 </details>
 
+</details>
+
+</details>
+
 
 ### Concept Check: Why DE Solutions Are Functions, Not Numbers {-}
 
 When you solve a differential equation, why is the answer a function rather than a single value?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Do you want to know where the lake is at noon, or for the whole week?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The equation tells you how something changes, so the answer has to cover every moment.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Because a differential equation describes **how a quantity changes**, not a condition at one point. The answer has to be the *whole function* that follows the rule at every time.
 
 That's also why you need an **initial condition** (like "\(P(0) = 80\)") to pin down one solution. On its own, the equation usually has a *family* of solutions, one for each starting value.
+
+</details>
+
+</details>
 
 </details>
 
@@ -548,8 +576,18 @@ Writing a differential equation is making a claim about how a system works. Ever
 
 A biologist tells you that the rate of growth of a microbial population is proportional to the current population size. How do you write that statement as a differential equation, and what does the proportionality constant mean physically?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+"Proportional to" means "a constant times".
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{dP}{dt} = kP\). The \(k\) is the growth rate per individual.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 If \(P(t)\) is the population size, the statement translates directly to
 \[
@@ -561,17 +599,35 @@ where \(k\) is the **per-capita growth rate**: how much each individual contribu
 
 </details>
 
+</details>
+
+</details>
+
 
 ### Concept Check: Why Units Matter in a Differential Equation {-}
 
 Why is it important that every term in a differential equation have consistent units, and how does this help catch modeling errors?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Can you add dogs to dogs per day?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+You can only add things with the same units. If they don't match, the model is wrong.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Every term has to have units of *rate of change of the quantity* (individuals per day, mg per second). If you write \(\frac{dP}{dt} = k P - 2\) for a population in individuals, then \(kP\) has to be individuals per day (so \(k\) is 1/day) *and* the 2 has to be individuals per day too. Each term has to be the same kind of thing.
 
 If the units don't match across terms, **the model is wrong**: a constant is missing a scale factor, or you've mixed up a rate and an amount. It's one of the fastest ways to catch a modeling mistake.
+
+</details>
+
+</details>
 
 </details>
 
@@ -892,8 +948,18 @@ So a slope field shows you equilibria, growth and decay, stability and the whole
 
 What does a slope field reveal about a differential equation that you might not see by staring at the algebraic form alone?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Step back and look at the whole picture. Where is it flat?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The shape of every solution at once
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 It shows you the **shape** of the solutions across the whole \((t, P)\) plane, without solving anything:
 
@@ -906,13 +972,27 @@ For equations you *can't* solve exactly, a slope field is often the only practic
 
 </details>
 
+</details>
+
+</details>
+
 
 ### Concept Check: Sketching a Solution Curve from a Slope Field {-}
 
 If you're given a slope field and a starting point \((t_0, P_0)\), how do you sketch the solution curve passing through that point?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You're on a paddleboard. Which way is the current going?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Start at the point and follow the segments.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Put your pen at \((t_0, P_0)\) and **follow the segments**:
 
@@ -922,6 +1002,10 @@ Put your pen at \((t_0, P_0)\) and **follow the segments**:
 4. Repeat.
 
 The curve you trace is the solution through \((t_0, P_0)\). (Euler's method does the same thing numerically.)
+
+</details>
+
+</details>
 
 </details>
 
@@ -1137,8 +1221,18 @@ In environmental work you often care less about exact formulas than about questi
 
 What's an equilibrium solution to a differential equation, and how do you find one algebraically?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+If nothing is changing, what is the derivative?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A value where the system stays put. Set \(\frac{dP}{dt} = 0\) and solve.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 An **equilibrium** is a constant value \(P^*\) where the system stays once it gets there. Mathematically, it's a value where \(\frac{dP}{dt} = 0\).
 
@@ -1148,13 +1242,27 @@ For example, the logistic equation \(\frac{dP}{dt} = rP(1 - P/K)\) is zero when 
 
 </details>
 
+</details>
+
+</details>
+
 
 ### Concept Check: Stable vs Unstable Equilibria {-}
 
 What's the difference between a *stable* and an *unstable* equilibrium, and how do you tell which is which?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Nudge it. Does it come back?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Stable comes back. Unstable runs away. Check the sign of \(\frac{dP}{dt}\) on each side.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Stable:** small disturbances *die away* and the system comes back. Like a ball at the bottom of a cup.
 
@@ -1167,6 +1275,10 @@ What's the difference between a *stable* and an *unstable* equilibrium, and how 
 - One toward, one away: semi-stable.
 
 For logistic growth, \(P = K\) is stable (the population returns to carrying capacity after a disturbance) and \(P = 0\) is unstable (any small population grows away from zero).
+
+</details>
+
+</details>
 
 </details>
 
@@ -1303,9 +1415,7 @@ Here:
 \frac{dP}{dt} = -0.3P
 \]
 
-can be written as:
-
-with \(g(t) = -0.3\) (a function of time only, here a constant) and \(h(P) = P\). So it's separable.
+fits, with \(g(t) = -0.3\) (a function of time only, here a constant) and \(h(P) = P\). So it's separable.
 
 ---
 
@@ -1649,8 +1759,18 @@ You rearrange the rate rule, integrate to undo the derivative, and use the start
 
 How do you recognize whether a differential equation is *separable*, and why does separability matter?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Can you get all of the \(y\)'s on one side and all of the \(x\)'s on the other?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The right-hand side splits into (something with only \(x\)) times (something with only \(y\)).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 A first-order DE is **separable** if you can rewrite it as
 \[
@@ -1666,19 +1786,37 @@ Most of the standard environmental models (exponential growth and decay, Newton'
 
 </details>
 
+</details>
+
+</details>
+
 
 ### Concept Check: What an Initial Value Problem Adds {-}
 
 When you solve a separable differential equation, you get a family of solutions involving an unknown constant. What does an *initial condition* ("initial value problem") add, and why is the resulting solution unique?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+There's a \(+C\) in there. What do you need to know to find it?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A starting point. It picks out one curve.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 The general solution has an arbitrary constant \(C\). Every value of \(C\) gives a valid solution, so there's an infinite *family*, each starting somewhere different.
 
 An **initial condition** like \(P(0) = P_0\) picks the *one* solution through that starting point. Plug in \(t = 0\) and \(P = P_0\) and solve for \(C\). The result, an **initial value problem (IVP)**, has exactly one solution.
 
 That matches reality: a lake with 80 mg/L of pollutant at noon follows *one* concentration curve over the next week, not a family of them.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1753,7 +1891,7 @@ P(3) = 200e^{1.2} \approx 200(3.32) \approx 664
 After 6 years:
 
 \[
-P(6) = 200e^{2.4} \approx 200(11.02) \approx 2204
+P(6) = 200e^{2.4} \approx 200(11.023) \approx 2205
 \]
 
 
@@ -2195,8 +2333,18 @@ Exponential models fit systems where change feeds on itself at a constant propor
 
 Under what conditions is an exponential growth or decay model \(\frac{dP}{dt} = kP\) a good description of a real environmental process?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What has to stay constant? For how long can that be true?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+When the rate per individual stays about the same
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 When the **per-capita rate** (per individual, per unit of mass) stays roughly **constant** over the time you care about. That's reasonable when:
 
@@ -2208,13 +2356,27 @@ They *break down* once feedback kicks in: limited resources, used-up reactants, 
 
 </details>
 
+</details>
+
+</details>
+
 
 ### Concept Check: Doubling Time and the Rate Constant {-}
 
 For an exponential growth process with rate constant \(k\), why does the doubling time depend only on \(k\) and not on the initial population?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Set \(P = 2P_0\). What cancels?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(P_0\) cancels, and you're left with \(\frac{\ln 2}{k}\).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 If \(P(t) = P_0 e^{kt}\), then setting \(P(t_d) = 2 P_0\) gives
 \[
@@ -2224,6 +2386,10 @@ If \(P(t) = P_0 e^{kt}\), then setting \(P(t_d) = 2 P_0\) gives
 \(P_0\) **cancels**, so the doubling time depends only on \(k\).
 
 That's what makes exponential growth exponential: *whatever doubles in time \(t_d\) doubles again in the next \(t_d\), however big it's got*. The same logic gives the half-life for decay: \(t_{1/2} = \ln 2 / |k|\).
+
+</details>
+
+</details>
 
 </details>
 
@@ -2798,8 +2964,18 @@ ggplot() +
 
 In the logistic model \(\frac{dP}{dt} = rP\left(1 - P/K\right)\), the population grows fastest when \(P = K/2\). Why does the *fastest growth* happen at half the carrying capacity rather than at small population sizes?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+A few fish with lots of room, or lots of fish with no room?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It's a tug of war between more fish and more crowding, and the middle wins.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Two effects compete:
 
@@ -2812,13 +2988,27 @@ That's why **maximum sustainable yield** targets \(P = K/2\): it's where the pop
 
 </details>
 
+</details>
+
+</details>
+
 
 ### Concept Check: Stability of the Two Logistic Equilibria {-}
 
 The logistic equation has two equilibria, at \(P = 0\) and \(P = K\). Which one is stable and which is unstable, and what does that mean biologically?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Test a small population. Then test one that's over \(K\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(P = 0\) is unstable and \(P = K\) is stable.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Look at the sign of \(\frac{dP}{dt} = rP(1 - P/K)\):
 
@@ -2827,6 +3017,10 @@ Look at the sign of \(\frac{dP}{dt} = rP(1 - P/K)\):
 - For \(P > K\): \(\frac{dP}{dt} < 0\) (population shrinks back toward \(K\)) → **\(P = K\) is stable**.
 
 **Biologically:** a tiny population in a good environment doesn't stay near zero. It grows. Carrying capacity \(K\) is where things settle: an overcrowded population falls back to \(K\), and a small one grows up to it.
+
+</details>
+
+</details>
 
 </details>
 
@@ -2845,8 +3039,6 @@ In the simplest case, population dynamics follow:
 \[
 \frac{dP}{dt} = rP\left(1 - \frac{P}{K}\right).
 \]
-
-Here:
 
 Here \(r\) is births minus deaths under ideal conditions, and \(K\) is what the habitat can support. Real wildlife models usually add more.
 
@@ -2963,8 +3155,18 @@ The logistic equation is a starting template, not the final model. It captures s
 
 How does the logistic equation \(\frac{dP}{dt} = rP(1 - P/K)\) change when you add harvesting at a constant rate \(H\), and how does the *shape* of the equation change?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You're taking \(H\) fish away. Where does it go in the equation?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{dP}{dt} = rP\left(1 - \frac{P}{K}\right) - H\). The whole growth curve drops by \(H\).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Constant-rate harvesting subtracts a flat removal term:
 \[
@@ -2981,13 +3183,27 @@ Graphically, the logistic growth curve (a downward parabola crossing zero at \(P
 
 </details>
 
+</details>
+
+</details>
+
 
 ### Concept Check: Why Harvesting Can Cause Sudden Collapse {-}
 
 In a logistic-with-harvest model, increasing the harvest rate \(H\) slowly can produce a **sudden, irreversible collapse** rather than a gradual decline in the stable population. Why?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+There are two equilibria. As you fish harder, what do they do?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The stable one and the threshold run into each other and disappear.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 At low \(H\), there's a stable equilibrium \(P^*\) (below \(K\)) and an unstable threshold \(P_T\) (above 0). As long as the population stays above \(P_T\), it's pulled toward \(P^*\).
 
@@ -2998,6 +3214,10 @@ As you slowly raise \(H\):
 - Past \(H_{\text{MSY}}\), **both disappear**. The growth rate is negative for every \(P\), and the population crashes.
 
 The key point is that the change is **abrupt**, not gradual. (Mathematicians call it a saddle-node bifurcation.) A small increase in harvest past the critical level turns a sustainable fishery into a collapsing one. That's one reason some real fisheries, like northern cod off Newfoundland, collapsed suddenly rather than declining gently.
+
+</details>
+
+</details>
 
 </details>
 
@@ -3035,8 +3255,18 @@ Show your work. For modeling questions, include units and a one-sentence interpr
    Explain (in 2–3 sentences) what it means to say that “solutions to differential equations are functions, not numbers.”
 
 
-<details>
-<summary><strong>Click to reveal solutions</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+For 1, look for a derivative. For 2, look for a power. For 3, what do you get when you solve one?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**1.** (a) and (e) aren't. (b) ODE, first order. (c) PDE, second order. (d) ODE, second order. (f) ODE, first order. **2.** (a) and (b) are linear, (c) and (d) are nonlinear. **3.** The answer is a whole curve.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 1. **Identify differential equations.**
 
@@ -3081,6 +3311,9 @@ A differential equation describes how an unknown quantity changes, so the “ans
 
 ---
 
+</details>
+
+</details>
 
 </details>
 
@@ -3109,8 +3342,18 @@ A differential equation describes how an unknown quantity changes, so the “ans
    is valid.
 
 
-<details>
-<summary><strong>Click to reveal solutions</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Differentiate \(P\). Then look for \(P\) hiding inside the answer.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**4.** Both sides are \(-0.3 \cdot 80e^{-0.3t}\). **5.** \(80e^{-0.3t}\) *is* \(P\), so you can swap it.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 4. **Verify by substitution.**  
 Given \(\dfrac{dP}{dt}=-0.3P\) and \(P(t)=80e^{-0.3t}\).
@@ -3134,6 +3377,10 @@ Because \(P(t)\) is defined as \(80e^{-0.3t}\), the derivative expression \(-0.3
 
 </details>
 
+</details>
+
+</details>
+
 ---
 
 ### Translating Environmental Descriptions into Differential Equations
@@ -3152,14 +3399,24 @@ Because \(P(t)\) is defined as \(80e^{-0.3t}\), the derivative expression \(-0.3
    Write a differential equation and identify the equilibrium temperature.
 
 9. **Seasonal forcing.**  
-   Carbon uptake rate \(C(t)\) (kg/day) varies seasonally:
+   The carbon stored in a wetland, \(C(t)\) (kg), changes with the seasons:
    \[
    \frac{dC}{dt} = 5 + 3\sin(t).
    \]
    In 1–2 sentences, explain what it means for a rate to depend on time directly.
 
-<details>
-<summary><strong>Click to reveal solutions</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What goes in, minus what goes out. "Proportional to" means "a constant times".
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**6.** \(\frac{dP}{dt} = -kP\) **7.** \(\frac{dP}{dt} = I - kP\) **8.** \(\frac{dT}{dt} = -k(T - T_{\text{env}})\), settling at \(T_{\text{env}}\) **9.** The rate follows the calendar.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 6. **Pollution decay in a lake.**
 \[
@@ -3190,6 +3447,10 @@ The rate is being driven directly by time (seasonality), not only by the current
 
 </details>
 
+</details>
+
+</details>
+
 
 ---
 
@@ -3211,8 +3472,18 @@ The rate is being driven directly by time (seasonality), not only by the current
     Here \(P\) is in kg and \(t\) is in days.  
     Explain why this is a units problem, and propose one corrected model that *does* have consistent units.
 
-<details>
-<summary><strong>Click to reveal solutions</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Every term has to be in kg/day.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**10.** 1/day. It loses 25% of whatever is there, per day. **11.** \(P\) on its own is in kg, not kg/day. \(\frac{dP}{dt} = I - kP\) works.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 10. **Units of \(k\), and meaning of “per day.”**  
 If \(P\) is kg and \(t\) is days, then \(dP/dt\) is kg/day. In
@@ -3245,6 +3516,10 @@ or
 where \(I\) is kg/day and \(k\) is 1/day.
 
 ---
+
+</details>
+
+</details>
 
 </details>
 
@@ -3282,8 +3557,18 @@ For each problem below, you do **not** need to solve explicitly. Use sign reason
     \]
     identify equilibria and classify each as stable or unstable.
 
-<details>
-<summary><strong>Click to reveal solutions</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You don't have to solve anything. Put in the number and look at the sign.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**12.** (a) up (b) up (c) flat (d) down **13.** \(P^* = 4\), stable **14.** 0 is unstable and \(K\) is stable.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 12. **Sign of the slope for \(\dfrac{dP}{dt}=-0.5P+2\).**
 
@@ -3315,6 +3600,17 @@ If \(0<P<K\), then \(dP/dt>0\) so solutions move upward away from 0 → \(P=0\) 
 If \(P>K\), then \(dP/dt<0\) so solutions decrease toward \(K\) → \(P=K\) stable.
 
 ---
+
+```{r de-signs, fig.cap="The rate of change against P. Arrows show which way P moves.", fig.alt="Two graphs of rate of change against P. The first is a falling line that crosses zero at 4, with arrows pointing toward 4 from both sides. The second is an upside-down parabola that crosses zero at 0 and K, with arrows pointing away from 0 and toward K.", echo=FALSE, fig.width=8, fig.height=4}
+op <- par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
+curve(-0.5*x + 2, 0, 8, lwd = 3, col = "#1a4b8c", xlab = "P", ylab = "dP/dt", main = "dP/dt = -0.5P + 2"); abline(h = 0, col = "gray40"); arrows(c(1, 7), 0, c(3, 5), 0, lwd = 3, length = 0.12, col = "#1a5e3a"); points(4, 0, pch = 19, cex = 1.5)
+curve(x*(1 - x), -0.05, 1.3, lwd = 3, col = "#1a4b8c", xlab = "P", ylab = "dP/dt", main = "Logistic", xaxt = "n", yaxt = "n"); axis(1, at = c(0, 1), labels = c("0", "K")); axis(2, at = 0); abline(h = 0, col = "gray40"); arrows(c(0.2, 1.25), 0, c(0.7, 1.08), 0, lwd = 3, length = 0.12, col = "#1a5e3a"); points(0, 0, pch = 1, cex = 1.6, lwd = 2); points(1, 0, pch = 19, cex = 1.5)
+par(op)
+```
+
+</details>
+
+</details>
 
 </details>
 
@@ -3350,8 +3646,18 @@ If \(P>K\), then \(dP/dt<0\) so solutions decrease toward \(K\) → \(P=K\) stab
     \]
     Find \(P(t)\), then compute \(P(3)\) and \(P(6)\).
 
-<details>
-<summary><strong>Click to reveal solutions</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+They're all the same equation, so they all have the same kind of answer: \(P_0 e^{(\text{rate})t}\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**15.** \(60e^{-0.2t}\), and \(P(5) \approx 22.1\) **16.** \(\frac{\ln 8}{0.3} \approx 6.93\) days **17.** \(200e^{0.4t}\), then about 664 and 2205
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 15. **Solve \(\dfrac{dP}{dt}=-0.2P,\;P(0)=60.\)**  
 Solution:
@@ -3395,6 +3701,13 @@ P(6)=200e^{2.4}\approx 2205.
 
 ---
 
+```{r de-threshold, fig.cap="Problem 16: the contaminant reaches 10 kg just before day 7.", fig.alt="Exponential decay curve starting at 80 kilograms and crossing a dashed line at 10 kilograms at 6.93 days.", echo=FALSE, fig.height=4}
+curve(80*exp(-0.3*x), 0, 12, lwd = 3, col = "#1a4b8c", xlab = "Days", ylab = "Contaminant (kg)", ylim = c(0, 80)); abline(h = 10, lty = 2, col = "gray40"); points(log(8)/0.3, 10, pch = 19, cex = 1.5, col = "#9a2820"); text(log(8)/0.3, 10, "6.93 days", pos = 3, col = "#9a2820")
+```
+
+</details>
+
+</details>
 
 </details>
 
@@ -3417,8 +3730,18 @@ P(6)=200e^{2.4}\approx 2205.
     \]
     Compute \(C(20)\). Then write 1–2 sentences on why a small annual percentage growth can matter.
 
-<details>
-<summary><strong>Click to reveal solutions</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(\ln 2\) is about 0.693. You'll need it twice.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**18.** 1.73 years **19.** 2.77 years **20.** About 474 ppm
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 18. **Doubling time for \(r=0.4\).**  
 \[
@@ -3447,6 +3770,9 @@ A small percent growth compounds because each year’s increase builds on a larg
 
 ---
 
+</details>
+
+</details>
 
 </details>
 
@@ -3469,8 +3795,18 @@ A small percent growth compounds because each year’s increase builds on a larg
     achieves its maximum at \(P=\dfrac{K}{2}\).  
     Then compute the maximum growth rate in terms of \(r\) and \(K\).
 
-<details>
-<summary><strong>Click to reveal solutions</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(G(P)\) is a parabola. Where's the top of a parabola that crosses zero at 0 and \(K\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**21.** 0 is extinction and \(K\) is carrying capacity. **22.** The top is halfway between them, and it's \(\frac{rK}{4}\).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 21. **Equilibria and meaning.**  
 Equilibria at \(P=0\) and \(P=K\).  
@@ -3494,6 +3830,14 @@ G\left(\frac{K}{2}\right)=r\frac{K}{2}\left(1-\frac{1}{2}\right)=\frac{rK}{4}.
 \]
 
 ---
+
+```{r de-growth, fig.cap="The growth rate is biggest halfway to K.", fig.alt="Upside-down parabola of growth rate against P, crossing zero at 0 and K with its peak of rK over 4 at K over 2.", echo=FALSE, fig.height=4}
+curve(x*(1 - x), 0, 1, lwd = 3, col = "#1a4b8c", xlab = "P", ylab = "G(P)", xaxt = "n", yaxt = "n", ylim = c(0, 0.28)); axis(1, at = c(0, 0.5, 1), labels = c("0", "K/2", "K")); axis(2, at = c(0, 0.25), labels = c("0", "rK/4")); segments(0.5, 0, 0.5, 0.25, lty = 2, col = "gray40"); points(0.5, 0.25, pch = 19, cex = 1.5, col = "#9a2820")
+```
+
+</details>
+
+</details>
 
 </details>
 
@@ -3534,8 +3878,18 @@ G\left(\frac{K}{2}\right)=r\frac{K}{2}\left(1-\frac{1}{2}\right)=\frac{rK}{4}.
 
     For each case, predict whether the population tends toward a stable equilibrium, tends toward a threshold, or collapses to extinction. Briefly justify.
 
-<details>
-<summary><strong>Click to reveal solutions</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Compare \(H\) with \(\frac{rK}{4}\) first. Then find out which side of the threshold you're on.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**23.** \(\frac{dP}{dt} = rP\left(1 - \frac{P}{K}\right) - H\) **24.** 1500 fish/year **25.** (a) two equilibria (b) one (c) none **26.** All three collapse.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 23. **Harvest model + meaning.**
 \[
@@ -3587,6 +3941,17 @@ c) \(H>\dfrac{rK}{4}\): No equilibria. \(dP/dt<0\) for all \(P\), so the populat
 
 ---
 
+```{r de-harvest, fig.cap="All three populations collapse. B hardly moves for decades, and then it goes.", fig.alt="Three population curves over 90 years. The harvest of 1000 starting from 2000 fish collapses in about 8 years, the harvest of 1800 in about 16 years, and the harvest of 1500 hardly moves for decades before it collapses at about 80 years.", echo=FALSE}
+run <- function(P, H, n = 4500, dt = 0.02) { y <- numeric(n); for (i in 1:n) { y[i] <- P; P <- max(0, P + dt*(0.6*P*(1 - P/10000) - H)*(P > 0)) }; y }
+z <- (0:4499)*0.02; plot(NA, xlim = c(0, 90), ylim = c(0, 10000), xlab = "Years", ylab = "Fish")
+lines(z, run(2000, 1000), lwd = 3, col = "#1a4b8c"); lines(z, run(4800, 1500), lwd = 3, lty = 2, col = "#9a2820"); lines(z, run(9000, 1800), lwd = 3, lty = 4, col = "#1a5e3a")
+legend("topright", c("A: H = 1000", "B: H = 1500", "C: H = 1800"), lwd = 3, lty = c(1, 2, 4), col = c("#1a4b8c", "#9a2820", "#1a5e3a"), bty = "n")
+```
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -3613,8 +3978,18 @@ c) \(H>\dfrac{rK}{4}\): No equilibria. \(dP/dt<0\) for all \(P\), so the populat
 29. **Short writing: stability in plain language.**  
     Explain stable vs unstable equilibrium using the ball-and-cup analogy in 3–5 sentences, then connect it to an environmental example from this chapter (pollution, fish harvest, or CO\(_2\)).
 
-<details>
-<summary><strong>Click to reveal solutions</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+For 27 and 28, say what each term does to the fish. For 29, start with the ball.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**27.** Someone is adding 200 fish a year. **28.** (a) \(K(t)\) (b) \(-aP\) (c) \(+I\) (d) \(-hP\) **29.** Stable rolls back, and unstable rolls away.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 27. **Model critique.**  
 Given:
@@ -3659,6 +4034,10 @@ d) Harvest proportional to population:
 A stable equilibrium is like a ball at the bottom of a bowl: if you nudge it, it returns. An unstable equilibrium is like a ball on top of a hill: a small nudge makes it roll away. A semi-stable equilibrium behaves differently on each side, like a ridge where one direction returns and the other direction falls away. In the fish harvest model, the stable equilibrium corresponds to a population level the system returns to after small disturbances, while the unstable equilibrium acts like a threshold: if the population drops below it, the system moves away toward collapse.
 
 ---
+
+</details>
+
+</details>
 
 </details>
 

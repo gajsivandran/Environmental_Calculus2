@@ -88,6 +88,40 @@ ggplot() +
 
 :::
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Every grey line has the same slope. What does that do to your path?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+They're all straight lines, and they're all parallel.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+```{r sf-graph1, fig.cap="Three starting points and three parallel paths.", fig.alt="Slope field with every segment at a slope of 1 and three parallel straight paths.", echo=FALSE, fig.height=5}
+f <- function(x, y) 1 + 0*x
+gx <- seq(-3, 3, length.out = 17); gy <- seq(-3, 3, length.out = 17); d <- expand.grid(x = gx, y = gy); m <- f(d$x, d$y) + 0*d$x; w <- diff(gx)[1]*0.38; h <- diff(gy)[1]*0.38; k <- 1/sqrt(1/w^2 + (m/h)^2)
+plot(NA, xlim = c(-3, 3), ylim = c(-3, 3), xlab = "x", ylab = "y", main = ""); abline(h = 0, v = 0, col = "gray80"); segments(d$x - k, d$y - m*k, d$x + k, d$y + m*k, col = "gray55")
+path <- function(x0, y0) for (s in c(-0.01, 0.01)) { x <- x0; y <- y0; X <- x; Y <- y; while (x >= -3 - 0.02 && x <= 3 + 0.02 && y >= -3 - 1 && y <= 3 + 1 && length(X) < 3000) { a <- f(x, y); b <- f(x + s/2, y + s*a/2); y <- y + s*b; x <- x + s; X <- c(X, x); Y <- c(Y, y) }; lines(X, Y, lwd = 3, col = "#1a4b8c") }
+path(-2, 1); points(-2, 1, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(0, 0); points(0, 0, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(1, -2); points(1, -2, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+```
+
+Every segment has a slope of 1, so wherever you start, the current pushes you the same way. You get a straight line with a slope of 1 every time. Changing your starting point only moves the line up or down.
+
+They never meet, and they never get closer together or farther apart.
+
+</details>
+
+</details>
+
+</details>
+
+
 #### Graph 2 {-}
 
 For this graph place 4 *x's* on the left edge of the page.
@@ -165,6 +199,50 @@ ggplot() +
 
 :::
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Start on each side of the flat lines. Which way does the current take you?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+- Below 0: you head down and away.
+- Between 0 and 2.5: you rise toward 2.5.
+- Above 2.5: you come down to 2.5.
+- \(y = 0\) pushes you away (unstable). \(y = 2.5\) pulls you in (stable).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+```{r sf-graph2, fig.cap="Four paths starting on the left.", fig.alt="Slope field with flat lines at 0 and 2.5. Paths starting just above 0, at 1 and at 3.1 all level off at 2.5. A path starting just below 0 falls away.", echo=FALSE, fig.height=5}
+f <- function(x, y) 2*y*(1 - y/2.5)
+gx <- seq(-3, 3, length.out = 17); gy <- seq(-1, 3.2, length.out = 17); d <- expand.grid(x = gx, y = gy); m <- f(d$x, d$y) + 0*d$x; w <- diff(gx)[1]*0.38; h <- diff(gy)[1]*0.38; k <- 1/sqrt(1/w^2 + (m/h)^2)
+plot(NA, xlim = c(-3, 3), ylim = c(-1, 3.2), xlab = "x", ylab = "y", main = ""); abline(h = 0, v = 0, col = "gray80"); segments(d$x - k, d$y - m*k, d$x + k, d$y + m*k, col = "gray55")
+path <- function(x0, y0) for (s in c(-0.01, 0.01)) { x <- x0; y <- y0; X <- x; Y <- y; while (x >= -3 - 0.02 && x <= 3 + 0.02 && y >= -1 - 1 && y <= 3.2 + 1 && length(X) < 3000) { a <- f(x, y); b <- f(x + s/2, y + s*a/2); y <- y + s*b; x <- x + s; X <- c(X, x); Y <- c(Y, y) }; lines(X, Y, lwd = 3, col = "#1a4b8c") }
+path(-3, -0.002); points(-3, -0.002, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(-3, 0.05); points(-3, 0.05, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(-3, 1); points(-3, 1, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(-3, 3.1); points(-3, 3.1, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+```
+
+**Below the axis:** the segments tilt down, so you go down, and the farther you go the faster you go.
+
+**Between 0 and 2.5:** the segments tilt up. You rise slowly, then quickly, then you level off at 2.5. That's the S-shaped logistic curve.
+
+**Above 2.5:** the segments tilt down, and they get flatter as you get close to 2.5. You level off from above.
+
+**The line \(y = 0\)** is an **unstable equilibrium**. If you start exactly on it you stay there. The smallest nudge and you're gone.
+
+**The line \(y = 2.5\)** is a **stable equilibrium**. Get nudged off it and the current brings you back.
+
+</details>
+
+</details>
+
+</details>
+
+
 
 #### Graph 3 {-}
 
@@ -240,6 +318,45 @@ ggplot() +
 
 :::
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Look for the flat lines. Where are they now?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The bottom flat line has come up from 0 to 1. Now you can start above zero and still crash.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+```{r sf-graph3, fig.cap="Start above 1 and you end up at 4. Start below 1 and you crash.", fig.alt="Slope field with flat lines at 1 and 4. Paths starting at 1.2, 2.5 and 5.3 level off at 4. A path starting at 0.9 falls away.", echo=FALSE, fig.height=5}
+f <- function(x, y) y*(1 - y/5) - 4/5
+gx <- seq(-3, 5, length.out = 17); gy <- seq(-2, 5.5, length.out = 17); d <- expand.grid(x = gx, y = gy); m <- f(d$x, d$y) + 0*d$x; w <- diff(gx)[1]*0.38; h <- diff(gy)[1]*0.38; k <- 1/sqrt(1/w^2 + (m/h)^2)
+plot(NA, xlim = c(-3, 5), ylim = c(-2, 5.5), xlab = "x", ylab = "y", main = ""); abline(h = 0, v = 0, col = "gray80"); segments(d$x - k, d$y - m*k, d$x + k, d$y + m*k, col = "gray55")
+path <- function(x0, y0) for (s in c(-0.01, 0.01)) { x <- x0; y <- y0; X <- x; Y <- y; while (x >= -3 - 0.02 && x <= 5 + 0.02 && y >= -2 - 1 && y <= 5.5 + 1 && length(X) < 3000) { a <- f(x, y); b <- f(x + s/2, y + s*a/2); y <- y + s*b; x <- x + s; X <- c(X, x); Y <- c(Y, y) }; lines(X, Y, lwd = 3, col = "#1a4b8c") }
+path(-3, 0.9); points(-3, 0.9, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(-3, 1.2); points(-3, 1.2, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(-3, 2.5); points(-3, 2.5, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(-3, 5.3); points(-3, 5.3, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+```
+
+There are still two flat lines, but now they're at \(y = 1\) and \(y = 4\).
+
+- Above 4 you come down to 4.
+- Between 1 and 4 you rise to 4.
+- **Below 1 you go down**, even though you started with something.
+
+In Graph 2, any positive start ended well. Here you need more than 1 to get going. It's still logistic growth, but something is being taken away at a constant rate. It's what happens to a fish population when you start fishing it.
+
+</details>
+
+</details>
+
+</details>
+
+
 #### Graph 4 {-}
 
 For this graph place 4 *x's* on the left edge of the page.
@@ -313,6 +430,44 @@ ggplot() +
 
 :::
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Follow the current from the top left and from the bottom left. Do you end up in different places?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+They all end up on the same wavy path. The slope is zero along \(y = \sin(x)\).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+```{r sf-graph4, fig.cap="All four paths join the same wave. The dashed line is where the slope is zero.", fig.alt="Four paths starting at different heights on the left that merge into a single wave, slightly behind a dashed sine wave.", echo=FALSE, fig.height=5}
+f <- function(x, y) sin(x) - y
+gx <- seq(-6, 6, length.out = 17); gy <- seq(-3.5, 3.5, length.out = 17); d <- expand.grid(x = gx, y = gy); m <- f(d$x, d$y) + 0*d$x; w <- diff(gx)[1]*0.38; h <- diff(gy)[1]*0.38; k <- 1/sqrt(1/w^2 + (m/h)^2)
+plot(NA, xlim = c(-6, 6), ylim = c(-3.5, 3.5), xlab = "x", ylab = "y", main = ""); abline(h = 0, v = 0, col = "gray80"); segments(d$x - k, d$y - m*k, d$x + k, d$y + m*k, col = "gray55")
+path <- function(x0, y0) for (s in c(-0.01, 0.01)) { x <- x0; y <- y0; X <- x; Y <- y; while (x >= -6 - 0.02 && x <= 6 + 0.02 && y >= -3.5 - 1 && y <= 3.5 + 1 && length(X) < 3000) { a <- f(x, y); b <- f(x + s/2, y + s*a/2); y <- y + s*b; x <- x + s; X <- c(X, x); Y <- c(Y, y) }; lines(X, Y, lwd = 3, col = "#1a4b8c") }
+path(-6, 3.3); points(-6, 3.3, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(-6, 1); points(-6, 1, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(-6, -1); points(-6, -1, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(-6, -3.3); points(-6, -3.3, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+curve(sin(x), -6, 6, n = 500, lwd = 2, lty = 2, col = "#1a5e3a", add = TRUE)
+```
+
+**By the right-hand side**, it doesn't matter where you started. Every path has joined the same wave. The system has forgotten its starting point.
+
+**The zero-slope line** (dashed) is itself a wave, \(y = \sin(x)\). Above it the segments point down and below it they point up, so you're always being pulled toward it. You never quite catch it, because it keeps moving. That's why the paths are a step behind.
+
+Think of a lake warming and cooling with the seasons. It follows the air temperature, a bit late.
+
+</details>
+
+</details>
+
+</details>
+
+
 #### Graph 5 {-}
 For this graph place 4 *x's* on the left edge of the page.
 Sketch the trajectories you create as you move to the right.
@@ -384,6 +539,42 @@ ggplot() +
 - Try to draw a line through the field where the grey lines have a slope of zero (you may need to interpolate a little).
 
 :::
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Same idea as Graph 4. What shape is the line you're being pulled toward?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+They all end up on the same rising curve. The slope is zero along \(x = y^3\).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+```{r sf-graph5, fig.cap="All four paths join the same curve. The dashed line is where the slope is zero.", fig.alt="Four paths starting at different heights on the left that quickly merge and rise together along a dashed S-shaped curve.", echo=FALSE, fig.height=5}
+f <- function(x, y) x - y^3
+gx <- seq(-6, 6, length.out = 17); gy <- seq(-3.5, 3.5, length.out = 17); d <- expand.grid(x = gx, y = gy); m <- f(d$x, d$y) + 0*d$x; w <- diff(gx)[1]*0.38; h <- diff(gy)[1]*0.38; k <- 1/sqrt(1/w^2 + (m/h)^2)
+plot(NA, xlim = c(-6, 6), ylim = c(-3.5, 3.5), xlab = "x", ylab = "y", main = ""); abline(h = 0, v = 0, col = "gray80"); segments(d$x - k, d$y - m*k, d$x + k, d$y + m*k, col = "gray55")
+path <- function(x0, y0) for (s in c(-0.01, 0.01)) { x <- x0; y <- y0; X <- x; Y <- y; while (x >= -6 - 0.02 && x <= 6 + 0.02 && y >= -3.5 - 1 && y <= 3.5 + 1 && length(X) < 3000) { a <- f(x, y); b <- f(x + s/2, y + s*a/2); y <- y + s*b; x <- x + s; X <- c(X, x); Y <- c(Y, y) }; lines(X, Y, lwd = 3, col = "#1a4b8c") }
+path(-6, 3.3); points(-6, 3.3, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(-6, 0.5); points(-6, 0.5, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(-6, -0.7); points(-6, -0.7, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(-6, -3.3); points(-6, -3.3, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+curve(sign(x)*abs(x)^(1/3), -6, 6, n = 500, lwd = 2, lty = 2, col = "#1a5e3a", add = TRUE)
+```
+
+**By the right-hand side**, every path has joined up, and they rise slowly together.
+
+**The zero-slope line** (dashed) is \(y = \sqrt[3]{x}\), an S-shape lying on its side that goes through the origin. Above it you're pushed down and below it you're pushed up, and the push is strong, so you get there quickly.
+
+</details>
+
+</details>
+
+</details>
+
 
 #### Graph 6 {-}
 For this graph place 4 *x's* on the top edge of the page.
@@ -457,6 +648,44 @@ ggplot() +
 - Try to draw a line through the field where the grey lines have a slope of zero (you may need to interpolate a little).
 
 :::
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Look for a circle.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+You get swept down nearly everywhere. The slope is zero on a circle of radius 1.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+```{r sf-graph6, fig.cap="The dashed circle is where the slope is zero.", fig.alt="Paths starting along the top edge that fall steeply. Some pass through a dashed circle of radius 1, rise slightly inside it, and then fall away on the right.", echo=FALSE, fig.height=5}
+f <- function(x, y) 1 - x^2 - y^2
+gx <- seq(-3, 3, length.out = 17); gy <- seq(-3, 3, length.out = 17); d <- expand.grid(x = gx, y = gy); m <- f(d$x, d$y) + 0*d$x; w <- diff(gx)[1]*0.38; h <- diff(gy)[1]*0.38; k <- 1/sqrt(1/w^2 + (m/h)^2)
+plot(NA, xlim = c(-3, 3), ylim = c(-3, 3), xlab = "x", ylab = "y", main = ""); abline(h = 0, v = 0, col = "gray80"); segments(d$x - k, d$y - m*k, d$x + k, d$y + m*k, col = "gray55")
+path <- function(x0, y0) for (s in c(-0.01, 0.01)) { x <- x0; y <- y0; X <- x; Y <- y; while (x >= -3 - 0.02 && x <= 3 + 0.02 && y >= -3 - 1 && y <= 3 + 1 && length(X) < 3000) { a <- f(x, y); b <- f(x + s/2, y + s*a/2); y <- y + s*b; x <- x + s; X <- c(X, x); Y <- c(Y, y) }; lines(X, Y, lwd = 3, col = "#1a4b8c") }
+path(-2.4, 2.9); points(-2.4, 2.9, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(-1.8, 2.9); points(-1.8, 2.9, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(-1.2, 2.9); points(-1.2, 2.9, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(0.3, 2.9); points(0.3, 2.9, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+z <- seq(0, 2*pi, 0.02); lines(cos(z), sin(z), lwd = 2, lty = 2, col = "#1a5e3a")
+```
+
+**Outside the circle** the segments point down, and they get steeper the farther out you are.
+
+**Inside the circle** they point up. So if your path goes through the circle it rises for a moment, and then it's swept down again on the other side.
+
+**The zero-slope line** (dashed) is the circle \(x^2 + y^2 = 1\). Every path is flat at the moment it crosses the circle. It isn't an equilibrium, though. You don't stay there. You float straight through.
+
+</details>
+
+</details>
+
+</details>
+
 
 #### Graph 7 {-}
 For this graph place 4 *x's* on the top edge of the page and 4 *x's* on the left edge.
@@ -543,6 +772,45 @@ ggplot() +
 
 :::
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Start close to the middle and go around. Are you getting closer to the center, or farther away?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Paths near the middle spiral in to (0, 0). It's a stable equilibrium. Paths that start too far out get swept away.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+```{r sf-graph7, fig.cap="Paths that start near the middle spiral in. The dashed line is where the slope is zero.", fig.alt="Direction field with paths spiralling in to a point at the origin and one path swept off to the right. A dashed line with a slope of 2.5 passes through the origin.", echo=FALSE, fig.height=5}
+u <- function(x, y) -y - 0.4*x + x^2; v <- function(x, y) x - 0.4*y
+d <- expand.grid(x = seq(-3, 3, 0.35), y = seq(-3, 3, 0.35)); s <- sqrt(u(d$x, d$y)^2 + v(d$x, d$y)^2); s[s < 1e-6] <- 1
+plot(NA, xlim = c(-3, 3), ylim = c(-3, 3), xlab = "x", ylab = "y"); abline(h = 0, v = 0, col = "gray80"); segments(d$x - 0.13*u(d$x, d$y)/s, d$y - 0.13*v(d$x, d$y)/s, d$x + 0.13*u(d$x, d$y)/s, d$y + 0.13*v(d$x, d$y)/s, col = "gray55")
+for (p in list(c(-1.2, -0.4), c(0.6, -0.8), c(0.2, 1), c(1.3, -2.9))) { x <- p[1]; y <- p[2]; X <- x; Y <- y; for (i in 1:2500) { a <- u(x, y); b <- v(x, y); x <- x + 0.01*a; y <- y + 0.01*b; if (abs(x) > 4 || abs(y) > 4) break; X <- c(X, x); Y <- c(Y, y) }
+lines(X, Y, lwd = 2.5, col = "#1a4b8c"); points(p[1], p[2], pch = 4, lwd = 3, cex = 1.2, col = "#9a2820"); j <- min(60, length(X) - 1); arrows(X[j - 5], Y[j - 5], X[j], Y[j], length = 0.13, lwd = 2.5, col = "#1a4b8c") }
+abline(0, 2.5, lwd = 2, lty = 2, col = "#1a5e3a"); points(0, 0, pch = 19, cex = 1.4)
+```
+
+This one's a bit different. The grey lines show you the direction but not which way along it you're going. Here the current goes around the origin and slowly inward, and I've added arrows to show that.
+
+**Near the middle**, the paths go around and around and get closer each time. It's a whirlpool.
+
+**Farther out**, on the right, the current is too strong and carries you off the page.
+
+**The zero-slope line** (dashed) is a straight line through the origin, \(y = 2.5x\).
+
+**The point (0, 0)** is a stable equilibrium. If you start close enough, that's where you finish.
+
+</details>
+
+</details>
+
+</details>
+
+
 
 ::: promptbox
 
@@ -564,6 +832,34 @@ ggplot() +
 <br><br>
 
 :::
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Go back to the paddleboard. What's the water, what's your path, and what's the 'x'?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The grey lines are slopes. A trajectory is one solution. The 'x' is an initial condition. Flat lines are where nothing is changing.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+- **The grey lines** show the slope of the solution at that point: the value of \(\frac{dy}{dx}\).
+- **A trajectory** is one solution to the differential equation.
+- **They vary** because you started in different places. Same rule, different start.
+- **The *x*'s** are initial conditions.
+- **Zero-slope lines** are where nothing is changing at that instant. If the whole horizontal line is flat, it's an equilibrium.
+- **Convergence** means a stable equilibrium: small differences disappear.
+- **Divergence** means an unstable one: small differences grow.
+
+</details>
+
+</details>
+
+</details>
+
 
 ## Building our own slope field
 
@@ -640,7 +936,7 @@ ggplot() +
 If we take the integration of f'(x)
 
 \[ 
-\int f'(x) dx
+\int f'(x)\,dx
 \]
 
 \[ 
@@ -650,6 +946,38 @@ If we take the integration of f'(x)
 So we have a family of functions that solve the differential equation.
 
 That differential equation wasn't very interesting, because the derivative was just a constant.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Pick any point on the grid. What's the slope there? What about the next one?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Every segment has a slope of 2, and the solutions are parallel lines, \(y = 2x + c\).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+```{r sf-ex1, fig.cap="The slope field for a derivative of 2, with three solutions.", fig.alt="Slope field where every segment has a slope of 2, with three parallel straight solutions.", echo=FALSE, fig.height=5}
+f <- function(x, y) 2 + 0*x
+gx <- seq(-3, 3, length.out = 7); gy <- seq(-3, 3, length.out = 7); d <- expand.grid(x = gx, y = gy); m <- f(d$x, d$y) + 0*d$x; w <- diff(gx)[1]*0.38; h <- diff(gy)[1]*0.38; k <- 1/sqrt(1/w^2 + (m/h)^2)
+plot(NA, xlim = c(-3, 3), ylim = c(-3, 3), xlab = "x", ylab = "y", main = ""); abline(h = 0, v = 0, col = "gray80"); segments(d$x - k, d$y - m*k, d$x + k, d$y + m*k, col = "gray55")
+path <- function(x0, y0) for (s in c(-0.01, 0.01)) { x <- x0; y <- y0; X <- x; Y <- y; while (x >= -3 - 0.02 && x <= 3 + 0.02 && y >= -3 - 1 && y <= 3 + 1 && length(X) < 3000) { a <- f(x, y); b <- f(x + s/2, y + s*a/2); y <- y + s*b; x <- x + s; X <- c(X, x); Y <- c(Y, y) }; lines(X, Y, lwd = 3, col = "#1a4b8c") }
+path(-1, 0); points(-1, 0, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(0, 0); points(0, 0, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(1, 0); points(1, 0, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+```
+
+The derivative is 2 everywhere, so draw the same short, steep line at every grid point. The solutions are \(y = 2x + c\). Each value of \(c\) gives you a different line.
+
+</details>
+
+</details>
+
+</details>
+
 
 ### Example 2 {-}
 
@@ -719,7 +1047,7 @@ ggplot() +
 If we take the integration of f'(x)
 
 \[ 
-\int f'(x) dx
+\int f'(x)\,dx
 \]
 
 \[ 
@@ -753,6 +1081,38 @@ We get the same solution using a slightly different method. This method, **Separ
 
 
 Now this differential equation is a little more interesting but is still only a function of x.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The slope is \(x\). What happens as you move up a vertical line?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The slopes match up in columns. The solutions are parabolas, \(y = \frac{x^2}{2} + c\).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+```{r sf-ex2, fig.cap="The slope field for a derivative of x, with three solutions.", fig.alt="Slope field where the slope matches along each vertical line, with three upward-opening parabolas stacked above each other.", echo=FALSE, fig.height=5}
+f <- function(x, y) x + 0*y
+gx <- seq(-3, 3, length.out = 7); gy <- seq(-3, 3, length.out = 7); d <- expand.grid(x = gx, y = gy); m <- f(d$x, d$y) + 0*d$x; w <- diff(gx)[1]*0.38; h <- diff(gy)[1]*0.38; k <- 1/sqrt(1/w^2 + (m/h)^2)
+plot(NA, xlim = c(-3, 3), ylim = c(-3, 3), xlab = "x", ylab = "y", main = ""); abline(h = 0, v = 0, col = "gray80"); segments(d$x - k, d$y - m*k, d$x + k, d$y + m*k, col = "gray55")
+path <- function(x0, y0) for (s in c(-0.01, 0.01)) { x <- x0; y <- y0; X <- x; Y <- y; while (x >= -3 - 0.02 && x <= 3 + 0.02 && y >= -3 - 1 && y <= 3 + 1 && length(X) < 3000) { a <- f(x, y); b <- f(x + s/2, y + s*a/2); y <- y + s*b; x <- x + s; X <- c(X, x); Y <- c(Y, y) }; lines(X, Y, lwd = 3, col = "#1a4b8c") }
+path(0, -2.5); points(0, -2.5, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(0, -1); points(0, -1, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(0, 1); points(0, 1, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+```
+
+Go up any vertical line and \(x\) doesn't change, so the slope doesn't change. At \(x = 0\) every segment is flat. To the left they tilt down, and to the right they tilt up. Join them up and you get parabolas.
+
+</details>
+
+</details>
+
+</details>
+
 
 
 ### Example 3 {-}
@@ -832,6 +1192,54 @@ This is a case where separation of variables will be needed.
 \[ 
 \frac{dy}{dx}=y
 \]
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The slope is \(y\). Now it's the *rows* that match. To solve it, get the \(y\) over to the left with the \(dy\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(y = Ce^x\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Separate:** divide by \(y\) and multiply by \(dx\):
+\[
+\frac{1}{y}\,dy = dx
+\]
+
+**Integrate both sides:**
+\[
+\ln|y| = x + c
+\]
+
+**Solve for \(y\):**
+\[
+y = e^{x + c} = e^c e^x = Ce^x
+\]
+
+```{r sf-ex3, fig.cap="The slope field for a derivative of y, with four solutions.", fig.alt="Slope field where the slope matches along each row, with exponential curves rising above the axis and falling below it.", echo=FALSE, fig.height=5}
+f <- function(x, y) y
+gx <- seq(-3, 3, length.out = 7); gy <- seq(-3, 3, length.out = 7); d <- expand.grid(x = gx, y = gy); m <- f(d$x, d$y) + 0*d$x; w <- diff(gx)[1]*0.38; h <- diff(gy)[1]*0.38; k <- 1/sqrt(1/w^2 + (m/h)^2)
+plot(NA, xlim = c(-3, 3), ylim = c(-3, 3), xlab = "x", ylab = "y", main = ""); abline(h = 0, v = 0, col = "gray80"); segments(d$x - k, d$y - m*k, d$x + k, d$y + m*k, col = "gray55")
+path <- function(x0, y0) for (s in c(-0.01, 0.01)) { x <- x0; y <- y0; X <- x; Y <- y; while (x >= -3 - 0.02 && x <= 3 + 0.02 && y >= -3 - 1 && y <= 3 + 1 && length(X) < 3000) { a <- f(x, y); b <- f(x + s/2, y + s*a/2); y <- y + s*b; x <- x + s; X <- c(X, x); Y <- c(Y, y) }; lines(X, Y, lwd = 3, col = "#1a4b8c") }
+path(0, 0.5); points(0, 0.5, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(0, 1.5); points(0, 1.5, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(0, -0.5); points(0, -0.5, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+path(0, -1.5); points(0, -1.5, pch = 4, lwd = 3, cex = 1.2, col = "#9a2820")
+```
+
+Every row has one slope. Above the axis they tilt up and below it they tilt down, and they get steeper as you move away. The line \(y = 0\) is an unstable equilibrium.
+
+</details>
+
+</details>
+
+</details>
+
 
 ### Example 4 {-}
 
@@ -1022,7 +1430,56 @@ ggplot() +
 ```
 
 
-\newpage
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+For each one, get all the \(y\)'s with \(dy\) and all the \(x\)'s with \(dx\). When you plot them, start with the points on the diagonals. The slopes there are easy.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. \(y = Cx\)
+2. \(y^2 - x^2 = C\)
+3. \(x^2 + y^2 = C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**1.**
+\[
+\frac{1}{y}\,dy = \frac{1}{x}\,dx \quad \Rightarrow \quad \ln|y| = \ln|x| + c \quad \Rightarrow \quad y = Cx
+\]
+Straight lines through the origin.
+
+**2.**
+\[
+y\,dy = x\,dx \quad \Rightarrow \quad \frac{y^2}{2} = \frac{x^2}{2} + c \quad \Rightarrow \quad y^2 - x^2 = C
+\]
+Hyperbolas.
+
+**3.**
+\[
+y\,dy = -x\,dx \quad \Rightarrow \quad \frac{y^2}{2} = -\frac{x^2}{2} + c \quad \Rightarrow \quad x^2 + y^2 = C
+\]
+Circles. Think about it: at any point on a circle, the tangent is at right angles to the radius. The radius has a slope of \(\frac{y}{x}\), so the tangent has a slope of \(-\frac{x}{y}\). That's our differential equation.
+
+```{r sf-ex4, fig.cap="Lines, hyperbolas and circles.", fig.alt="Three slope fields side by side. The first has straight lines through the origin, the second has hyperbolas, and the third has circles around the origin.", echo=FALSE, fig.width=9, fig.height=3.4}
+op <- par(mfrow = c(1, 3), mar = c(4, 4, 2, 1)); b <- "#1a4b8c"; z <- seq(-3.3, 3.3, 0.02); w <- seq(0, 2*pi, 0.02)
+f <- function(x, y) y/x; d <- expand.grid(x = c(-3:-1, 1:3), y = c(-3:-1, 1:3)); m <- f(d$x, d$y); k <- 0.33/sqrt(1 + m^2)
+plot(NA, xlim = c(-3.3, 3.3), ylim = c(-3.3, 3.3), asp = 1, xlab = "x", ylab = "y", main = "1. y/x"); abline(h = 0, v = 0, col = "gray80"); segments(d$x - k, d$y - m*k, d$x + k, d$y + m*k, col = "gray45", lwd = 1.5); for (s in c(-2, -0.5, 0.5, 2)) lines(z, s*z, lwd = 2.5, col = b)
+f <- function(x, y) x/y; d <- expand.grid(x = c(-3:-1, 1:3), y = c(-3:-1, 1:3)); m <- f(d$x, d$y); k <- 0.33/sqrt(1 + m^2)
+plot(NA, xlim = c(-3.3, 3.3), ylim = c(-3.3, 3.3), asp = 1, xlab = "x", ylab = "y", main = "2. x/y"); abline(h = 0, v = 0, col = "gray80"); segments(d$x - k, d$y - m*k, d$x + k, d$y + m*k, col = "gray45", lwd = 1.5); for (s in c(1, 4)) { lines(z, sqrt(z^2 + s), lwd = 2.5, col = b); lines(z, -sqrt(z^2 + s), lwd = 2.5, col = b); lines(sqrt(z^2 + s), z, lwd = 2.5, col = b); lines(-sqrt(z^2 + s), z, lwd = 2.5, col = b) }
+f <- function(x, y) -x/y; d <- expand.grid(x = c(-3:-1, 1:3), y = c(-3:-1, 1:3)); m <- f(d$x, d$y); k <- 0.33/sqrt(1 + m^2)
+plot(NA, xlim = c(-3.3, 3.3), ylim = c(-3.3, 3.3), asp = 1, xlab = "x", ylab = "y", main = "3. -x/y"); abline(h = 0, v = 0, col = "gray80"); segments(d$x - k, d$y - m*k, d$x + k, d$y + m*k, col = "gray45", lwd = 1.5); for (s in 1:3) lines(s*cos(w), s*sin(w), lwd = 2.5, col = b)
+par(op)
+```
+
+</details>
+
+</details>
+
+</details>
+
 
 ## Differential Equations: Modeling Change
 
@@ -1036,6 +1493,30 @@ ggplot() +
 1. Which of these is a derivative question?
 2. Which is an integral question?
 3. What would the third one require?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Rate, total, rule
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. The first one 2. The second one 3. A differential equation
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+- *How fast is a population growing right now?* You want a rate, so it's a **derivative**.
+- *How much carbon accumulated over a decade?* You want a total, so it's an **integral**.
+- *How does a system evolve if we only know how it changes?* You have a rule for the rate and you want the whole story. That's a **differential equation**.
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -1064,6 +1545,34 @@ y = 4t + C
 
 > A differential equation gives us a rule for change.  
 > The solution is a *family of functions.*
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What has a constant slope?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A straight line with a slope of 4. \(C\) is where it starts.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**What must it look like?** The rate never changes, so it goes up by 4 every time \(t\) goes up by 1.
+
+**The graph** is a straight line with a slope of 4.
+
+**Why \(+C\)?** The rate tells you how steep the line is, but not where it starts. Any line with a slope of 4 works.
+
+**What's \(C\)?** The amount at \(t = 0\). If \(y\) is the water in a tank, \(C\) is how much was in there before you turned on the tap.
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -1111,6 +1620,40 @@ different to
 \frac{dP}{dt} = 0.4t
 \]
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Where are you if \(P = 10\)? How about \(P = 1000\)? Work out both rates.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A big \(P\) means a fast rate, so growth speeds up. The 0.4 is a rate of 40% of the population per unit of time.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Large \(P\):** a large rate. At \(P = 1000\) it's 400 per year.
+
+**Small \(P\):** a small rate. At \(P = 10\) it's 4 per year.
+
+**Constant or accelerating?** Accelerating. A bigger population grows faster, which makes it bigger, which makes it grow faster.
+
+**Why exponential?** You need a function whose derivative is a multiple of itself. That's what \(e^{0.4t}\) does.
+
+**What does 0.4 mean?** At any moment, the population is growing at 40% of its current size per year (if \(t\) is in years).
+
+**Units:** per year, or \(\frac{1}{\text{year}}\).
+
+**\(0.4P\) or \(0.4t\)?** With \(0.4P\) the rate depends on how many there are, and you get an exponential. With \(0.4t\) the rate only depends on the clock, and it doesn't matter how many there are. Integrate that one and you get \(P = 0.2t^2 + C\), a parabola.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Doubling Time
@@ -1136,6 +1679,32 @@ t = \frac{\ln 2}{0.4}
 - Does doubling time depend on the initial population?
 - Why not?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Which letter disappeared when you solved it?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+No. \(P_0\) cancels.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\[
+t = \frac{\ln 2}{0.4} \approx 1.73
+\]
+
+There's no \(P_0\) in there. Going from 10 to 20 takes just as long as going from 1000 to 2000. A bigger population has farther to go, but it's growing faster by exactly the same factor.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ## Proportional Decay
@@ -1150,6 +1719,30 @@ t = \frac{\ln 2}{0.4}
 - What happens as \(t \to \infty\)?
 
 Exponential growth and decay have the same structure. Only the sign changes the long-term behavior.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Solve it the same way. What does \(e^{-0.3t}\) do when \(t\) is huge?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It shrinks instead of growing, and it heads for zero.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Flip the sign:** the rate is negative, so \(P\) goes down. The solution is \(P = P_0 e^{-0.3t}\).
+
+**As \(t \to \infty\):** \(e^{-0.3t} \to 0\), so \(P \to 0\). It never quite gets there. The less there is, the slower it goes.
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -1241,6 +1834,34 @@ ggplot() +
 
 ```
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Put each number into \(-0.5P + 2\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Positive, zero, negative. Everything heads for 4, so it's stable.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+| \(P\) | \(-0.5P + 2\) | Sign of \(dP/dt\) |
+|:-:|:-:|:-:|
+| 0 | 2 | \(+\) (rising) |
+| 4 | 0 | 0 (flat) |
+| 6 | \(-1\) | \(-\) (falling) |
+
+Below 4 you go up. Above 4 you come down. Both ways you're heading for 4, so \(P = 4\) is a **stable** equilibrium.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Predicting Behavior
@@ -1249,6 +1870,33 @@ ggplot() +
 - If \(P(0) = 8\), what happens?
 
 We can predict long-term behavior without solving explicitly.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Which side of 4 are you on?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Both end up at 4. One rises to it and the other falls to it.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+- **\(P(0) = 1\):** it's below 4, so the slope is positive. It rises quickly at first and levels off at 4.
+- **\(P(0) = 8\):** it's above 4, so the slope is negative. It drops quickly at first and levels off at 4.
+
+```{r de-predict, fig.cap="Both paths head for 4.", fig.alt="Two curves over 10 time units. One rises from 1 and the other falls from 8, and both level off at a dashed line at 4.", echo=FALSE, fig.height=4}
+curve(4 - 3*exp(-0.5*x), 0, 10, lwd = 3, col = "#1a4b8c", ylim = c(0, 8), xlab = "t", ylab = "P(t)"); curve(4 + 4*exp(-0.5*x), 0, 10, lwd = 3, col = "#9a2820", add = TRUE); abline(h = 4, lty = 2, col = "gray40"); text(0.3, 1.6, "P(0) = 1", pos = 4, col = "#1a4b8c"); text(0.6, 7, "P(0) = 8", pos = 4, col = "#9a2820")
+```
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -1264,6 +1912,30 @@ An equilibrium occurs when:
 
 - What does this mean physically?
 - What does a solution look like if slope is zero everywhere?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What does a bathtub do if the tap and the drain run at the same rate?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Nothing is changing overall. The solution is a horizontal line.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Physically:** whatever comes in is balanced by what goes out. Things can still be happening, like water running through a bathtub, but the level stays the same.
+
+**On a graph:** if the slope is zero for all time, you get a horizontal line. Start there and you stay there.
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -1282,6 +1954,32 @@ An equilibrium occurs when:
 
 - If \(P\) is slightly above 0, what happens?
 - If \(P\) is slightly above \(K\), what happens?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Two things multiplied together make zero. When does that happen?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Two equilibria: \(P = 0\) (unstable) and \(P = K\) (stable)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Equilibria:** \(rP\left(1 - \frac{P}{K}\right) = 0\) when \(P = 0\) or when \(1 - \frac{P}{K} = 0\), which means \(P = K\). That's two.
+
+**A bit above 0:** \(P\) is positive and \(1 - \frac{P}{K}\) is close to 1, so the rate is positive. The population grows away from 0. **Unstable.**
+
+**A bit above \(K\):** \(1 - \frac{P}{K}\) is negative, so the rate is negative. The population falls back to \(K\). **Stable.**
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -1309,6 +2007,34 @@ P = \frac{K}{2}
 - Why is growth fastest at half capacity?
 - Why not at maximum population?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+It has a \(P^2\) in it, with a minus sign in front.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It's an upside-down parabola with its peak at \(P = \frac{K}{2}\).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Type of function:** quadratic. The \(P^2\) term is negative, so it opens downward.
+
+**The maximum:** it's zero at \(P = 0\) and \(P = K\), and a parabola is symmetric, so the top is halfway between them, at \(\frac{K}{2}\).
+
+**Why at half capacity?** There are plenty of animals to reproduce, and there's still plenty of room.
+
+**Why not at maximum population?** At \(K\) there are lots of animals and nothing left to share. Births only just replace deaths, so the growth rate is zero.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ## Adding Harvesting
@@ -1335,6 +2061,36 @@ The maximum natural growth rate (at \(P = K/2\)) is:
 - If \(H\) is slightly less, what changes?
 - Is there a threshold population?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The top of the parabola is \(\frac{rK}{4}\). What happens to a parabola if you subtract more than its height?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(-H\) is a constant harvest. Take more than \(\frac{rK}{4}\) and the population collapses. Take a little less and there's a threshold.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**The \(-H\) term:** a fixed number removed each year. It's constant, not proportional. You take the same number of fish whether there are 10,000 or 100.
+
+**If \(H\) is bigger than \(\frac{rK}{4}\):** even at its best, the population can't replace what you're taking. The rate is negative everywhere, and the population has to fall to zero.
+
+**Can it recover?** Not while you keep harvesting at that rate. If you stop while there are still some left, it can.
+
+**If \(H\) is slightly less:** two equilibria appear, close together on either side of \(\frac{K}{2}\). The upper one is stable and the lower one is unstable.
+
+**The threshold** is the lower one. Above it the population settles at the upper equilibrium. Below it, it collapses. And the closer \(H\) is to \(\frac{rK}{4}\), the smaller your safety margin.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ## Structural Thinking
@@ -1345,6 +2101,34 @@ Discuss in pairs:
 2. What can slope fields tell you without solving?
 3. Why are nonlinear models often more realistic?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What did you find out from the sign table before you did any integration?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. A formula, or an understanding of where it's going
+2. Equilibria, stability, and the long run
+3. Real systems have limits.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**1.** Solving gives you a formula: the value at any time. Analyzing the structure tells you where the system ends up and what happens if it's disturbed, and you can often do that when you can't solve it at all.
+
+**2.** Where the equilibria are, whether they're stable, whether solutions rise or fall, and what happens in the long run.
+
+**3.** Linear models can only grow forever, shrink forever, or settle at one value. Real systems run out of food and space. They have thresholds. You need something like a \(P^2\) to get that.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ## Big Picture
@@ -1353,7 +2137,6 @@ Discuss in pairs:
 - Integral → accumulation
 - Differential equation → rule for change
 
-We move from computing change to modeling entire systems.
 
 **Final Reflection**
 
@@ -1363,7 +2146,31 @@ If you were modeling climate, fisheries, disease or carbon cycles, what matters 
 - Or the structure of the system?
 
 
-\newpage
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+If you were running a fishery, would you rather know the population to three decimal places, or know that there's a threshold?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+I'd say the structure.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+There are always numbers you don't know exactly: this year's \(r\), next year's weather. The formula is only as good as those numbers.
+
+The structure holds up better. Knowing that a fishery has a threshold, and roughly where it is, tells you to stay well away from it. You don't need three decimal places for that.
+
+You can make a good case the other way. If you need a number, such as how long until a lake is safe to swim in, you need the formula.
+
+</details>
+
+</details>
+
+</details>
+
 
 
 ## Modeling Heat Transfer with Differential Equations 
@@ -1400,6 +2207,34 @@ Discuss:
 
 Write down at least two possible ideas.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Two cups of tea, one in the fridge and one in a hot car. Which one cools faster?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The gap between the water and the room is the big one. The cup matters too.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**1.** How hot the water is, how cold the room is, what the cup is made of, how much water there is, the size of its surface, and whether there's a lid or a breeze.
+
+**2.** Yes. Hot water cools faster than warm water.
+
+**3.** Yes. If the room is at the same temperature as the water, nothing happens.
+
+**4.** Not directly. The water doesn't know what time it is. The rate changes over time because the *temperature* changes over time.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Part 2: Three Possible Models {-}
@@ -1423,6 +2258,30 @@ Questions:
 - What does this assume about the physics?
 - What kind of graph does this produce?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Keep going for a week. What temperature is the water?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It loses the same number of degrees every minute, forever. The graph is a straight line going down.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**The physics:** it says that nothing about the water or the room matters. Boiling water and lukewarm water would cool at the same speed.
+
+**The graph:** a straight line with a slope of \(-c\). Wait long enough and it goes below room temperature, then below freezing, then below absolute zero. That's a problem.
+
+</details>
+
+</details>
+
+</details>
+
+
 
 
 #### Model B: Proportional to Temperature {-}
@@ -1439,6 +2298,30 @@ Questions:
 
 - What physical situation would make this reasonable?
 - What does this assume about the environment?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Where does \(e^{-rt}\) end up?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It would make sense if the surroundings were at 0 degrees.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**When it's reasonable:** if the cup is sitting somewhere at 0°. Then the temperature *is* the gap between the cup and its surroundings.
+
+**What it assumes:** that everything cools toward zero, whatever room it's in. It also depends on your thermometer, because 0°C and 0°F aren't the same temperature.
+
+</details>
+
+</details>
+
+</details>
+
 
 
 ---
@@ -1463,6 +2346,30 @@ Questions:
 - Why subtract \(T_s\)?
 - Why does this make more physical sense than Model B?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What happens to the rate when \(T = T_s\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Heat flows because of the *difference* in temperature. No difference, no cooling.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Why subtract \(T_s\)?** The rate should be zero when the water reaches room temperature. \(T - T_s\) does that.
+
+**Why is it better than Model B?** Model B heads for zero. Model C heads for the temperature of the room, and that's what your coffee does. It works for a cold drink on a hot day as well: \(T - T_s\) is negative, so the rate is positive, and it warms up.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Part 3: Compare the Assumptions {-}
@@ -1480,6 +2387,32 @@ Discuss:
 1. Which model predicts temperature going below room temperature?
 2. Which model predicts temperature approaching zero?
 3. Which model predicts temperature approaching room temperature?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Let \(t\) get very big in each one.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. A 2. B 3. C
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+| Model | Long-Term Behavior | Physical Issue |
+|:-:|:--|:--|
+| A | Keeps falling forever | Goes below room temperature, and then below anything possible |
+| B | Approaches 0 | Ignores the room, unless the room is at 0 |
+| C | Approaches room temperature | Assumes that \(k\) and the room temperature stay constant |
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -1592,6 +2525,33 @@ Questions:
 - What does \(c\) represent physically?
 - How could we determine \(c\) using measurements?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+It's the slope of a straight line. How many points do you need?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(c\) is the number of degrees lost per minute. Measure the temperature at one more time.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(c\) is the cooling rate, in degrees per minute.
+
+You know \(T_0\). Measure the temperature \(T_1\) at time \(t_1\) and solve:
+\[
+T_1 = T_0 - ct_1 \quad \Rightarrow \quad c = \frac{T_0 - T_1}{t_1}
+\]
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 #### Model B: Rate Proportional to Temperature {-}
@@ -1648,6 +2608,38 @@ Questions:
 
 - What does \(r\) control in this model?
 - If we measure temperature after 5 minutes, could we solve for \(r\)?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You'll need a logarithm to get \(r\) out of the exponent.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Yes: \(r = \frac{1}{5}\ln\left(\frac{T_0}{T(5)}\right)\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(r\) controls how fast it cools. A big \(r\) means a steep drop.
+
+Put in \(t = 5\):
+\[
+\begin{aligned}
+T(5) &= T_0 e^{-5r} \\
+\frac{T(5)}{T_0} &= e^{-5r} \\
+\ln\left(\frac{T(5)}{T_0}\right) &= -5r \\
+r &= \frac{1}{5}\ln\left(\frac{T_0}{T(5)}\right)
+\end{aligned}
+\]
+
+</details>
+
+</details>
+
+</details>
+
 - How?
 
 ---
@@ -1712,6 +2704,43 @@ Questions:
 - How could we use our 5-minute measurement to determine \(k\)?
 - Why does this model behave differently from Model B in the long term?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Subtract room temperature from everything first. Then it's the same as Model B.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(k = \frac{1}{5}\ln\left(\frac{T_0 - T_s}{T(5) - T_s}\right)\). It heads for \(T_s\) instead of zero.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**What affects \(k\):** the material of the cup, its shape, how much water is in it, a lid, a breeze. Metal has a big \(k\) and polystyrene has a small one.
+
+**Finding \(k\):**
+\[
+\begin{aligned}
+T(5) &= T_s + (T_0 - T_s)e^{-5k} \\
+\frac{T(5) - T_s}{T_0 - T_s} &= e^{-5k} \\
+k &= \frac{1}{5}\ln\left(\frac{T_0 - T_s}{T(5) - T_s}\right)
+\end{aligned}
+\]
+
+**In the long run:** \(e^{-kt} \to 0\), so all that's left is \(T_s\). Model B has no \(T_s\) in it, so it goes to zero.
+
+```{r de-cooling, fig.cap="The three models with the same start and the same first 5 minutes.", fig.alt="Three cooling curves from 90 degrees over 60 minutes. Model A is a straight line that reaches freezing and below. Model B curves down toward zero. Model C levels off at a dashed line at 20 degrees.", echo=FALSE, fig.height=4.5}
+curve(90 - 2*x, 0, 60, lwd = 3, lty = 4, col = "#1a5e3a", ylim = c(-20, 95), xlab = "Minutes", ylab = "Temperature (C)"); curve(90*exp(-log(90/80)/5*x), 0, 60, lwd = 3, lty = 2, col = "#9a2820", add = TRUE); curve(20 + 70*exp(-log(70/60)/5*x), 0, 60, lwd = 3, col = "#1a4b8c", add = TRUE); abline(h = 20, lty = 3, col = "gray40"); text(6, 15, "Room: 20 C", col = "gray30"); legend("topright", c("A: straight line", "B: heads for 0", "C: heads for room temperature"), lwd = 3, lty = c(4, 2, 1), col = c("#1a5e3a", "#9a2820", "#1a4b8c"), bty = "n")
+```
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 #### Big Picture {-}
@@ -1726,7 +2755,6 @@ So the next question becomes:
 
 How can we use our measurements to estimate the rate constants?
 
-That is where modeling meets experiment.
 
 
 #### How could we find c, r and k? {-}
@@ -1765,11 +2793,50 @@ Can you predict the temperature of the three cups at
 
 :::
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Find \(k\) for each cup first. Do them one at a time.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It depends on what we measured in class. Find \(k\) for each cup, then put in \(t = 60\).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+For each cup:
+
+1. Work out \(k\) from the starting temperature \(T_0\), the measurement \(T_1\) at time \(t_1\), and the room temperature \(T_s\):
+\[
+k = \frac{1}{t_1}\ln\left(\frac{T_0 - T_s}{T_1 - T_s}\right)
+\]
+2. Put it back into the model with \(t = 60\):
+\[
+T(60) = T_s + (T_0 - T_s)e^{-60k}
+\]
+
+**An example with made-up numbers:** the room is at 20°C, the water starts at 90°C, and it's 80°C after 5 minutes.
+\[
+k = \frac{1}{5}\ln\left(\frac{70}{60}\right) \approx 0.0308 \text{ per minute}
+\]
+\[
+T(60) = 20 + 70e^{-0.0308(60)} \approx 20 + 70(0.157) \approx 31°\text{C}
+\]
+
+Before you calculate anything, put the cups in order. Which one should have the biggest \(k\)?
+
+</details>
+
+</details>
+
+</details>
 
 
 
 
-\newpage
+
 
 ## Real-World Application: How Fast Does Permafrost Respond to Warming?
 
@@ -1814,6 +2881,34 @@ Discuss:
 2. What would make \(k\) larger?
 3. What would make \(k\) smaller?
 4. If \(T_g = T_a\), what happens?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+It's the cup again. What would be the lid?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(k\) is how strongly the ground is connected to the air. Snow and moss make it smaller.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**1.** How quickly the ground responds to the air. A big \(k\) means it keeps up. A small \(k\) means it lags behind.
+
+**2. Larger \(k\):** bare ground, thin soil, wet soil that conducts heat well, no snow.
+
+**3. Smaller \(k\):** a thick blanket of snow, moss or peat. They insulate the ground, just like the polystyrene cup. The ice in the ground slows it down as well, because it takes a lot of heat to melt ice.
+
+**4.** Nothing. The gap is zero, so the rate is zero.
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -1896,6 +2991,34 @@ t = \frac{\ln(4)}{0.15}
 
 Compute this value.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(\ln(4) \approx 1.386\)
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 9.2 years
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\[
+t = \frac{\ln(4)}{0.15} = \frac{1.386}{0.15} \approx 9.24 \text{ years}
+\]
+
+```{r de-permafrost, fig.cap="The ground temperature closing in on 0 degrees.", fig.alt="Curve rising from negative 4 toward a dashed line at 0 over 30 years, passing through negative 1 at 9.2 years.", echo=FALSE, fig.height=4}
+curve(-4*exp(-0.15*x), 0, 30, lwd = 3, col = "#1a4b8c", ylim = c(-4, 0.3), xlab = "Years", ylab = "Ground temperature (C)"); abline(h = 0, lty = 2, col = "gray40"); points(log(4)/0.15, -1, pch = 19, cex = 1.5, col = "#9a2820"); text(log(4)/0.15, -1, "9.2 years", pos = 4, col = "#9a2820")
+```
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Step 6: Interpret the Result {-}
@@ -1904,6 +3027,36 @@ Compute this value.
 2. What determines how quickly it responds?
 3. If \(k\) were smaller, what would happen to the response time?
 4. If \(k\) were larger, what would happen?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Look at where \(k\) is in \(t = \frac{\ln(4)}{k}\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. No, it lags by years. 2. \(k\) and the size of the gap 3. Slower 4. Faster
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**1.** No. The air changed straight away in our model, and the ground took more than nine years to cover three quarters of the gap.
+
+**2.** \(k\), and how far there is to go.
+
+**3.** \(k\) is on the bottom of the fraction. Halve it and the time doubles, to about 18 years.
+
+**4.** Double it and the time halves, to about 4.6 years.
+
+The lag cuts both ways. The ground hasn't caught up with the warming we've already had, so it would keep warming for years even if the air stopped today.
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -1915,6 +3068,32 @@ If warming causes ground temperature to approach 0°C more quickly:
 
 - What might happen to stored carbon?
 - What feedbacks might occur?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What happens to food when you unplug the freezer?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It rots and gives off carbon dioxide and methane, and that causes more warming.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**The stored carbon:** it's dead plants that never rotted because they were frozen. Once the ground thaws, microbes get to work, and they release carbon dioxide. Where it's wet and there's no oxygen, they release methane.
+
+**The feedback:** both are greenhouse gases. More of them means more warming, which means more thawing, which means more gas. That's a positive feedback, and "positive" here doesn't mean good.
+
+In our model, \(T_a\) was a constant. With this feedback, \(T_a\) would go up as the ground thaws. That would be a harder equation.
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -1932,8 +3111,6 @@ In permafrost:
 
 The math is the same. Only the context changed. That's a big part of why differential equations are worth learning: the same structure keeps turning up in very different systems.
 
-
-\newpage
 
 ## Practice Practice Practice
 
@@ -2089,6 +3266,54 @@ Write the **letter of the slope field (A–I)** that matches each differential e
 | $$\dfrac{dy}{dx} = y^3 - y$$ |  |
 | $$\dfrac{dy}{dx} = x - y$$ |  |
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Sort them first. Slope depends only on \(x\): the columns match. Only on \(y\): the rows match. On both: look for where it's flat.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+| Equation | Field |
+|:-:|:-:|
+| \(x + y\) | E |
+| \(e^{-x}\) | H |
+| \(y(1-y)\) | B |
+| \(x^2 - y^2\) | I |
+| \(2y + 1\) | A |
+| \(\cos(x)\) | F |
+| \(x^2\) | C |
+| \(y^3 - y\) | G |
+| \(x - y\) | D |
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Only \(x\) (columns match): C, F and H**
+
+- \(e^{-x}\) is never zero or negative, so it always tilts up, steep on the left and nearly flat on the right: **H**
+- \(\cos(x)\) goes up and down in waves: **F**
+- \(x^2\) is flat at \(x = 0\) and tilts up on both sides: **C**
+
+**Only \(y\) (rows match): A, B and G**
+
+- \(y(1 - y)\) is flat at \(y = 0\) and \(y = 1\): **B**
+- \(2y + 1\) is flat at one place, \(y = -\frac{1}{2}\): **A**
+- \(y^3 - y\) is flat at three places, \(y = -1\), 0 and 1: **G**
+
+**Both: D, E and I**
+
+- \(x + y\) is flat along \(y = -x\): **E**
+- \(x^2 - y^2\) is flat along both diagonals: **I**
+- \(x - y\) is flat along \(y = x\): **D**
+
+</details>
+
+</details>
+
+</details>
+
+
 
 
 
@@ -2154,6 +3379,259 @@ Problems are ordered roughly from **easiest to hardest**.
 \]
 
 ---
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Divide so that everything with a \(y\) in it is on the left with \(dy\). For 8, 9 and 10 you'll need partial fractions.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. \(y = Ce^{3t}\)
+2. \(y = Ce^{-0.6t}\)
+3. \(y = Ce^{t^2/2}\)
+4. \(y = 1 + Ce^{2t}\)
+5. \(y = -2 + Ce^{t^2/2}\)
+6. \(\ln\lvert y\rvert + y = t + C\)
+7. \(y = \frac{1}{C - t}\)
+8. \(\frac{y-1}{y+1} = Ce^{2t}\)
+9. \(\frac{P}{4-P} = Ce^{4t}\)
+10. \(\frac{P}{3-P} = Ce^{\frac{3}{2}t^2}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+---
+
+**1.** \(\dfrac{dy}{dt}=3y\)
+
+Separate and integrate:
+\[
+\frac{1}{y}\,dy = 3\,dt
+\]
+\[
+\ln|y| = 3t + C
+\]
+Exponentiate:
+\[
+y = Ce^{3t}
+\]
+
+---
+
+**2.** \(\dfrac{dy}{dt}=-0.6y\) 
+
+\[
+\frac{1}{y}\,dy = -0.6\,dt
+\]
+\[
+\ln|y| = -0.6t + C
+\]
+\[
+y = Ce^{-0.6t}
+\]
+
+---
+
+**3.** \(\dfrac{dy}{dt}=t\,y\)
+
+\[
+\frac{1}{y}\,dy = t\,dt
+\]
+\[
+\ln|y| = \frac{t^2}{2} + C
+\]
+\[
+y = Ce^{t^2/2}
+\]
+
+---
+
+**4.** \(\dfrac{dy}{dt}=2(y-1)\) 
+
+\[
+\frac{1}{y-1}\,dy = 2\,dt
+\]
+\[
+\ln|y-1| = 2t + C
+\]
+\[
+y - 1 = Ce^{2t}
+\]
+\[
+y = 1 + Ce^{2t}
+\]
+
+---
+
+**5.** \(\dfrac{dy}{dt}=t(y+2)\) 
+
+\[
+\frac{1}{y+2}\,dy = t\,dt
+\]
+\[
+\ln|y+2| = \frac{t^2}{2} + C
+\]
+\[
+y+2 = Ce^{t^2/2}
+\]
+\[
+y = -2 + Ce^{t^2/2}
+\]
+
+---
+
+**6.** \(\dfrac{dy}{dt}=\dfrac{y}{1+y}\)
+
+Separate:
+\[
+\frac{1+y}{y}\,dy = dt
+\]
+Rewrite:
+\[
+\left(\frac{1}{y}+1\right)dy = dt
+\]
+Integrate:
+\[
+\ln|y| + y = t + C
+\]
+
+So the (implicit) solution is:
+\[
+\boxed{\ln|y| + y = t + C}
+\]
+(An explicit formula for \(y(t)\) is not elementary.)
+
+---
+
+**7.** \(\dfrac{dy}{dt}=y^2\)
+
+\[
+\frac{1}{y^2}\,dy = dt
+\]
+\[
+\int y^{-2}\,dy = \int 1\,dt
+\]
+\[
+-\,\frac{1}{y} = t + C
+\]
+Solve for \(y\):
+\[
+\frac{1}{y} = -t + C
+\]
+\[
+y = \frac{1}{C - t}
+\]
+
+---
+
+**8.** \(\dfrac{dy}{dt}=y^2-1\) 
+
+Separate:
+\[
+\frac{dy}{y^2-1}=dt
+\]
+Use partial fractions:
+\[
+\frac{1}{y^2-1}=\frac{1}{(y-1)(y+1)}
+=\frac{1}{2}\left(\frac{1}{y-1}-\frac{1}{y+1}\right)
+\]
+Integrate:
+\[
+\int \frac{dy}{y^2-1}
+= \frac{1}{2}\int\left(\frac{1}{y-1}-\frac{1}{y+1}\right)dy
+= t + C
+\]
+\[
+\frac{1}{2}\left(\ln|y-1|-\ln|y+1|\right)=t+C
+\]
+\[
+\frac{1}{2}\ln\left|\frac{y-1}{y+1}\right|=t+C
+\]
+\[
+\ln\left|\frac{y-1}{y+1}\right|=2t+C
+\]
+Equivalent implicit form:
+\[
+\boxed{\frac{y-1}{y+1}=Ce^{2t}}
+\]
+
+---
+
+**9.** \(\dfrac{dP}{dt}=P(4-P)\)
+
+Separate:
+\[
+\frac{dP}{P(4-P)}=dt
+\]
+Partial fractions:
+\[
+\frac{1}{P(4-P)}=\frac{1}{4}\left(\frac{1}{P}+\frac{1}{4-P}\right)
+\]
+Integrate:
+\[
+\int \frac{dP}{P(4-P)}
+=\frac{1}{4}\int\left(\frac{1}{P}+\frac{1}{4-P}\right)dP
+= t + C
+\]
+\[
+\frac{1}{4}\left(\ln|P|-\ln|4-P|\right)=t+C
+\]
+\[
+\frac{1}{4}\ln\left|\frac{P}{4-P}\right|=t+C
+\]
+\[
+\ln\left|\frac{P}{4-P}\right|=4t+C
+\]
+Equivalent implicit form:
+\[
+\boxed{\frac{P}{4-P}=Ce^{4t}}
+\]
+(You can solve explicitly if desired.)
+
+---
+
+**10.** \(\dfrac{dP}{dt}=t\,P(3-P)\)
+
+Separate:
+\[
+\frac{dP}{P(3-P)} = t\,dt
+\]
+Partial fractions:
+\[
+\frac{1}{P(3-P)}=\frac{1}{3}\left(\frac{1}{P}+\frac{1}{3-P}\right)
+\]
+Integrate both sides:
+\[
+\frac{1}{3}\int\left(\frac{1}{P}+\frac{1}{3-P}\right)dP
+= \int t\,dt
+\]
+\[
+\frac{1}{3}\left(\ln|P|-\ln|3-P|\right)=\frac{t^2}{2}+C
+\]
+\[
+\frac{1}{3}\ln\left|\frac{P}{3-P}\right|=\frac{t^2}{2}+C
+\]
+\[
+\ln\left|\frac{P}{3-P}\right|=\frac{3}{2}t^2 + C
+\]
+Equivalent implicit form:
+\[
+\boxed{\frac{P}{3-P}=Ce^{\frac{3}{2}t^2}}
+\]
+
+---
+
+**A note on the \(C\)'s:** the \(C\) at the end usually isn't the same number as the one you started with. We keep calling it \(C\) because it's still just a constant.
+
+</details>
+
+</details>
+
+</details>
+
+
 
 **11**
 
@@ -2253,6 +3731,34 @@ D) Because separation of variables requires exponential solutions
 
 ---
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+For each one, ask what you couldn't do if you skipped the step.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+11\. A  12\. B  13\. C  14\. C  15\. B
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**11. A.** You want each side to have only one variable. Then you can integrate each side.
+
+**12. B.** Divide by \(y\) and multiply by \(dt\). C is a true equation, but \(y\) is still on the same side as \(dt\).
+
+**13. C.** Each side is now an ordinary integral in one variable.
+
+**14. C.** The left side is integrated with respect to \(y\) and the right side with respect to \(t\).
+
+**15. B.** We want a formula for \(y\), not for \(\ln|y|\).
+
+</details>
+
+</details>
+
+</details>
 
 
 ## Part III. Separation of Variables with Initial Conditions {-}
@@ -2342,6 +3848,423 @@ Then use the **initial condition** to determine the constant and write the **spe
 
 ---
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Solve it exactly like Part II, then put in \(t = 0\) to get \(C\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. \(y = 5e^{2t}\)
+2. \(y = 12e^{-0.5t}\)
+3. \(y = 4e^{t^2/2}\)
+4. \(y = 2 + 3e^{3t}\)
+5. \(y = e^{t^2/2} - 1\)
+6. \(y = \frac{1}{\frac{1}{2} - t} = \frac{2}{1 - 2t}\)
+7. \(\frac{y-2}{y+2} = \frac{1}{5}e^{4t}\)
+8. \(P = \frac{5}{1 + 4e^{-5t}}\)
+9. \(P = \frac{3}{1 + \frac{1}{2}e^{-3t}}\)
+10. \(P = \frac{4}{1 + 3e^{-2t^2}}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+---
+
+**1.**
+\[
+\frac{dy}{dt}=2y, \quad y(0)=5
+\]
+
+Separate:
+\[
+\frac{1}{y}dy = 2dt
+\]
+
+Integrate:
+\[
+\ln|y| = 2t + C
+\]
+
+Exponentiate:
+\[
+y = Ce^{2t}
+\]
+
+Apply initial condition:
+
+\[
+5 = Ce^0
+\]
+
+\[
+C = 5
+\]
+
+Final solution:
+
+\[
+y = 5e^{2t}
+\]
+
+---
+
+**2.**
+\[
+\frac{dy}{dt}=-0.5y, \quad y(0)=12
+\]
+
+Separate:
+\[
+\frac{1}{y}dy = -0.5dt
+\]
+
+Integrate:
+\[
+\ln|y| = -0.5t + C
+\]
+
+\[
+y = Ce^{-0.5t}
+\]
+
+Initial condition:
+
+\[
+12 = C
+\]
+
+Solution:
+
+\[
+y = 12e^{-0.5t}
+\]
+
+---
+
+**3.**
+\[
+\frac{dy}{dt}=ty, \quad y(0)=4
+\]
+
+Separate:
+
+\[
+\frac{1}{y}dy = tdt
+\]
+
+Integrate:
+
+\[
+\ln|y| = \frac{t^2}{2} + C
+\]
+
+\[
+y = Ce^{t^2/2}
+\]
+
+Initial condition:
+
+\[
+4 = C
+\]
+
+Solution:
+
+\[
+y = 4e^{t^2/2}
+\]
+
+---
+
+**4.**
+\[
+\frac{dy}{dt}=3(y-2), \quad y(0)=5
+\]
+
+Separate:
+
+\[
+\frac{1}{y-2}dy = 3dt
+\]
+
+Integrate:
+
+\[
+\ln|y-2| = 3t + C
+\]
+
+\[
+y-2 = Ce^{3t}
+\]
+
+Initial condition:
+
+\[
+3 = C
+\]
+
+Solution:
+
+\[
+y = 2 + 3e^{3t}
+\]
+
+---
+
+**5.**
+
+\[
+\frac{dy}{dt}=t(y+1), \quad y(0)=0
+\]
+
+Separate:
+
+\[
+\frac{1}{y+1}dy = tdt
+\]
+
+Integrate:
+
+\[
+\ln|y+1| = \frac{t^2}{2} + C
+\]
+
+\[
+y+1 = Ce^{t^2/2}
+\]
+
+Initial condition:
+
+\[
+1 = C
+\]
+
+Solution:
+
+\[
+y = e^{t^2/2} - 1
+\]
+
+---
+
+**6.**
+
+\[
+\frac{dy}{dt}=y^2, \quad y(0)=2
+\]
+
+Separate:
+
+\[
+\frac{1}{y^2}dy = dt
+\]
+
+Integrate:
+
+\[
+-\frac{1}{y} = t + C
+\]
+
+\[
+\frac{1}{y} = C - t
+\]
+
+Initial condition:
+
+\[
+\frac{1}{2} = C
+\]
+
+Solution:
+
+\[
+y = \frac{1}{\frac{1}{2} - t}
+\]
+
+---
+
+**7.**
+
+\[
+\frac{dy}{dt}=y^2-4, \quad y(0)=3
+\]
+
+Separate:
+
+\[
+\frac{dy}{y^2-4} = dt
+\]
+
+Factor:
+
+\[
+y^2-4=(y-2)(y+2)
+\]
+
+Partial fractions:
+
+\[
+\frac{1}{y^2-4}
+= \frac{1}{4}\left(\frac{1}{y-2}-\frac{1}{y+2}\right)
+\]
+
+Integrate:
+
+\[
+\frac{1}{4}\ln\left|\frac{y-2}{y+2}\right| = t + C
+\]
+
+Initial condition:
+
+\[
+\frac{1}{4}\ln\left(\frac{1}{5}\right)=C
+\]
+
+Solution (implicit):
+
+\[
+\ln\left|\frac{y-2}{y+2}\right| = 4t + \ln\left(\frac{1}{5}\right)
+\]
+
+---
+
+**8.**
+
+\[
+\frac{dP}{dt}=P(5-P), \quad P(0)=1
+\]
+
+Separate:
+
+\[
+\frac{dP}{P(5-P)}=dt
+\]
+
+Partial fractions:
+
+\[
+\frac{1}{P(5-P)}=\frac{1}{5}\left(\frac{1}{P}+\frac{1}{5-P}\right)
+\]
+
+Integrate:
+
+\[
+\frac{1}{5}\ln\left|\frac{P}{5-P}\right| = t + C
+\]
+
+Initial condition:
+
+\[
+\frac{1}{5}\ln\left(\frac{1}{4}\right)=C
+\]
+
+Solution (implicit):
+
+\[
+\ln\left|\frac{P}{5-P}\right| = 5t + \ln\left(\frac{1}{4}\right)
+\]
+
+---
+
+**9.**
+
+\[
+\frac{dP}{dt}=P(3-P), \quad P(0)=2
+\]
+
+Separate:
+
+\[
+\frac{dP}{P(3-P)} = dt
+\]
+
+Partial fractions:
+
+\[
+\frac{1}{3}\left(\frac{1}{P}+\frac{1}{3-P}\right)
+\]
+
+Integrate:
+
+\[
+\frac{1}{3}\ln\left|\frac{P}{3-P}\right| = t + C
+\]
+
+Initial condition:
+
+\[
+\frac{1}{3}\ln(2)=C
+\]
+
+Solution (implicit):
+
+\[
+\ln\left|\frac{P}{3-P}\right| = 3t + \ln(2)
+\]
+
+---
+
+**10.**
+
+\[
+\frac{dP}{dt}=tP(4-P), \quad P(0)=1
+\]
+
+Separate:
+
+\[
+\frac{dP}{P(4-P)} = tdt
+\]
+
+Partial fractions:
+
+\[
+\frac{1}{4}\left(\frac{1}{P}+\frac{1}{4-P}\right)
+\]
+
+Integrate:
+
+\[
+\frac{1}{4}\ln\left|\frac{P}{4-P}\right| = \frac{t^2}{2} + C
+\]
+
+Initial condition:
+
+\[
+\frac{1}{4}\ln\left(\frac{1}{3}\right)=C
+\]
+
+Solution:
+
+\[
+\ln\left|\frac{P}{4-P}\right|
+= 2t^2 + \ln\left(\frac{1}{3}\right)
+\]
+
+---
+
+
+**Getting \(P\) on its own (8, 9 and 10)**
+
+Take question 8. Take \(e\) to the power of both sides:
+\[
+\frac{P}{5 - P} = \frac{1}{4}e^{5t}
+\]
+Turn both sides upside down, and then split up the left side:
+\[
+\frac{5}{P} - 1 = 4e^{-5t} \quad \Rightarrow \quad P = \frac{5}{1 + 4e^{-5t}}
+\]
+Check it: at \(t = 0\), \(P = \frac{5}{5} = 1\). And as \(t \to \infty\), \(P \to 5\). The other two work the same way.
+
+</details>
+
+</details>
+
+</details>
+
+
 **11. What is the purpose of the initial condition in an initial value problem (IVP)?**
 
 A) It helps separate the variables correctly.  
@@ -2418,6 +4341,38 @@ C) Because one constant always equals zero.
 
 D) Because the initial condition removes one of the constants automatically.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Think about the order you do things in: separate, integrate, then use the starting value.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+11\. B  12\. B  13\. A  14\. C  15\. B  16\. B
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**11. B.** It picks the one solution that goes through your starting point.
+
+**12. B.** You can only integrate a side that has one variable in it.
+
+**13. A.** You need a function whose derivative is \(k\) times itself, and that's \(e^{kt}\).
+
+**14. C.** Every indefinite integral comes with a constant.
+
+**15. B.** Before you integrate, there's no \(C\) to solve for.
+
+**16. B.** If you have \(\ln|y| + C_1 = kt + C_2\), move \(C_1\) across. \(C_2 - C_1\) is just another constant, so call it \(C\).
+
+</details>
+
+</details>
+
+</details>
+
+
 ## Part IV. Determining the Rate Constant from Two Points {-}
 
 For each problem below:
@@ -2490,6 +4445,260 @@ P(0) = 5, \qquad P(6) = 15
 
 ---
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The first point gives you \(C\) straight away. Put the second point in and take logs to get \(k\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. \(k = \frac{\ln 5}{3} \approx 0.536\), \(y = 4e^{0.536t}\)
+2. \(k = \frac{\ln 8}{5} \approx 0.416\), \(P = 10e^{0.416t}\)
+3. \(k = \frac{\ln 3}{4} \approx 0.275\), \(N = 6e^{0.275t}\)
+4. \(k = \frac{\ln(3/4)}{2} \approx -0.144\), \(C = 12e^{-0.144t}\)
+5. \(k = \frac{\ln 3}{6} \approx 0.183\), \(P = 5e^{0.183t}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+---
+
+**1.**
+
+\[
+\frac{dy}{dt}=ky,\qquad y(0)=4,\qquad y(3)=20
+\]
+
+General solution:
+
+\[
+y = Ce^{kt}
+\]
+
+Initial condition:
+
+\[
+4 = Ce^0
+\]
+
+\[
+C=4
+\]
+
+Model:
+
+\[
+y = 4e^{kt}
+\]
+
+Use second point:
+
+\[
+20 = 4e^{3k}
+\]
+
+\[
+5 = e^{3k}
+\]
+
+\[
+k = \frac{\ln 5}{3}
+\]
+
+Final model:
+
+\[
+y = 4e^{(\ln 5 /3)t}
+\]
+
+---
+
+**2.**
+
+\[
+\frac{dP}{dt}=kP,\qquad P(0)=10,\qquad P(5)=80
+\]
+
+General solution:
+
+\[
+P = Ce^{kt}
+\]
+
+Initial condition:
+
+\[
+10 = C
+\]
+
+\[
+P = 10e^{kt}
+\]
+
+Second point:
+
+\[
+80 = 10e^{5k}
+\]
+
+\[
+8 = e^{5k}
+\]
+
+\[
+k = \frac{\ln 8}{5}
+\]
+
+Final model:
+
+\[
+P = 10e^{(\ln 8/5)t}
+\]
+
+---
+
+**3.**
+
+\[
+\frac{dN}{dt}=kN,\qquad N(0)=6,\qquad N(4)=18
+\]
+
+General solution:
+
+\[
+N = Ce^{kt}
+\]
+
+Initial condition:
+
+\[
+C=6
+\]
+
+\[
+N = 6e^{kt}
+\]
+
+Second point:
+
+\[
+18 = 6e^{4k}
+\]
+
+\[
+3 = e^{4k}
+\]
+
+\[
+k = \frac{\ln 3}{4}
+\]
+
+Final model:
+
+\[
+N = 6e^{(\ln 3/4)t}
+\]
+
+---
+
+**4.**
+
+\[
+\frac{dC}{dt}=kC,\qquad C(0)=12,\qquad C(2)=9
+\]
+
+General solution (using \(A\) for the constant, since \(C\) is already the variable):
+
+\[
+C = Ae^{kt}
+\]
+
+Initial condition:
+
+\[
+A=12
+\]
+
+\[
+C(t) = 12e^{kt}
+\]
+
+Second point:
+
+\[
+9 = 12e^{2k}
+\]
+
+\[
+\frac{3}{4} = e^{2k}
+\]
+
+\[
+k = \frac{\ln(3/4)}{2}
+\]
+
+Final model:
+
+\[
+C(t) = 12e^{(\ln(3/4)/2)t}
+\]
+
+---
+
+**5.**
+
+\[
+\frac{dP}{dt}=kP,\qquad P(0)=5,\qquad P(6)=15
+\]
+
+General solution:
+
+\[
+P = Ce^{kt}
+\]
+
+Initial condition:
+
+\[
+C=5
+\]
+
+\[
+P = 5e^{kt}
+\]
+
+Second point:
+
+\[
+15 = 5e^{6k}
+\]
+
+\[
+3 = e^{6k}
+\]
+
+\[
+k = \frac{\ln 3}{6}
+\]
+
+Final model:
+
+\[
+P = 5e^{(\ln 3/6)t}
+\]
+
+---
+
+**Do the answers make sense?** In question 4 the amount goes down, so \(k\) has to be negative. In all the others it goes up, so \(k\) is positive.
+
+</details>
+
+</details>
+
+</details>
+
+
 6)
 
 After solving
@@ -2550,6 +4759,32 @@ D) To eliminate the exponential function
 
 ---
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Two unknowns, two facts. Which fact is easier to use first?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+6\. B  7\. A  8\. B
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**6. B.** At \(t = 0\), \(e^{kt} = 1\), so \(y(0) = C\).
+
+**7. A.** There's one unknown left, and that's \(k\). One more fact will find it.
+
+**8. B.** The 8 came from the initial condition, and \(k\) is still a letter. You can't predict anything until you know it.
+
+</details>
+
+</details>
+
+</details>
+
+
 ## Part V. Slope Fields, Equilibria, and Stability   {-}
 *(No explicit solving required. Use sign reasoning and interpretation.)*
 
@@ -2574,973 +4809,18 @@ d) \( N = 40 \)
 
 ---
 
-**2) Equilibrium and long-term behavior**
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-Using
+Put each number in and look at the sign.
 
-\[
-\dfrac{dN}{dt} = -0.3N + 9,
-\]
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
 
-a) Find the equilibrium value \( N^* \).  
-b) Classify it as **stable or unstable** using sign reasoning.  
-c) Sketch a **one-dimensional direction diagram** (arrows on the \(N\)-axis).  
-d) Predict the long-term behavior for different initial values of \(N\).
+(a) Increasing (b) Increasing (c) Constant (d) Decreasing
 
----
-
-**3) Logistic-style equilibrium reasoning**
-
-Consider the differential equation:
-
-\[
-\dfrac{dP}{dt} = P(6 - P).
-\]
-
-a) Find all equilibrium values.  
-b) Use **sign reasoning** to determine whether each equilibrium is **stable or unstable**.  
-c) Draw a **direction diagram** on the \(P\)-axis.  
-d) Describe what happens to the population if:
-
-- \(P(0)=2\)  
-- \(P(0)=5\)  
-- \(P(0)=8\)
-
----
-
-**4) Multiple equilibria and thresholds**
-
-Consider
-
-\[
-\dfrac{dP}{dt} = P(4 - P)(P - 1).
-\]
-
-a) Find all equilibrium values.  
-b) Determine the sign of \(dP/dt\) in each interval between equilibria.  
-c) Classify each equilibrium as **stable or unstable**.  
-d) Predict the long-term behavior if:
-
-- \(P(0)=0.5\)  
-- \(P(0)=2\)  
-- \(P(0)=5\)
-
-Explain your reasoning using **sign patterns and direction arrows**.
-
----
-
-
-**Solution Key**
-<details>
-<summary><strong>Answer Key</strong></summary>
-
-
-## Part 1  Matching {-}
-
-1. → **E**
-
-2. → **H**
-
-3.  → **B**
-
-4. → **I**
-
-5.  → **A**
-
-6. → **F**
-
-7. → **C**
-
-8.  → **G**
-
-9.  → **D**
-
-
-## Part II (Separation of Variables) {-}
-
----
-
-1) \(\dfrac{dy}{dt}=3y\)
-
-Separate and integrate:
-\[
-\frac{1}{y}\,dy = 3\,dt
-\]
-\[
-\ln|y| = 3t + C
-\]
-Exponentiate:
-\[
-y = Ce^{3t}
-\]
-
----
-
-2) \(\dfrac{dy}{dt}=-0.6y\) 
-
-\[
-\frac{1}{y}\,dy = -0.6\,dt
-\]
-\[
-\ln|y| = -0.6t + C
-\]
-\[
-y = Ce^{-0.6t}
-\]
-
----
-
-3) \(\dfrac{dy}{dt}=t\,y\)
-
-\[
-\frac{1}{y}\,dy = t\,dt
-\]
-\[
-\ln|y| = \frac{t^2}{2} + C
-\]
-\[
-y = Ce^{t^2/2}
-\]
-
----
-
-4) \(\dfrac{dy}{dt}=2(y-1)\) 
-
-\[
-\frac{1}{y-1}\,dy = 2\,dt
-\]
-\[
-\ln|y-1| = 2t + C
-\]
-\[
-y - 1 = Ce^{2t}
-\]
-\[
-y = 1 + Ce^{2t}
-\]
-
----
-
-5) \(\dfrac{dy}{dt}=t(y+2)\) 
-
-\[
-\frac{1}{y+2}\,dy = t\,dt
-\]
-\[
-\ln|y+2| = \frac{t^2}{2} + C
-\]
-\[
-y+2 = Ce^{t^2/2}
-\]
-\[
-y = -2 + Ce^{t^2/2}
-\]
-
----
-
-6) \(\dfrac{dy}{dt}=\dfrac{y}{1+y}\)
-
-Separate:
-\[
-\frac{1+y}{y}\,dy = dt
-\]
-Rewrite:
-\[
-\left(\frac{1}{y}+1\right)dy = dt
-\]
-Integrate:
-\[
-\ln|y| + y = t + C
-\]
-
-So the (implicit) solution is:
-\[
-\boxed{\ln|y| + y = t + C}
-\]
-(An explicit formula for \(y(t)\) is not elementary.)
-
----
-
-7) \(\dfrac{dy}{dt}=y^2\)
-
-\[
-\frac{1}{y^2}\,dy = dt
-\]
-\[
-\int y^{-2}\,dy = \int 1\,dt
-\]
-\[
--\,\frac{1}{y} = t + C
-\]
-Solve for \(y\):
-\[
-\frac{1}{y} = -t + C
-\]
-\[
-y = \frac{1}{C - t}
-\]
-
----
-
-8) \(\dfrac{dy}{dt}=y^2-1\) 
-
-Separate:
-\[
-\frac{dy}{y^2-1}=dt
-\]
-Use partial fractions:
-\[
-\frac{1}{y^2-1}=\frac{1}{(y-1)(y+1)}
-=\frac{1}{2}\left(\frac{1}{y-1}-\frac{1}{y+1}\right)
-\]
-Integrate:
-\[
-\int \frac{dy}{y^2-1}
-= \frac{1}{2}\int\left(\frac{1}{y-1}-\frac{1}{y+1}\right)dy
-= t + C
-\]
-\[
-\frac{1}{2}\left(\ln|y-1|-\ln|y+1|\right)=t+C
-\]
-\[
-\frac{1}{2}\ln\left|\frac{y-1}{y+1}\right|=t+C
-\]
-\[
-\ln\left|\frac{y-1}{y+1}\right|=2t+C
-\]
-Equivalent implicit form:
-\[
-\boxed{\frac{y-1}{y+1}=Ce^{2t}}
-\]
-
----
-
-9) \(\dfrac{dP}{dt}=P(4-P)\)
-
-Separate:
-\[
-\frac{dP}{P(4-P)}=dt
-\]
-Partial fractions:
-\[
-\frac{1}{P(4-P)}=\frac{1}{4}\left(\frac{1}{P}+\frac{1}{4-P}\right)
-\]
-Integrate:
-\[
-\int \frac{dP}{P(4-P)}
-=\frac{1}{4}\int\left(\frac{1}{P}+\frac{1}{4-P}\right)dP
-= t + C
-\]
-\[
-\frac{1}{4}\left(\ln|P|-\ln|4-P|\right)=t+C
-\]
-\[
-\frac{1}{4}\ln\left|\frac{P}{4-P}\right|=t+C
-\]
-\[
-\ln\left|\frac{P}{4-P}\right|=4t+C
-\]
-Equivalent implicit form:
-\[
-\boxed{\frac{P}{4-P}=Ce^{4t}}
-\]
-(You can solve explicitly if desired.)
-
----
-
-10) \(\dfrac{dP}{dt}=t\,P(3-P)\)
-
-Separate:
-\[
-\frac{dP}{P(3-P)} = t\,dt
-\]
-Partial fractions:
-\[
-\frac{1}{P(3-P)}=\frac{1}{3}\left(\frac{1}{P}+\frac{1}{3-P}\right)
-\]
-Integrate both sides:
-\[
-\frac{1}{3}\int\left(\frac{1}{P}+\frac{1}{3-P}\right)dP
-= \int t\,dt
-\]
-\[
-\frac{1}{3}\left(\ln|P|-\ln|3-P|\right)=\frac{t^2}{2}+C
-\]
-\[
-\frac{1}{3}\ln\left|\frac{P}{3-P}\right|=\frac{t^2}{2}+C
-\]
-\[
-\ln\left|\frac{P}{3-P}\right|=\frac{3}{2}t^2 + C
-\]
-Equivalent implicit form:
-\[
-\boxed{\frac{P}{3-P}=Ce^{\frac{3}{2}t^2}}
-\]
-
----
-
-11. **A**  
-12. **B**  
-13. **C**  
-14. **C**  
-15. **B**
-
-
-## Part III (Separation of Variables with IVPs) {-}
-
----
-
-1)
-\[
-\frac{dy}{dt}=2y, \quad y(0)=5
-\]
-
-Separate:
-\[
-\frac{1}{y}dy = 2dt
-\]
-
-Integrate:
-\[
-\ln|y| = 2t + C
-\]
-
-Exponentiate:
-\[
-y = Ce^{2t}
-\]
-
-Apply initial condition:
-
-\[
-5 = Ce^0
-\]
-
-\[
-C = 5
-\]
-
-Final solution:
-
-\[
-y = 5e^{2t}
-\]
-
----
-
-2)
-\[
-\frac{dy}{dt}=-0.5y, \quad y(0)=12
-\]
-
-Separate:
-\[
-\frac{1}{y}dy = -0.5dt
-\]
-
-Integrate:
-\[
-\ln|y| = -0.5t + C
-\]
-
-\[
-y = Ce^{-0.5t}
-\]
-
-Initial condition:
-
-\[
-12 = C
-\]
-
-Solution:
-
-\[
-y = 12e^{-0.5t}
-\]
-
----
-
-3)
-\[
-\frac{dy}{dt}=ty, \quad y(0)=4
-\]
-
-Separate:
-
-\[
-\frac{1}{y}dy = tdt
-\]
-
-Integrate:
-
-\[
-\ln|y| = \frac{t^2}{2} + C
-\]
-
-\[
-y = Ce^{t^2/2}
-\]
-
-Initial condition:
-
-\[
-4 = C
-\]
-
-Solution:
-
-\[
-y = 4e^{t^2/2}
-\]
-
----
-
-4)
-\[
-\frac{dy}{dt}=3(y-2), \quad y(0)=5
-\]
-
-Separate:
-
-\[
-\frac{1}{y-2}dy = 3dt
-\]
-
-Integrate:
-
-\[
-\ln|y-2| = 3t + C
-\]
-
-\[
-y-2 = Ce^{3t}
-\]
-
-Initial condition:
-
-\[
-3 = C
-\]
-
-Solution:
-
-\[
-y = 2 + 3e^{3t}
-\]
-
----
-
-5)
-
-\[
-\frac{dy}{dt}=t(y+1), \quad y(0)=0
-\]
-
-Separate:
-
-\[
-\frac{1}{y+1}dy = tdt
-\]
-
-Integrate:
-
-\[
-\ln|y+1| = \frac{t^2}{2} + C
-\]
-
-\[
-y+1 = Ce^{t^2/2}
-\]
-
-Initial condition:
-
-\[
-1 = C
-\]
-
-Solution:
-
-\[
-y = e^{t^2/2} - 1
-\]
-
----
-
-6)
-
-\[
-\frac{dy}{dt}=y^2, \quad y(0)=2
-\]
-
-Separate:
-
-\[
-\frac{1}{y^2}dy = dt
-\]
-
-Integrate:
-
-\[
--\frac{1}{y} = t + C
-\]
-
-\[
-\frac{1}{y} = C - t
-\]
-
-Initial condition:
-
-\[
-\frac{1}{2} = C
-\]
-
-Solution:
-
-\[
-y = \frac{1}{\frac{1}{2} - t}
-\]
-
----
-
-7)
-
-\[
-\frac{dy}{dt}=y^2-4, \quad y(0)=3
-\]
-
-Separate:
-
-\[
-\frac{dy}{y^2-4} = dt
-\]
-
-Factor:
-
-\[
-y^2-4=(y-2)(y+2)
-\]
-
-Partial fractions:
-
-\[
-\frac{1}{y^2-4}
-= \frac{1}{4}\left(\frac{1}{y-2}-\frac{1}{y+2}\right)
-\]
-
-Integrate:
-
-\[
-\frac{1}{4}\ln\left|\frac{y-2}{y+2}\right| = t + C
-\]
-
-Initial condition:
-
-\[
-\frac{1}{4}\ln\left(\frac{1}{5}\right)=C
-\]
-
-Solution (implicit):
-
-\[
-\ln\left|\frac{y-2}{y+2}\right| = 4t + \ln\left(\frac{1}{5}\right)
-\]
-
----
-
-8)
-
-\[
-\frac{dP}{dt}=P(5-P), \quad P(0)=1
-\]
-
-Separate:
-
-\[
-\frac{dP}{P(5-P)}=dt
-\]
-
-Partial fractions:
-
-\[
-\frac{1}{P(5-P)}=\frac{1}{5}\left(\frac{1}{P}+\frac{1}{5-P}\right)
-\]
-
-Integrate:
-
-\[
-\frac{1}{5}\ln\left|\frac{P}{5-P}\right| = t + C
-\]
-
-Initial condition:
-
-\[
-\frac{1}{5}\ln\left(\frac{1}{4}\right)=C
-\]
-
-Solution (implicit):
-
-\[
-\ln\left|\frac{P}{5-P}\right| = 5t + \ln\left(\frac{1}{4}\right)
-\]
-
----
-
-9)
-
-\[
-\frac{dP}{dt}=P(3-P), \quad P(0)=2
-\]
-
-Separate:
-
-\[
-\frac{dP}{P(3-P)} = dt
-\]
-
-Partial fractions:
-
-\[
-\frac{1}{3}\left(\frac{1}{P}+\frac{1}{3-P}\right)
-\]
-
-Integrate:
-
-\[
-\frac{1}{3}\ln\left|\frac{P}{3-P}\right| = t + C
-\]
-
-Initial condition:
-
-\[
-\frac{1}{3}\ln(2)=C
-\]
-
-Solution (implicit):
-
-\[
-\ln\left|\frac{P}{3-P}\right| = 3t + \ln(2)
-\]
-
----
-
-10)
-
-\[
-\frac{dP}{dt}=tP(4-P), \quad P(0)=1
-\]
-
-Separate:
-
-\[
-\frac{dP}{P(4-P)} = tdt
-\]
-
-Partial fractions:
-
-\[
-\frac{1}{4}\left(\frac{1}{P}+\frac{1}{4-P}\right)
-\]
-
-Integrate:
-
-\[
-\frac{1}{4}\ln\left|\frac{P}{4-P}\right| = \frac{t^2}{2} + C
-\]
-
-Initial condition:
-
-\[
-\frac{1}{4}\ln\left(\frac{1}{3}\right)=C
-\]
-
-Solution:
-
-\[
-\ln\left|\frac{P}{4-P}\right|
-= 2t^2 + \ln\left(\frac{1}{3}\right)
-\]
-
----
-
-
-
-11  
-**Answer:** B  
-The initial condition determines the constant of integration so the solution matches the starting value.
-
----
-
-12  
-**Answer:** B  
-Separating variables allows us to integrate each variable independently on opposite sides of the equation.
-
----
-
-13  
-**Answer:** A  
-The exponential function is unique because its derivative is proportional to itself.
-
----
-
- 14  
-**Answer:** C  
-The constant appears because indefinite integrals represent a family of antiderivatives.
-
----
-
-15  
-**Answer:** B  
-The constant of integration only appears after integrating, so the initial condition must be applied afterward.
-
----
-
-16  
-**Answer:** B  
-When integrating both sides we technically get two constants, but they can be combined into a single new constant.
-
-
-## Part IV {-}
-
----
-
-1
-
-\[
-\frac{dy}{dt}=ky,\qquad y(0)=4,\qquad y(3)=20
-\]
-
-General solution:
-
-\[
-y = Ce^{kt}
-\]
-
-Initial condition:
-
-\[
-4 = Ce^0
-\]
-
-\[
-C=4
-\]
-
-Model:
-
-\[
-y = 4e^{kt}
-\]
-
-Use second point:
-
-\[
-20 = 4e^{3k}
-\]
-
-\[
-5 = e^{3k}
-\]
-
-\[
-k = \frac{\ln 5}{3}
-\]
-
-Final model:
-
-\[
-y = 4e^{(\ln 5 /3)t}
-\]
-
----
-
-2
-
-\[
-\frac{dP}{dt}=kP,\qquad P(0)=10,\qquad P(5)=80
-\]
-
-General solution:
-
-\[
-P = Ce^{kt}
-\]
-
-Initial condition:
-
-\[
-10 = C
-\]
-
-\[
-P = 10e^{kt}
-\]
-
-Second point:
-
-\[
-80 = 10e^{5k}
-\]
-
-\[
-8 = e^{5k}
-\]
-
-\[
-k = \frac{\ln 8}{5}
-\]
-
-Final model:
-
-\[
-P = 10e^{(\ln 8/5)t}
-\]
-
----
-
- 3
-
-\[
-\frac{dN}{dt}=kN,\qquad N(0)=6,\qquad N(4)=18
-\]
-
-General solution:
-
-\[
-N = Ce^{kt}
-\]
-
-Initial condition:
-
-\[
-C=6
-\]
-
-\[
-N = 6e^{kt}
-\]
-
-Second point:
-
-\[
-18 = 6e^{4k}
-\]
-
-\[
-3 = e^{4k}
-\]
-
-\[
-k = \frac{\ln 3}{4}
-\]
-
-Final model:
-
-\[
-N = 6e^{(\ln 3/4)t}
-\]
-
----
-
-4
-
-\[
-\frac{dC}{dt}=kC,\qquad C(0)=12,\qquad C(2)=9
-\]
-
-General solution (using \(A\) for the constant, since \(C\) is already the variable):
-
-\[
-C = Ae^{kt}
-\]
-
-Initial condition:
-
-\[
-A=12
-\]
-
-\[
-C(t) = 12e^{kt}
-\]
-
-Second point:
-
-\[
-9 = 12e^{2k}
-\]
-
-\[
-\frac{3}{4} = e^{2k}
-\]
-
-\[
-k = \frac{\ln(3/4)}{2}
-\]
-
-Final model:
-
-\[
-C(t) = 12e^{(\ln(3/4)/2)t}
-\]
-
----
-
-5
-
-\[
-\frac{dP}{dt}=kP,\qquad P(0)=5,\qquad P(6)=15
-\]
-
-General solution:
-
-\[
-P = Ce^{kt}
-\]
-
-Initial condition:
-
-\[
-C=5
-\]
-
-\[
-P = 5e^{kt}
-\]
-
-Second point:
-
-\[
-15 = 5e^{6k}
-\]
-
-\[
-3 = e^{6k}
-\]
-
-\[
-k = \frac{\ln 3}{6}
-\]
-
-Final model:
-
-\[
-P = 5e^{(\ln 3/6)t}
-\]
-
----
-
-6. **B**  
-
-7. **A**  
-
-8. **B**
-
----
-
-## Part V {-}
-
-**1)**
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \[
 \dfrac{dN}{dt} = -0.3N + 9
@@ -3580,7 +4860,40 @@ Decreasing.
 
 ---
 
-**2)**
+</details>
+
+</details>
+
+</details>
+
+
+**2) Equilibrium and long-term behavior**
+
+Using
+
+\[
+\dfrac{dN}{dt} = -0.3N + 9,
+\]
+
+a) Find the equilibrium value \( N^* \).  
+b) Classify it as **stable or unstable** using sign reasoning.  
+c) Sketch a **one-dimensional direction diagram** (arrows on the \(N\)-axis).  
+d) Predict the long-term behavior for different initial values of \(N\).
+
+---
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Set it to zero first. Then use what you found in question 1.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(N^* = 30\). It's stable, and everything ends up there.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Set \(dN/dt = 0\)
 
@@ -3609,7 +4922,44 @@ Long-term behavior: all solutions move toward \(N=30\).
 
 ---
 
-**3)**
+</details>
+
+</details>
+
+</details>
+
+
+**3) Logistic-style equilibrium reasoning**
+
+Consider the differential equation:
+
+\[
+\dfrac{dP}{dt} = P(6 - P).
+\]
+
+a) Find all equilibrium values.  
+b) Use **sign reasoning** to determine whether each equilibrium is **stable or unstable**.  
+c) Draw a **direction diagram** on the \(P\)-axis.  
+d) Describe what happens to the population if:
+
+- \(P(0)=2\)  
+- \(P(0)=5\)  
+- \(P(0)=8\)
+
+---
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+It's zero when either piece is zero. Then test a number in between, and one above.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+0 is unstable and 6 is stable. All three populations end up at 6.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \[
 \dfrac{dP}{dt} = P(6-P)
@@ -3645,7 +4995,46 @@ Behavior:
 
 ---
 
-**4)**
+</details>
+
+</details>
+
+</details>
+
+
+**4) Multiple equilibria and thresholds**
+
+Consider
+
+\[
+\dfrac{dP}{dt} = P(4 - P)(P - 1).
+\]
+
+a) Find all equilibrium values.  
+b) Determine the sign of \(dP/dt\) in each interval between equilibria.  
+c) Classify each equilibrium as **stable or unstable**.  
+d) Predict the long-term behavior if:
+
+- \(P(0)=0.5\)  
+- \(P(0)=2\)  
+- \(P(0)=5\)
+
+Explain your reasoning using **sign patterns and direction arrows**.
+
+---
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Three factors, so three equilibria. Test 0.5, 2 and 5.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+0 is stable, 1 is unstable and 4 is stable. Start below 1 and you go extinct. Start above 1 and you end up at 4.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \[
 \dfrac{dP}{dt} = P(4-P)(P-1)
@@ -3686,7 +5075,20 @@ Behavior:
 - \(P(0)=2\): increases toward \(P=4\)
 - \(P(0)=5\): decreases toward \(P=4\)
 
+```{r de-allee, fig.cap="The rate of change against P. Arrows show which way P moves.", fig.alt="Curve of rate against P crossing zero at 0, 1 and 4. Arrows point left between 0 and 1, right between 1 and 4, and left above 4.", echo=FALSE, fig.height=4}
+curve(x*(4 - x)*(x - 1), -0.25, 4.6, lwd = 3, col = "#1a4b8c", xlab = "P", ylab = "dP/dt"); abline(h = 0, col = "gray40"); arrows(c(0.85, 1.4, 4.6), 0, c(0.2, 3.6, 4.2), 0, lwd = 3, length = 0.12, col = "#1a5e3a"); points(c(0, 1, 4), c(0, 0, 0), pch = c(19, 1, 19), cex = 1.7, lwd = 2)
+```
+
+The 1 is a threshold. In ecology it's called an **Allee effect**: if there are too few animals left, they can't find each other to breed.
+
 </details>
+
+</details>
+
+</details>
+
+
+Every answer is now with its question.
 
 
 ## Poll Everywhere Questions {-} 
@@ -3700,6 +5102,28 @@ D) The derivative is constant everywhere
 
 ---
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Along a horizontal line, which one stays the same, \(x\) or \(y\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**B**
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Every point on a horizontal line has the same \(y\). If the slopes match all the way along it, then changing \(x\) makes no difference, so the slope depends only on \(y\).
+
+</details>
+
+</details>
+
+</details>
+
+
 **2)** In a slope field, an equilibrium solution occurs where:
 
 A) The slopes are largest  
@@ -3708,6 +5132,28 @@ C) The slopes change direction rapidly
 D) The slopes depend only on time  
 
 ---
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What's the derivative when nothing is changing?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**B**
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+An equilibrium is where nothing changes, so the derivative is zero and the segments are flat.
+
+</details>
+
+</details>
+
+</details>
+
 
 **3)** If slopes are positive below an equilibrium and negative above it, the equilibrium is:
 
@@ -3718,6 +5164,28 @@ D) Impossible to determine
 
 ---
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Draw the arrows on each side.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**A**
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Below it you go up, and above it you come down. Both arrows point toward it, so it's stable.
+
+</details>
+
+</details>
+
+</details>
+
+
 **4)** If slopes are negative below an equilibrium and positive above it, the equilibrium is:
 
 A) Stable  
@@ -3726,6 +5194,28 @@ C) Neutral
 D) Oscillating  
 
 ---
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Draw the arrows on each side.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**B**
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Below it you go down, and above it you go up. Both arrows point away.
+
+</details>
+
+</details>
+
+</details>
+
 
 **5)** If a slope field has vertical stripes where slopes are the same for all \(y\) values at a given \(x\), the differential equation most likely has the form:
 
@@ -3736,6 +5226,28 @@ D) \( \dfrac{dy}{dx} = y^2 \)
 
 ---
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Stay at one \(x\) and move up and down. What changes?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**B**
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The slope doesn't care about \(y\), so there's no \(y\) in the equation.
+
+</details>
+
+</details>
+
+</details>
+
+
 **6)** The goal of separating variables is to:
 
 A) Remove constants from the equation  
@@ -3744,6 +5256,28 @@ C) Eliminate derivatives
 D) Convert the equation to a polynomial  
 
 ---
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What do you need before you can integrate?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**B**
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Each side has to have only one variable in it.
+
+</details>
+
+</details>
+
+</details>
+
 
 **7)** For \( \dfrac{dy}{dt} = ty \), which step correctly separates the variables?
 
@@ -3754,6 +5288,28 @@ D) \( \frac{1}{t}dy = y\,dt \)
 
 ---
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Divide by \(y\), then multiply by \(dt\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**B**
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(\frac{dy}{dt} = ty\) becomes \(\frac{1}{y}\,dy = t\,dt\). C is true, but the \(y\) is still on the wrong side.
+
+</details>
+
+</details>
+
+</details>
+
+
 **8)** After separating variables, why can we integrate both sides?
 
 A) The derivative disappears  
@@ -3762,6 +5318,28 @@ C) Integration is always allowed
 D) The equation becomes algebraic  
 
 ---
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Look at what's left on each side.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**B**
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The left side has only \(y\) and the right side has only \(t\), so each one is an ordinary integral.
+
+</details>
+
+</details>
+
+</details>
+
 
 **9)** When integrating a separated equation, the constant of integration appears because:
 
@@ -3772,6 +5350,28 @@ D) Exponentials introduce constants
 
 ---
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What's the derivative of a constant?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**A**
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Lots of functions have the same derivative. They're all the same shape, at different heights, and the constant tells you which one.
+
+</details>
+
+</details>
+
+</details>
+
+
 **10)** After integrating \( \ln|y| = 2t + C \), why do we rewrite the solution as \( y = Ce^{2t} \)?
 
 A) It removes logarithms  
@@ -3780,6 +5380,28 @@ C) Exponentials are easier to differentiate
 D) The constant disappears  
 
 ---
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What do you want to know, \(\ln y\) or \(y\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**B**
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+You want a formula for \(y\). Taking \(e\) to the power of both sides gets rid of the logarithm.
+
+</details>
+
+</details>
+
+</details>
+
 
 **11)** An initial condition is used to:
 
@@ -3790,6 +5412,28 @@ D) Find the derivative
 
 ---
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+One curve or a whole family?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**B**
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+It gives you a starting point, and only one curve in the family goes through it. That fixes the constant.
+
+</details>
+
+</details>
+
+</details>
+
+
 **12)** Why is the initial condition applied after integration?
 
 A) The constant of integration does not appear until after integration  
@@ -3798,6 +5442,28 @@ C) The equation must become exponential
 D) The variables must be separated first  
 
 ---
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Can you find \(C\) before there is a \(C\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**A**
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+There's no constant until you integrate, so there's nothing to solve for.
+
+</details>
+
+</details>
+
+</details>
+
 
 **13)** Suppose \( y = Ce^{kt} \) and \( y(0)=5 \). What is \(C\)?
 
@@ -3808,6 +5474,28 @@ D) \(e^5\)
 
 ---
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What's \(e^0\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**C**
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(y(0) = Ce^0 = C\), so \(C = 5\).
+
+</details>
+
+</details>
+
+</details>
+
+
 **14)** Why do solutions to differential equations usually contain constants?
 
 A) Because derivatives remove constants  
@@ -3816,6 +5504,28 @@ C) Because the solution represents a family of curves
 D) Because exponentials require constants  
 
 ---
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How many starting points could there be?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**C**
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Each starting point has its own curve. The constant tells you which one you're on.
+
+</details>
+
+</details>
+
+</details>
+
 
 **15)** Suppose \( y = Ce^{kt} \) and we know \(y(0)\) and \(y(t_1)\). Why do we need both values?
 
@@ -3826,6 +5536,28 @@ D) Both determine \(k\)
 
 ---
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How many unknowns are there?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**A**
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+There are two unknowns, so you need two facts. \(y(0)\) gives you \(C\) straight away, and then \(y(t_1)\) gives you \(k\).
+
+</details>
+
+</details>
+
+</details>
+
+
 **16)** If the model is \( y = 4e^{kt} \) and \( y(3)=20 \), what step helps determine \(k\)?
 
 A) Substitute \(t=0\)  
@@ -3834,6 +5566,28 @@ C) Differentiate the equation
 D) Separate the variables again  
 
 ---
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You know what \(y\) is at \(t = 3\). Use it.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**B**
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(20 = 4e^{3k}\), so \(5 = e^{3k}\) and \(k = \frac{\ln 5}{3} \approx 0.54\).
+
+</details>
+
+</details>
+
+</details>
+
 
 **17)** Why does determining \(k\) usually involve taking a logarithm?
 
@@ -3844,6 +5598,28 @@ D) Exponentials cannot be solved otherwise
 
 ---
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Where is the \(k\) stuck?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**A**
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+It's up in the exponent. A logarithm brings it down to where you can get at it.
+
+</details>
+
+</details>
+
+</details>
+
+
 **18)** If the solution is \( y = 10e^{0.3t} \), what does the constant 10 represent?
 
 A) The growth rate  
@@ -3852,6 +5628,28 @@ C) The equilibrium value
 D) The slope  
 
 ---
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Put in \(t = 0\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**B**
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(y(0) = 10e^0 = 10\). It's where you start.
+
+</details>
+
+</details>
+
+</details>
+
 
 **19)** If the solution is \( y = 8e^{-0.4t} \), what does the negative exponent indicate?
 
@@ -3862,6 +5660,28 @@ D) Equilibrium
 
 ---
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Try \(t = 1\), then \(t = 10\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**C**
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The exponent gets more and more negative, so \(e^{-0.4t}\) shrinks toward zero.
+
+</details>
+
+</details>
+
+</details>
+
+
 **20)** Why are exponential functions common solutions to differential equations like \( \dfrac{dy}{dt} = ky \)?
 
 A) Exponentials are easy to integrate  
@@ -3871,28 +5691,25 @@ D) All equations require exponentials
 
 ---
 
-<details>
-<summary><strong>Answer Key</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-1) B  
-2) B  
-3) A  
-4) B  
-5) B  
-6) B  
-7) B  
-8) B  
-9) A  
-10) B  
-11) B  
-12) A  
-13) C  
-14) C  
-15) A  
-16) B  
-17) A  
-18) B  
-19) C  
-20) B  
+What do you get when you differentiate \(e^{kt}\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+**B**
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The derivative of \(e^{kt}\) is \(k\,e^{kt}\): itself, times \(k\). That's what the equation is asking for.
 
 </details>
+
+</details>
+
+</details>
+
+

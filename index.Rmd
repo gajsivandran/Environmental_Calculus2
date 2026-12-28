@@ -16,7 +16,7 @@ description: "A textbook companion to the University of Washington QSci 292 clas
 
 In QSCI 291 you kept asking one question: how fast is this changing? This book asks the reverse. If you know the rate, can you work out the total?
 
-A stream gauge records discharge every 15 minutes during a storm. That's a rate, in cubic meters per second. However a water resource manager may want a volume: how much water went past the gauge over a period of time? A eddy flux tower measures carbon exchange over a forest every half hour. You may want to know how much carbon that forest stored over the year. Going from a rate to a total is integration, and it's most of this course.
+A stream gauge records discharge every 15 minutes during a storm. That's a rate, in cubic meters per second. A water resource manager may want a volume instead: how much water went past the gauge over a period of time? An eddy flux tower measures carbon exchange over a forest every half hour. You may want to know how much carbon that forest stored over the year. Going from a rate to a total is integration, and it's most of this course.
 
 The last chapter turns the problem around again. Sometimes all you have is a rule for how something changes, like a pollutant that breaks down in proportion to how much is left. Differential equations let you work out where the system is headed from that rule alone.
 
@@ -32,25 +32,25 @@ Like the 291 book, this one puts environmental examples first. Physics shows up 
 
 ## How This Book Works
 
-Each chapter mixes explanation, worked examples, concept checks and practice problems. Answers sit behind click-to-reveal blocks. Try the problem before you open them. That's where the learning happens.
+Each chapter mixes explanation, worked examples, concept checks and practice problems.
 
-The workbook chapters at the back give you more practice for each chapter, with answer keys. The equation sheet and test review material are there too.
+Every question opens in three steps. The first click gives you a hint. The next one gives you the answer, so you can check yourself. The last one shows the full working. Use them in that order! If you go straight to the solution it will all look obvious, and then the test won't.
+
+The workbook chapters at the back give you more practice for each chapter, with the same three steps. The equation sheet and test review material are there too.
 
 ---
 
 ## Success in This Class
-![](images/Growth Mindset.png){fig.alt='Image of person thinking, decorative' style="width:250px; margin:10px;"}
 
-First and foremost, know this: **we believe in your ability to learn and grow.** You bring unique strengths and perspectives, and your effort matters here.
+First, **we believe in your ability to learn and grow.** Your effort matters here.
 
-Mistakes are not a setback—they are the very heart of learning. When you get something wrong, you uncover where your thinking needs refinement, and that creates the space for real growth. Struggle is not a sign you don't belong; it's proof that your brain is building new connections and its when learning begins. Productive struggle is what we aim for, the majority of these questions in this book should be able to be completed in under 10 minutes. If you find yourself stuck after 10 minutes, bring the question to class or an office hours - you've done the productive part of the struggle and we can help you get through the sticking point.
+You're going to make mistakes, and that's a good thing. When you get something wrong, you find out exactly where your thinking needs work. Being stuck doesn't mean you don't belong here. It's usually when the learning starts. Productive struggle is what we aim for, and you should be able to finish most of the questions in this book in under 10 minutes. If you find yourself stuck after 10 minutes, bring the question to class or office hours. You've done the productive part of the struggle and we can help you get through the sticking point.
 
-Just like in science, learning calculus is about **iteration**—trying, testing, revising, and improving. Sometimes (and more often than you think), restarting a problem on a clean page makes it easier to find an error that combing through your working searching for a flipped sign. Chances are you don't make the same mistake twice. That process is what makes your understanding deeper and more durable.
+Learning calculus takes a few goes, just like science does. Sometimes (and more often than you think), restarting a problem on a clean page makes it easier to find an error than combing through your working searching for a flipped sign. Chances are you don't make the same mistake twice.
 
-Assessments in this class are snapshots of your thinking at a particular moment in time. They are not a final judgments about your intelligence, your worth, or your potential. You will have chances to revisit concepts, refine your understanding, and demonstrate what you've learned. Growth comes from re-engaging with the material, not from getting a perfect score on the first try.
+Tests are a snapshot of what you could do on one day. They're not a judgment about your intelligence or your worth. You'll have chances to revisit concepts and show what you've learned since. You don't need a perfect score on the first try.
 
-So give yourself permission to be imperfect. Keep engaging, reflecting, and asking questions. We'll be here to support you every step of the way.
----
+So keep going, and keep asking questions. We'll be here to help.
 
 ## Looking Ahead
 
@@ -60,9 +60,7 @@ By the end of this course, you will be able to:
 - Analyze environmental data with confidence  
 - Interpret and communicate your results to others  
 
-But even more important than any specific skill, you’ll leave this course with a stronger belief in your ability to *learn mathematics*.  
-
-Calculus is not just a hurdle to clear—it’s a tool that expands how you see and understand the natural world. Our hope is that by connecting it to the environment you care about, you’ll discover both its usefulness and its beauty.  
+I also hope you leave with more confidence in your ability to *learn mathematics*, and that you use it.
 
 
 ---
@@ -71,11 +69,11 @@ Calculus is not just a hurdle to clear—it’s a tool that expands how you see 
 
 I started writing this textbook to create a calculus resource that speaks directly to your interests as environmental scientists. My goal is to make calculus feel relevant, supportive, and connected to the systems you care about.  
 
-That said, this is very much a **work in progress**. This draft will have typos, rough edges, and the occasional mistake. But here’s the good news: it’s also **free**. 🎉  
+This is very much a **work in progress**. It will have typos, rough edges, and the occasional mistake. But here’s the good news: it’s also **free**. 🎉
 
-If you come across an error—big or small—please let me know so I can fix it for you and for future students. Your feedback is not just welcome, it’s essential to making this a better resource.  
+If you find an error, big or small, please let me know so I can fix it for you and for future students.
 
-Thanks for your patience, your sharp eyes, and your willingness to learn from (and with) an evolving text. Together, we’ll keep improving it.  
+Thanks for your patience and your sharp eyes.
   
 
 ## AI Transparency

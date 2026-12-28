@@ -65,7 +65,7 @@ In small groups:
 
 **Objective 2**: Effort
 
-- The best definition I have come across *the struggle to continue against a mounting desire to stop - Alex Hutchinson, Endure*
+- The best definition I have come across: *the struggle to continue against a mounting desire to stop - Alex Hutchinson, Endure*
 
 ## Your Expectations of Me
 
@@ -126,7 +126,8 @@ Why do you think there is so much weight on tests and participation?
 
 ### Academic Integrity
 
-This class has been designed to reward you for doing your **own** work
+This class has been designed to reward you for doing your **own** work.
+
 Tests will be relatively straightforward if you make the effort on the in-class and homework assessments
 
 Using these resources will only make studying for tests harder. Many of these resources give you the *illusion* of understanding - but the reality is quite different.
@@ -146,7 +147,7 @@ This is a firm policy to make sure I am being fair to all of you.
 
 **Missed Tests**: If you miss a test, you will need to use one of your 're-takes' during finals weeks to do it. However, if you have a legitimate reason, I will work with you to reschedule the test earlier so you can save your re-take.
 
-**Missed Class Preparation/Participation:** From time to time we miss class for several reasons (studying for another test that day, field work, illness, etc). There will be **no opportunity** to submit preparation and participation activities if they are missed. The purpose of these activities are to reinforce concepts in the moment – and have little value out the context of the material being covered that day.
+**Missed Class Preparation/Participation:** From time to time we miss class for several reasons (studying for another test that day, field work, illness, etc). There will be **no opportunity** to submit preparation and participation activities if they are missed. The purpose of these activities is to reinforce concepts in the moment – and have little value out of the context of the material being covered that day.
 
 To accommodate for this, 5% of the total preparation and participation assessments will be dropped. There will also be additional extra-credit opportunities throughout the term. 
 
@@ -196,11 +197,12 @@ Office hours will be posted on Canvas as soon as they are set.
 
 
 ## Questions?
+
 ::: promptbox
 
 **Class discussion**
 
-Ask me anything - whats on your mind - need clarification on any of the things we've talked about?
+Ask me anything - what's on your mind - need clarification on any of the things we've talked about?
 <br><br><br><br><br><br><br><br><br>
 
 :::

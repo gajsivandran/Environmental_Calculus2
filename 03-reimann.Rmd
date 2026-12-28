@@ -53,10 +53,24 @@ That's what an integral does. It adds up a changing rate over time.
 
 In your own words, what does an integral represent in environmental science?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You know how fast. What do you want to know?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The total
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 An integral gives the **total accumulation** of a quantity over time or space when you know its **rate of change**. It adds up many small contributions to get a total: total volume of water, total carbon fixed, total mass exported.
+
+</details>
+
+</details>
 
 </details>
 
@@ -65,10 +79,24 @@ An integral gives the **total accumulation** of a quantity over time or space wh
 
 Why are rates often easier to measure directly than total accumulated quantities?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How long does it take to read a speedometer? How long does it take to measure a whole trip?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+You can measure a rate in a moment. A total means watching the whole time.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 A rate can be measured in a moment or over a short interval. A stream gauge logs discharge every few minutes, and a flux tower logs CO₂ uptake many times a second. A total means *tracking accumulation* over the whole period, and that's the job the integral does for you.
+
+</details>
+
+</details>
 
 </details>
 
@@ -268,10 +296,24 @@ ggplot() +
 
 What does the area under a rate curve represent?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Height times width. What are the units of each one?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The total change
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 The area under a rate curve represents the **total accumulated change** of the quantity over the interval shown. If the rate is in m³/s and the horizontal axis is in seconds, the area is in m³: a volume.
+
+</details>
+
+</details>
 
 </details>
 
@@ -280,10 +322,24 @@ The area under a rate curve represents the **total accumulated change** of the q
 
 Why do the units of an integral make sense physically?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+m³ per hour, times hours
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The "per hour" cancels.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 The integral multiplies a rate by a width (time or distance), so the units simplify to a total. For example, m³/hr × hr = m³, and mg C/m²/day × day = mg C/m². The "per time" or "per distance" in the rate cancels with the variable you're integrating over.
+
+</details>
+
+</details>
 
 </details>
 
@@ -292,10 +348,24 @@ The integral multiplies a rate by a width (time or distance), so the units simpl
 
 Why is multiplying a single rate by total time often a poor approximation in environmental systems?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Would one reading of your speedometer tell you how far you drove today?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The rate keeps changing.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Because environmental rates usually **change over time**. Streamflow rises and falls during a storm, photosynthesis follows the light, and soil respiration follows temperature. One reading doesn't represent the whole interval, so multiplying it by the full duration throws away all that variation.
+
+</details>
+
+</details>
 
 </details>
 
@@ -491,10 +561,24 @@ p_left | p_mid | p_right
 
 What does each rectangle in a Riemann sum represent?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Height is a rate, width is a time. Multiply them.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+How much piled up in that one slice
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Each rectangle is a **small contribution** to the total. Its width is a short slice of time (or distance), and its height is the rate during that slice. Multiply them and you get roughly how much accumulated in that slice.
+
+</details>
+
+</details>
 
 </details>
 
@@ -503,10 +587,24 @@ Each rectangle is a **small contribution** to the total. Its width is a short sl
 
 Why do Riemann sums become more accurate as the number of rectangles increases?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How much can the rate change in an hour? How about in a second?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+There's less room for the rate to change inside each one.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Narrower slices leave less room for the rate to change *inside* each rectangle. Assuming the rate is constant is more reasonable over a short slice, so the estimate closes in on the true total.
+
+</details>
+
+</details>
 
 </details>
 
@@ -515,10 +613,24 @@ Narrower slices leave less room for the rate to change *inside* each rectangle. 
 
 What assumption is made when using rectangular approximations?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What shape is the top of a rectangle?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+That the rate is constant inside each slice
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 That the rate stays roughly **constant** within each subinterval. Left endpoint, right endpoint or midpoint, you're using one value to stand in for the rate across the whole slice.
+
+</details>
+
+</details>
 
 </details>
 
@@ -882,10 +994,24 @@ p_left | p_mid | p_right
 
 Why does a left Riemann sum tend to underestimate accumulation for an increasing function?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Draw a rising curve and one rectangle that starts at the left. Is the rectangle above or below the curve?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Every rectangle is too short.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 It uses the rate at the *start* of each interval, which is lower than the rate everywhere else in that interval. Every rectangle is too short, and the shortfalls add up across all the subintervals.
+
+</details>
+
+</details>
 
 </details>
 
@@ -894,10 +1020,24 @@ It uses the rate at the *start* of each interval, which is lower than the rate e
 
 Why does a right Riemann sum tend to overestimate accumulation for an increasing function?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Same drawing, but read the height at the right.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Every rectangle is too tall.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 It uses the rate at the *end* of each interval, which is higher than the rate everywhere else in that interval. Every rectangle is too tall, and the excess adds up across all the subintervals.
+
+</details>
+
+</details>
 
 </details>
 
@@ -906,10 +1046,24 @@ It uses the rate at the *end* of each interval, which is higher than the rate ev
 
 Why is the midpoint Riemann sum often more accurate than left or right sums?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Draw one rectangle through the middle of a rising curve. Look at the bit it misses and the bit it adds.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The two errors mostly cancel.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 The midpoint value is usually close to the **average rate** over the subinterval. For a smooth function, the part of the rectangle that overshoots the curve on one side mostly cancels the part that falls short on the other.
+
+</details>
+
+</details>
 
 </details>
 
@@ -937,10 +1091,24 @@ If the rate is only rising or only falling over the interval, left and right sum
 
 What makes an estimate "conservative" in environmental modeling?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+If you're going to be wrong, which way would you rather be wrong?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It's wrong in the direction that does less harm.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 A conservative estimate **errs on the side that does less harm** if it turns out to be wrong. For a pollutant load, that might mean deliberately overestimating so treatment is big enough. For a sustainable harvest, it might mean underestimating so you don't take more than the system can support. Which way is "conservative" depends on which mistake would hurt more.
+
+</details>
+
+</details>
 
 </details>
 
@@ -949,10 +1117,24 @@ A conservative estimate **errs on the side that does less harm** if it turns out
 
 Why is choosing a Riemann sum method considered a modeling decision rather than a purely mathematical one?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Who gets hurt if the estimate is too low? What if it's too high?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Because you have to think about what happens if you're wrong.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Because the choice rests on assumptions about timing, uncertainty and acceptable risk, and those depend on what happens if you're wrong. Someone calculating a pollutant load for a permit may deliberately pick the method that overestimates. A fisheries manager setting a catch limit may deliberately pick the one that underestimates. Same math, different judgment.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1597,10 +1779,24 @@ Each method builds in an assumption about what the flow does inside a slice, and
 
 What is the main source of error in a Riemann sum approximation?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Flat tops, curvy graph
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The rate changes inside each slice, and a rectangle can't.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 The rectangles don't match the shape of the curve. Whenever the rate changes within a subinterval, a flat rectangle has to overshoot or fall short, and that mismatch is the error.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1859,10 +2055,24 @@ The left sums climb toward the true value **from below** as \(n\) increases. Tak
 
 What tradeoff is involved in increasing the number of rectangles \(n\)?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What does it take to get a reading every minute instead of every hour?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+You get more accuracy, but it costs more work and more data.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 More rectangles means more accuracy, but also **more computation, more data, or more measurement effort**. In class that's free. In real monitoring it costs sensors, batteries, technician time and storage.
+
+</details>
+
+</details>
 
 </details>
 
@@ -2163,10 +2373,24 @@ Here are all the estimates for the volume that went into the barrel between \(t 
 
 How does the trapezoidal rule improve upon rectangular methods?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Flat top or sloped top?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The top is allowed to slope.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 It allows for the rate *changing within each subinterval*, using a sloped straight line instead of a flat top. For a rate that's rising or falling, a sloped top fits much better than a flat one.
+
+</details>
+
+</details>
 
 </details>
 
@@ -2221,10 +2445,24 @@ Which to lean on depends on your data. If measurements are sparse, a better shap
 
 Why can changing the *shape* of the approximation be more effective than just increasing \(n\)?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How many flat steps would you need to copy a ramp? How many sloped pieces?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A better shape follows the curve with fewer pieces.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 A better shape captures more of what the function does *in each subinterval*. A trapezoid can match a smooth curve with far fewer pieces than rectangles, so you get the same accuracy with less work and less data.
+
+</details>
+
+</details>
 
 </details>
 
@@ -2337,10 +2575,24 @@ Most real systems gain and lose at the same time, or take turns. A lake gains wa
 
 What does it mean for accumulation to be "signed"?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Think of your bank account.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Gains add and losses subtract.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Positive rates add** to the total and **negative rates subtract** from it, so gains and losses combine into one net number. A lake that gains 30 cm of depth during snowmelt and loses 12 cm in the dry weeks has a net signed accumulation of +18 cm.
+
+</details>
+
+</details>
 
 </details>
 
@@ -2349,10 +2601,24 @@ What does it mean for accumulation to be "signed"?
 
 What does a negative area under a rate curve represent?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The rate is below zero. Is the lake filling up or emptying?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A loss
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 A **loss** over that interval. The rate is negative: water is leaving, biomass is being lost, a pollutant is breaking down. That contribution gets subtracted from the total.
+
+</details>
+
+</details>
 
 </details>
 
@@ -2361,10 +2627,24 @@ A **loss** over that interval. The rate is negative: water is leaving, biomass i
 
 Why does a net accumulation of zero not mean "nothing happened"?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You get paid \$1000 and you spend \$1000. Did nothing happen?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The gains and losses canceled out.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Gains and losses may have happened and **canceled out**. A pond that gained 1000 L from inflow and lost 1000 L to evaporation has a net change of zero, but a lot of water moved. If you care about total *throughput* rather than *net change*, you need a different quantity: the integral of |rate|, not of the rate.
+
+</details>
+
+</details>
 
 </details>
 
@@ -2393,8 +2673,18 @@ for a period of 6 hours.
 - Under what real environmental conditions might assuming a constant discharge be reasonable?
 - How would this calculation change if discharge varied over time?
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The rate never changes, so you only need one rectangle.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+48 m³
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Because the rate is constant, total volume is:
 \[
@@ -2406,6 +2696,10 @@ Because the rate is constant, total volume is:
 - This volume represents the total amount of water that physically passed the monitoring point during the 6-hour window.
 - Assuming constant discharge is reasonable during dry weather, regulated releases, or over short time spans without storms.
 - If discharge varied, the calculation would require summing many smaller contributions or using an integral instead of simple multiplication.
+
+</details>
+
+</details>
 
 </details>
 
@@ -2429,8 +2723,18 @@ Streamflow during a storm is measured hourly:
 - What environmental processes might cause the flow to increase and then decrease?
 - How does this calculation resemble a Riemann sum?
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Three rectangles, each one hour wide
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+19 m³
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \[
 4(1) + 9(1) + 6(1) = 19 \;\text{m}^3.
@@ -2441,6 +2745,14 @@ Streamflow during a storm is measured hourly:
 - Hourly measurements assume that changes within each hour are small compared to the hour itself.
 - Rainfall intensity, soil saturation, and watershed response can cause flow to rise and then fall.
 - Each hour acts as a rectangle, making this a basic Riemann sum approximation.
+
+```{r p2-flow-bars, fig.cap="One rectangle for each hour.", fig.alt="Three rectangles, each one hour wide, with heights 4, 9 and 6 cubic meters per hour.", echo=FALSE}
+barplot(c(4, 9, 6), space = 0, names.arg = c("Hour 1", "Hour 2", "Hour 3"), col = "#2e6ec455", border = "#1a4b8c", ylab = "Flow (cubic meters per hour)", ylim = c(0, 10))
+```
+
+</details>
+
+</details>
 
 </details>
 
@@ -2460,12 +2772,23 @@ Pollutant loading rate (kg/hr):
 Use a **left Riemann sum** with \(\Delta t = 1\) hr.
 
 **Reflection prompts:**
+
 - What assumption does a left Riemann sum make?
 - Why might this underestimate pollutant load?
 - When is underestimation problematic?
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Left means you use the reading at the start of each hour. Which reading don't you use?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+16 kg
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \[
 (2 + 5 + 9)(1) = 16 \;\text{kg}.
@@ -2476,6 +2799,17 @@ Use a **left Riemann sum** with \(\Delta t = 1\) hr.
 - It assumes the rate at the start of each hour applies throughout that hour.
 - Since the rate is increasing within each interval, early values are smaller than later values.
 - Underestimation is problematic when setting safety thresholds or regulatory limits.
+
+```{r p3-left, fig.cap="The left sum. Every rectangle is below the dashed line.", fig.alt="Four data points rising from 2 to 14. Three rectangles use the left reading for their height, 2, 5 and 9, and leave a gap under the line.", echo=FALSE}
+tt <- 0:3; r <- c(2, 5, 9, 14); op <- par(mfrow = c(1, 1))
+plot(tt, r, type = "n", ylim = c(0, 15), xlab = "Time (hr)", ylab = "Loading rate (kg/hr)")
+for (i in 1:3) polygon(c(i - 1, i - 1, i, i), c(0, r[i], r[i], 0), col = "#2e6ec455", border = "#1a4b8c")
+lines(tt, r, lwd = 2, lty = 2, col = "gray40"); points(tt, r, pch = 19, cex = 1.4, col = "#9a2820"); par(op)
+```
+
+</details>
+
+</details>
 
 </details>
 
@@ -2491,8 +2825,18 @@ Compute a **right Riemann sum** for the same data.
 - Why does it overestimate?
 - When is overestimation conservative?
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Now use the reading at the end of each hour.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+28 kg
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \[
 (5 + 9 + 14)(1) = 28 \;\text{kg}.
@@ -2503,6 +2847,17 @@ Compute a **right Riemann sum** for the same data.
 - It assumes the rate at the end of each hour applies throughout the hour.
 - Later values are larger, so the method overshoots the true accumulation.
 - Overestimation is conservative when protecting ecosystems or human safety.
+
+```{r p4-right, fig.cap="The right sum. Every rectangle sticks out above the dashed line.", fig.alt="Four data points rising from 2 to 14. Three rectangles use the right reading for their height, 5, 9 and 14, and stick out above the line.", echo=FALSE}
+tt <- 0:3; r <- c(2, 5, 9, 14); op <- par(mfrow = c(1, 1))
+plot(tt, r, type = "n", ylim = c(0, 15), xlab = "Time (hr)", ylab = "Loading rate (kg/hr)")
+for (i in 1:3) polygon(c(i - 1, i - 1, i, i), c(0, r[i + 1], r[i + 1], 0), col = "#2e6ec455", border = "#1a4b8c")
+lines(tt, r, lwd = 2, lty = 2, col = "gray40"); points(tt, r, pch = 19, cex = 1.4, col = "#9a2820"); par(op)
+```
+
+</details>
+
+</details>
 
 </details>
 
@@ -2535,8 +2890,18 @@ Using the same pollutant loading data as in Problems 3 and 4:
 - Why should the midpoint estimate fall between the left and right sums?
 - When might midpoint assumptions break down in environmental datasets?
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Halfway between 2 and 5 is 3.5. Do that two more times.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+22 kg
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **(a) Midpoints**
 
@@ -2566,6 +2931,17 @@ Each midpoint rate is halfway between the two measurements on either side:
 - For an increasing rate, left sums underestimate and right sums overestimate, so midpoint values naturally fall between them.
 - Midpoint assumptions can fail when rates change abruptly, such as during flash floods or sudden pollutant releases.
 
+```{r p5-mid, fig.cap="The midpoint sum. Each rectangle is a bit high on one side and a bit low on the other.", fig.alt="Four data points rising from 2 to 14. Three rectangles use heights halfway between readings, 3.5, 7 and 11.5.", echo=FALSE}
+tt <- 0:3; r <- c(2, 5, 9, 14); op <- par(mfrow = c(1, 1))
+plot(tt, r, type = "n", ylim = c(0, 15), xlab = "Time (hr)", ylab = "Loading rate (kg/hr)")
+for (i in 1:3) polygon(c(i - 1, i - 1, i, i), c(0, (r[i] + r[i + 1])/2, (r[i] + r[i + 1])/2, 0), col = "#2e6ec455", border = "#1a4b8c")
+lines(tt, r, lwd = 2, lty = 2, col = "gray40"); points(tt, r, pch = 19, cex = 1.4, col = "#9a2820"); par(op)
+```
+
+</details>
+
+</details>
+
 </details>
 
 
@@ -2585,8 +2961,18 @@ Treat \(f(t)\) as the forest carbon flux from the signed-accumulation example: g
 - Does zero net accumulation mean nothing happened?
 - Where else do gains and losses cancel over a cycle?
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Draw it. You'll see two triangles.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Zero
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 The graph is two triangles of equal area, one below the axis (\(-2\)) and one above (\(+2\)):
 \[
@@ -2598,6 +2984,10 @@ The graph is two triangles of equal area, one below the axis (\(-2\)) and one ab
 - A negative rate means the forest is releasing carbon.
 - No. The forest released 2 g C/m² and then took up 2 g C/m².
 - Over a full day, daytime uptake and nighttime respiration can come close to canceling. Tides and seasonal cycles do the same thing.
+
+</details>
+
+</details>
 
 </details>
 
@@ -2617,18 +3007,40 @@ apply the **trapezoidal rule** to estimate the total volume.
 - Why is it often a better estimate than a basic rectangle method?
 - When might assuming linear change within an interval be unrealistic for environmental data?
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
+You need the flow at 1, 3, 5 and 7. The two in the middle get counted twice.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+118 L
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**The calculation**
+
+The width of each slice is
 \[
-\Delta t = 2,\quad \text{Volume} \approx 118 \text{ L}.
+\Delta t = \frac{7 - 1}{3} = 2 \text{ min}
+\]
+
+so you need the flow at \(t = 1, 3, 5, 7\): that's \(1, 9, 25, 49\) L/min. The first and last count once, and the ones in the middle count twice:
+\[
+\text{Volume} \approx \frac{2}{2}\left[1 + 2(9) + 2(25) + 49\right] = 118 \text{ L}
 \]
 
 **Reflection responses:**
 
-- It assumes the rate changes in a straight line within each interval, so the top of each slice is a sloped line and the slice is a trapezoid.
+- It assumes the rate changes in a straight line within each interval, so the top of each slice slopes and the slice is a trapezoid.
 - Many environmental rates change smoothly, so a sloped top follows them better than a flat one.
-- Sudden events like flash floods, threshold collapses or pulse releases break the straight-line assumption. You need narrower slices or a different approach.
+- Sudden events like flash floods or pulse releases break the straight-line assumption. You need narrower slices or a different approach.
+
+</details>
+
+</details>
 
 </details>
 
@@ -2658,12 +3070,26 @@ The **exact volume** is
 - Is "most accurate" always the best criterion when picking a method?
 - In what environmental scenarios would deliberate conservativeness (e.g., picking the over- or under-estimating method on purpose) matter more than raw accuracy?
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Go back to the picture with three panels. What does each method get wrong?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The midpoint's errors cancel. But the most accurate method isn't always the safest one.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 - In each subinterval, the midpoint rectangle is a little low on one side and a little high on the other, and the two errors mostly cancel.
 - No. Accuracy is one criterion. Defensibility, conservativeness, how well it copes with noisy data, and cost all matter too.
 - A regulator estimating pollutant load may deliberately use the **over-estimating** method (right Riemann sum, for an increasing rate) to make sure mitigation is sized adequately. A fisheries manager estimating sustainable catch may deliberately use the **under-estimating** method to leave a safety margin for the population.
+
+</details>
+
+</details>
 
 </details>
 
@@ -2759,8 +3185,18 @@ You will use **left Riemann sums** to approximate the total accumulation for dif
 - What does increasing \(n\) represent in terms of environmental data collection?
 - Why might overestimation be conservative in some environmental contexts?
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(\Delta x = \frac{6}{n}\). Start at \(x = 1\) and stop one step before 7.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+(a) 3.07 (b) 2.45 (c) 2.18 (d) They come down toward 1.95.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 We use **left endpoints** throughout.
 
@@ -2845,6 +3281,10 @@ Because \(f(x) = 1/x\) is **decreasing**, the left Riemann sum **overestimates**
 - For decreasing functions, left endpoints use values larger than most of the interval, causing overestimation.
 - Increasing \(n\) corresponds to taking measurements more frequently in time or space.
 - Overestimation may be conservative when estimating risks such as pollutant loads, water demand, or exposure thresholds.
+
+</details>
+
+</details>
 
 </details>
 
@@ -3002,12 +3442,22 @@ Compute the width \(\Delta t\).
 
 
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-**Part A Solution: \(0 \le t \le \pi\) **
+The first midpoint is half a step in, at \(\frac{\pi}{8}\). Then keep adding \(\frac{\pi}{4}\). Is your calculator in radians?
 
-**(a1) Width of each subinterval **
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+(a) 2.05 kg (b) \(-2.05\) kg (c) 0
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Part A Solution: \(0 \le t \le \pi\)**
+
+**(a1) Width of each subinterval**
 
 \[
 \Delta t = \frac{\pi - 0}{4} = \frac{\pi}{4}
@@ -3015,7 +3465,7 @@ Compute the width \(\Delta t\).
 
 ---
 
-**(a2) Midpoints **
+**(a2) Midpoints**
 
 The subintervals are:
 \[
@@ -3035,7 +3485,7 @@ Midpoints:
 
 ---
 
-**(a3) Evaluate the rate **
+**(a3) Evaluate the rate**
 
 \[
 \sin\!\left(\tfrac{\pi}{8}\right) \approx 0.383
@@ -3052,7 +3502,7 @@ Midpoints:
 
 ---
 
-**(a4) Midpoint Riemann sum **
+**(a4) Midpoint Riemann sum**
 
 \[
 \left(0.383 + 0.924 + 0.924 + 0.383\right)\frac{\pi}{4}
@@ -3062,9 +3512,9 @@ Midpoints:
 
 ---
 
-**Part B Solution: \(\pi \le t \le 2\pi\) **
+**Part B Solution: \(\pi \le t \le 2\pi\)**
 
-**(b1) Width of each subinterval **
+**(b1) Width of each subinterval**
 
 \[
 \Delta t = \frac{2\pi - \pi}{4} = \frac{\pi}{4}
@@ -3072,7 +3522,7 @@ Midpoints:
 
 ---
 
-**(b2) Midpoints **
+**(b2) Midpoints**
 
 \[
 \frac{9\pi}{8},\;
@@ -3083,7 +3533,7 @@ Midpoints:
 
 ---
 
-**(b3) Evaluate the rate **
+**(b3) Evaluate the rate**
 
 \[
 \sin\!\left(\tfrac{9\pi}{8}\right) \approx -0.383
@@ -3100,7 +3550,7 @@ Midpoints:
 
 ---
 
-**(b4) Midpoint Riemann sum **
+**(b4) Midpoint Riemann sum**
 
 \[
 (-2.614)\frac{\pi}{4}
@@ -3109,7 +3559,7 @@ Midpoints:
 
 ---
 
-**Part C Solution: Full Cycle **
+**Part C Solution: Full Cycle**
 
 \[
 2.05 + (-2.05) = \boxed{0}
@@ -3117,12 +3567,16 @@ Midpoints:
 
 ---
 
-**Interpretation **
+**Interpretation**
 
 - Positive accumulation from \(0\) to \(\pi\): net uptake.  
 - Negative accumulation from \(\pi\) to \(2\pi\): net release.  
 - Over a full cycle, gains and losses cancel.
 
 Daily carbon exchange, tides and seasonal growth all follow this pattern, just on different time scales. The net number on its own hides a lot of what went on.
+
+</details>
+
+</details>
 
 </details>

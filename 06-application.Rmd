@@ -73,10 +73,24 @@ Integrals get introduced as "area under a curve," but what matters is **accumula
 
 What's the difference between a *rate*, a *density*, and a *total*? And why can't most environmental questions be answered by one alone?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+A speed, how crowded a room is, and how many people came
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A rate is per time, a density is per space, and a total is all of it.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 A **rate** is how fast something changes per unit time (rain falling at 5 mm/hr). A **density** is how much of something is packed into a unit of space (300 trees per hectare). A **total** is how much there is overall (47 mm of rain this storm, 12,000 trees in the watershed). Most environmental questions are about totals, but what you can measure is usually a rate or a density. The integral gets you from one to the other.
+
+</details>
+
+</details>
 
 </details>
 
@@ -85,10 +99,24 @@ A **rate** is how fast something changes per unit time (rain falling at 5 mm/hr)
 
 If a rainfall sensor reports 5 mm/hr, why can't you just multiply by the duration of the storm to get the total rainfall?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Has it ever rained at exactly the same rate for a whole storm?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The rate changes.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Because real rates **don't stay constant**. The 5 mm/hr reading is a *snapshot*. Ten minutes later the storm will be heavier or lighter. Multiplying one reading by the whole duration pretends the rate never changed. Integration adds up many short pieces, each with the rate that applied during it.
+
+</details>
+
+</details>
 
 </details>
 
@@ -122,10 +150,24 @@ In each case, the integrand can't be negative, and the integral tells you **how 
 
 Why is total rainfall over a storm an "always-positive" accumulation, but net carbon exchange for a forest over a day is not?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Can a raindrop go back up?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Rain can only add. A forest gains and loses carbon.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Rainfall *only adds*: drops can't un-fall. So the rate is never negative, and neither is its integral. Net carbon exchange has a signed rate. Photosynthesis pulls carbon *in* (positive) and respiration releases it (negative), and both are happening at once. Depending on the time of day and season, either can win, so the integral can come out positive, negative or zero.
+
+</details>
+
+</details>
 
 </details>
 
@@ -134,10 +176,24 @@ Rainfall *only adds*: drops can't un-fall. So the rate is never negative, and ne
 
 A leaf-level photosynthesis rate is reported as **μmol CO₂ / m² / s**. You integrate it over time and over the leaf area. What units does the result have?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Cancel one "per" at a time.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+μmol of CO₂
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Multiplying by seconds cancels the "/s", leaving μmol CO₂/m². Multiplying by m² cancels the "/m²", leaving **μmol CO₂**. Tracking units like this is one of the fastest ways to catch a setup error. If the final units don't match the quantity you're after, the integral is wrong.
+
+</details>
+
+</details>
 
 </details>
 
@@ -198,10 +254,24 @@ This is how integrals handle **balance laws**, the bookkeeping at the heart of m
 
 Suppose a stream gains 800 m³ of water during a storm and loses 800 m³ in the days following through evaporation and seepage. The **net accumulation** over the period is zero. What is the **total accumulation**? And which one would you report if asked "how much water moved through this system?"
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Net: \(800 - 800\). Total: don't let anything cancel.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The total is 1,600 m³. That's the one to report.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Net** accumulation is zero, because the gains and losses cancel in the signed integral. **Total** accumulation (integrating |rate| instead of the rate) is 1,600 m³, the volume of water that actually moved. Which to report depends on the question. "Did the system gain or lose water?" is net. "How much water moved through it?" is total.
+
+</details>
+
+</details>
 
 </details>
 
@@ -210,10 +280,24 @@ Suppose a stream gains 800 m³ of water during a storm and loses 800 m³ in the 
 
 If the rate of net population change for a fish stock is *negative* for several months out of a year, what does the integral of that rate over those months contribute to the year-end net change?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Which side of the axis is the rate on?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A loss
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 A **negative number**: a population loss. Where the integrand is below the axis, it contributes negative "area." That's why the year's net change can be zero or even negative: the good months and the bad months compete in the same sum.
+
+</details>
+
+</details>
 
 </details>
 
@@ -394,10 +478,24 @@ If \( f(x) \) is positive in some places and negative in others, the average ref
 
 The average value of \(f\) on \([a, b]\) is \(\frac{1}{b-a}\int_a^b f(x)\,dx\). Why does that formula make sense intuitively?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+A total, shared out evenly
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It's the steady value that gives you the same total.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 The integral is the *total* of \(f\) over the interval. Dividing by the width \(b - a\) gives the **constant value that would produce the same total** over the same interval: the height of a flat line with the same area. That's what an average is: the steady value that adds up to the same thing as the real, varying one.
+
+</details>
+
+</details>
 
 </details>
 
@@ -406,10 +504,24 @@ The integral is the *total* of \(f\) over the interval. Dividing by the width \(
 
 A daily streamflow record for a river over a year gives a function \(Q(t)\). What does \(\frac{1}{365}\int_0^{365} Q(t)\,dt\) tell you, and why is it more useful than knowing \(Q\) at any single day?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+If the river ran at the same flow every day, what flow would move the same amount of water?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The average flow for the year
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 It's the **average discharge over the year**: the steady flow that, running for 365 days, would move the same total volume of water as the real flow did. It's more useful than any one day's reading because it smooths over storms, droughts and day-to-day noise and gives you one number to compare across years or rivers.
+
+</details>
+
+</details>
 
 </details>
 
@@ -624,6 +736,7 @@ Populations change because individuals are **born** and **die** all the time. In
 Let \(t\) represent time in **years**, with \(0 \le t \le 10\).
 
 Define:
+
 - Birth rate:
   \[
   B(t) = 120 + 20\sin\!\left(\frac{\pi t}{5}\right)
@@ -781,10 +894,24 @@ Sketch the curves first. It's the easiest way to get the setup right.
 
 For \(\int_a^b [f(x) - g(x)]\,dx\) to represent a positive area between two curves, what has to be true about \(f\) and \(g\) on \([a, b]\)? And what happens if the curves cross within the interval?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What happens to top minus bottom when they swap places?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(f\) has to stay on top. If they cross, split the integral there.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 You need \(f(x) \geq g(x)\) across all of \([a, b]\): \(f\) is the *top* curve and \(g\) the *bottom*. If the curves cross, the labels swap at the crossing and the integrand changes sign. To get the *geometric* area, split at every crossing and integrate \(|f - g|\) piece by piece. Otherwise the regions where \(g\) is on top cancel some of the area where \(f\) is on top.
+
+</details>
+
+</details>
 
 </details>
 
@@ -793,10 +920,24 @@ You need \(f(x) \geq g(x)\) across all of \([a, b]\): \(f\) is the *top* curve a
 
 If \(Q_{\text{actual}}(t)\) is the actual streamflow on day \(t\) and \(Q_{\text{min}}\) is a constant minimum ecological flow, what physical quantity does \(\int_0^{365} [Q_{\text{actual}}(t) - Q_{\text{min}}]\,dt\) compute when the actual flow exceeds the minimum throughout?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What does one day of extra flow add?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The volume of water above the minimum
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 The **total volume of "extra" water**: water that flowed above the ecological threshold over the year. Each day contributes the *excess* flow times one day, and the integral adds them up. If the flow ever dropped below the minimum, those days would count *negatively*. To get only the surplus, you'd integrate just over the periods when the flow was above the minimum.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1149,10 +1290,24 @@ filled.contour(
 
 Suppose \(\rho(x, y)\) gives the **biomass density** (kg per m²) at position \((x, y)\) in a riparian zone \(R\). What does \(\iint_R \rho(x, y)\,dA\) compute, and what are its units?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+kg per m², times m²
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The total biomass, in kg
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 The **total biomass** in the riparian zone. The integrand is in kg/m² and \(dA\) is in m², so the result is in **kg**. You're cutting the zone into tiny patches, multiplying each patch's area by the biomass density there, and adding them all up.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1161,10 +1316,24 @@ The **total biomass** in the riparian zone. The integrand is in kg/m² and \(dA\
 
 Why can a double integral over a rectangular region be computed as two single integrals, one inside the other, rather than requiring some new "2D" integration technique?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Think about how you mow a lawn.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+You add up one strip at a time, then add up the strips.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Because you can **slice the region into thin strips**. Integrate along each strip first (an ordinary integral in one variable), then add up the strip totals along the other direction (another ordinary integral). Each step is a regular definite integral. Fubini's theorem is the formal result that says this works, and that the order doesn't matter for well-behaved functions on a rectangle.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1207,10 +1376,24 @@ As before, you integrate one variable at a time, treating the others as constant
 
 Give an example of a quantity that would naturally be computed with a triple integral over a volume, and explain why three dimensions are needed.
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What changes across a lake *and* with depth?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The dissolved oxygen in a lake is one.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Total dissolved oxygen in a lake.** Oxygen concentration \(c(x, y, z)\) varies across the lake (temperature, sunlight, wind mixing) *and* with depth (stratification, where the algae are, oxygen demand from the sediments). Integrating \(c\) over the lake's volume gives total dissolved oxygen. A double integral over the surface would miss the depth structure, and in a stratified lake that's most of the story.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1219,10 +1402,24 @@ Give an example of a quantity that would naturally be computed with a triple int
 
 If \(\rho(x, y, z)\) has units of **g of pollutant per m³**, what are the units of \(\iiint_V \rho\,dV\) and what does the result represent?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What cancels the "per m³"?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Grams. It's the total mass of pollutant.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 The volume element \(dV\) has units of m³, which cancels the "per m³" in the density, leaving units of **grams**. The integral represents the **total mass of pollutant** within the volume \(V\).
+
+</details>
+
+</details>
 
 </details>
 
@@ -1263,10 +1460,24 @@ f(x,y,z,t)\,dz\,dy\,dx\,dt.
 
 If you already know how to compute the total pollutant mass in a lake at one moment using a triple integral over volume, why might a quadruple integral over volume *and time* be necessary?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Is the lake the same tomorrow?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The pollutant moves and breaks down, so the total depends on when you look.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Because the **distribution changes over time**. A triple integral at one moment gives you the mass *then*. If you want something like the *total exposure* (mass × hours) over a week, you have to follow how the distribution changes and add it up over time as well. That's the fourth integral.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1275,12 +1486,26 @@ Because the **distribution changes over time**. A triple integral at one moment 
 
 Give a concrete environmental setting where a quadruple integral (over space + time) is the right tool, and one where it's overkill.
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You need something that changes in space *and* in time, and a reason to add it all up.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The UV dose in a lake over a summer needs one. The volume of a lake doesn't.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Right tool:** the total UV dose delivered to a lake's surface waters over a summer. Intensity varies with position, depth and time, and what matters biologically is the cumulative dose.
 
 **Overkill:** the volume of a lake. Its shape doesn't change over a short window, so a triple integral over space is enough. Adding time would just multiply the answer by the length of the window.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1324,12 +1549,26 @@ Each trades simplicity against accuracy differently. All of them estimate an int
 
 Give two situations in environmental science where you'd reach for numerical integration instead of trying to find an analytic antiderivative.
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What if you don't have a formula? What if you have a formula and you can't integrate it?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+When all you have is data, or when there's no antiderivative
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 1. **You only have data, not a formula.** A flux tower gives you half-hourly carbon-exchange readings. There's no formula to antidifferentiate, so you integrate the data directly.
 
 2. **The integrand has no elementary antiderivative.** Functions like \(e^{-x^2}\) (the Gaussian, common in dispersion models) and \(\sin(x)/x\) show up in environmental work but have no antiderivative you can write down. Numerical methods give you the definite integral anyway.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1338,8 +1577,18 @@ Give two situations in environmental science where you'd reach for numerical int
 
 What's the trade-off between using a left-endpoint Riemann sum, the trapezoidal rule, and Simpson's rule on the same dataset?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Flat top, sloped top, curved top
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+More accuracy, but you're assuming the curve is smoother.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Left-endpoint Riemann sum:** simple and fast, but it's always too high or too low when the rate only rises or only falls. Halving the step size only halves the error.
 
@@ -1348,6 +1597,10 @@ What's the trade-off between using a left-endpoint Riemann sum, the trapezoidal 
 **Simpson's rule:** a parabola across each pair of steps. Halving the step size cuts the error by about sixteen. Often the best choice for smooth rates with evenly spaced data.
 
 The trade-off: the fancier methods get more accuracy out of each data point, but they assume the function is smoother.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1548,10 +1801,24 @@ In applied work, numerical integration is often the default, not the exception. 
 
 If you fit a smooth model to streamflow data and integrate the model, you get one answer for total annual volume. If you instead apply Simpson's rule directly to the raw daily measurements, you get a slightly different answer. Which one should you trust?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What did you assume in each one?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Neither, automatically. The difference is telling you something.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Neither is automatically right. The fitted-model integral reflects the shape you *assumed* (a sinusoid, say). It's smooth and easy to report, but it can miss real spikes. Integrating the data directly captures whatever the sensor recorded, noise included. If the two differ by more than your measurement uncertainty, your model is missing something real. Ask which features of the data the model is smoothing away.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1560,14 +1827,28 @@ Neither is automatically right. The fitted-model integral reflects the shape you
 
 What's the practical guideline for choosing analytic vs numerical integration for a real environmental dataset?
 
-<details>
-<summary><strong>Click to reveal answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Do you have a formula you trust?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Use a formula if you can defend it. Use the data if you can't.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Integrate a formula** when you have a model for the rate you can defend (fitted to data, based on the physics, or both) and the function has an antiderivative you can find. The answer is exact and reproducible.
 
 **Integrate numerically** when you only have data, or when the model has no antiderivative you can write down. Report the method and step size along with the answer, because the result depends on both.
 
 Often the strongest approach is to report both, and explain any difference.
+
+</details>
+
+</details>
 
 </details>
 
@@ -1589,8 +1870,18 @@ r(t) = 3t - \tfrac{1}{2}t^2 \quad \text{(mm/hr)},
 \]
 where \(t\) is hours since the storm started. Find the **total rainfall** over the 4-hour storm.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You want a total from a rate.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 13.3 mm
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 This is an always-positive accumulation (\(r(t) \geq 0\) on \([0, 4]\)).
 \[
@@ -1602,6 +1893,17 @@ This is an always-positive accumulation (\(r(t) \geq 0\) on \([0, 4]\)).
 \]
 
 **Total rainfall ≈ 13.3 mm.**
+
+```{r ap-rain, fig.cap="The shaded area is 13.3 mm of rain.", fig.alt="Curve that rises from zero to 4.5 at hour 3 and drops slightly to 4 at hour 4, with the area under it shaded.", echo=FALSE, fig.height=4}
+f <- function(x) 3*x - x^2/2 + 0*x
+z <- seq(0, 4, length.out = 600); plot(NA, xlim = c(0, 4), ylim = range(0, f(seq(0, 4, length.out = 600))), xlab = "Hours since the storm started", ylab = "Rain rate (mm/hr)")
+polygon(c(0, z, 4), c(0, pmax(f(z), 0), 0), col = "#1a5e3a44", border = NA); polygon(c(0, z, 4), c(0, pmin(f(z), 0), 0), col = "#9a282044", border = NA)
+abline(h = 0, col = "gray40"); curve(f, 0, 4, n = 600, lwd = 3, col = "#1a4b8c", add = TRUE)
+```
+
+</details>
+
+</details>
 
 </details>
 
@@ -1615,8 +1917,18 @@ F(t) = 0.4\sin\!\left(\frac{\pi (t - 6)}{12}\right) - 0.1 \quad \text{(g C / m}^
 \]
 where \(t\) is hours after midnight. Uptake peaks at noon. Find the **net carbon exchange** over a full 24-hour day, and interpret the sign.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What does a full cycle of sine add up to?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(-2.4\) g C/m². The stand lost carbon that day.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \[
 \int_0^{24} \left[0.4\sin\!\left(\tfrac{\pi (t-6)}{12}\right) - 0.1\right] dt
@@ -1633,6 +1945,17 @@ Difference:
 
 **Net flux = −2.4 g C/m²** over the day. The stand is a **net carbon source** that day. The sine part averages to zero over 24 hours, so what's left is the constant 0.1 g/m²/hr of extra respiration, times 24 hours.
 
+```{r ap-carbon, fig.cap="Gains in green and losses in red. There is more red.", fig.alt="Wave over 24 hours that is above the axis from about 7 am to 5 pm, shaded green, and below it the rest of the time, shaded red.", echo=FALSE, fig.height=4}
+f <- function(x) 0.4*sin(pi*(x - 6)/12) - 0.1 + 0*x
+z <- seq(0, 24, length.out = 600); plot(NA, xlim = c(0, 24), ylim = range(0, f(seq(0, 24, length.out = 600))), xlab = "Hours after midnight", ylab = "Net flux")
+polygon(c(0, z, 24), c(0, pmax(f(z), 0), 0), col = "#1a5e3a44", border = NA); polygon(c(0, z, 24), c(0, pmin(f(z), 0), 0), col = "#9a282044", border = NA)
+abline(h = 0, col = "gray40"); curve(f, 0, 24, n = 600, lwd = 3, col = "#1a4b8c", add = TRUE)
+```
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -1645,8 +1968,18 @@ Q(t) = 80 + 20\sin\!\left(\frac{\pi t}{30}\right) \quad \text{(m}^3\text{/s)},
 \]
 where \(t\) is days into the window. Find the **average streamflow** over the window.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Before you integrate, how many full cycles fit into 60 days?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+80 m³/s
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \[
 \bar{Q} = \frac{1}{60}\int_0^{60}\left[80 + 20\sin\!\left(\tfrac{\pi t}{30}\right)\right] dt
@@ -1664,6 +1997,14 @@ Difference: \(4800 - \tfrac{600}{\pi} + \tfrac{600}{\pi} = 4800\).
 
 **Average streamflow = 80 m³/s.** (The sinusoidal variation averages to zero over a full period, leaving just the baseline.)
 
+```{r ap-spawning, fig.cap="The flow and its average.", fig.alt="Wave that rises to 100 and falls to 60 around a dashed line at 80 cubic meters per second over 60 days.", echo=FALSE, fig.height=4}
+curve(80 + 20*sin(pi*x/30), 0, 60, n = 400, lwd = 3, col = "#1a4b8c", ylim = c(0, 110), xlab = "Days", ylab = "Flow (cubic meters per second)"); abline(h = 80, lwd = 2, lty = 2, col = "#9a2820"); text(48, 86, "Average = 80", col = "#9a2820")
+```
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -1676,8 +2017,18 @@ Q(t) = 30 + 12 t - t^2 \quad \text{(m}^3\text{/s)},
 \]
 where \(t\) is days. Compute the **total volume of water that flowed above the minimum** during the window. (Careful with units: m³/s × days.)
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Subtract the 30 first. At the end, how many seconds are in a day?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About \(2.3 \times 10^7\) m³
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 The excess flow is \(Q(t) - Q_{\text{min}} = 12t - t^2\). Check that this is positive on \([0, 10]\): \(12t - t^2 = t(12 - t) \geq 0\) for \(0 \leq t \leq 12\).
 
@@ -1695,6 +2046,14 @@ Convert to m³: 1 day = 86,400 s, so
 
 **Total volume above the minimum ≈ 23 million m³** over the 10-day window.
 
+```{r ap-minflow, fig.cap="The shaded area is the water above the minimum.", fig.alt="Hump-shaped flow curve that starts at 30, peaks at 66 on day 6 and falls to 50 on day 10. The area between the curve and a dashed line at 30 is shaded.", echo=FALSE, fig.height=4}
+z <- seq(0, 10, 0.02); q <- 30 + 12*z - z^2; plot(z, q, type = "n", ylim = c(0, 70), xlab = "Days", ylab = "Flow (cubic meters per second)"); polygon(c(z, 10, 0), c(q, 30, 30), col = "#1a5e3a44", border = NA); lines(z, q, lwd = 3, col = "#1a4b8c"); abline(h = 30, lwd = 2, lty = 2, col = "#9a2820"); text(8, 25, "Minimum flow", col = "#9a2820")
+```
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -1703,8 +2062,18 @@ Convert to m³: 1 day = 86,400 s, so
 
 In a 6-month survey of juvenile salmon in a stream reach, fish arrive from upstream at a rate \(B(t) = 200 - 10t\) (fish/month) and die at a rate \(D(t) = 50 + 5t\) (fish/month), where \(t\) is months from the start. Find the **net change in the number of fish** over the 6 months.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Arrivals minus deaths
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A gain of 630 fish
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Net rate of change is \(B(t) - D(t) = 150 - 15 t\).
 
@@ -1718,6 +2087,14 @@ Net rate of change is \(B(t) - D(t) = 150 - 15 t\).
 
 **Net gain = 630 fish** over the six months. Arrivals beat deaths the whole time, but the gap was closing: the two rates would be equal at \(t = 10\) months.
 
+```{r ap-salmon, fig.cap="Arrivals stay above deaths, but the gap is closing.", fig.alt="Two straight lines over 6 months. Arrivals fall from 200 to 140 and deaths rise from 50 to 80. The area between them is shaded.", echo=FALSE, fig.height=4}
+plot(NA, xlim = c(0, 6), ylim = c(0, 210), xlab = "Months", ylab = "Fish per month"); polygon(c(0, 6, 6, 0), c(200, 140, 80, 50), col = "#1a5e3a44", border = NA); lines(c(0, 6), c(200, 140), lwd = 3, col = "#1a4b8c"); lines(c(0, 6), c(50, 80), lwd = 3, col = "#9a2820"); text(3, 182, "Arrivals", col = "#1a4b8c"); text(3, 52, "Deaths", col = "#9a2820"); text(3, 118, "630 fish")
+```
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -1730,8 +2107,18 @@ A riparian strip is modeled as a rectangular region \(R = [0, 200] \times [0, 50
 \]
 where \(x\) is distance along the bank and \(y\) is distance perpendicular from the bank. Find the **total biomass** in the strip.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Do the \(y\) integral first and treat \(x\) as a number.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+300,000 kg, or 300 metric tons
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \[
 \iint_R \rho(x, y)\, dA = \int_0^{200}\int_0^{50} (5 + 0.01\, x y)\, dy\, dx.
@@ -1758,6 +2145,10 @@ Outer integral (over \(x\)):
 
 </details>
 
+</details>
+
+</details>
+
 ---
 
 ### Problem 7: Dissolved Oxygen Mass in a Lake Subsection {-}
@@ -1768,8 +2159,18 @@ c(x, y) = 8 - 0.02\,x \quad \text{(mg/L)},
 \]
 varying only with \(x\) (distance from the inflow). Assuming concentration doesn't vary with depth, find the **total mass of dissolved oxygen** in the subsection. (Hint: 1 L = 0.001 m³.)
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Find the average concentration, then multiply by the volume. Watch your liters.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+280 kg
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Volume of the subsection: \(100 \times 80 \times 5 = 40{,}000\) m³ = \(4 \times 10^7\) L.
 
@@ -1785,6 +2186,10 @@ Total mass: \(7 \text{ mg/L} \times 4 \times 10^7 \text{ L} = 2.8 \times 10^8\) 
 
 </details>
 
+</details>
+
+</details>
+
 ---
 
 ### Problem 8: Numerical Integration of Hourly Evapotranspiration Data {-}
@@ -1797,8 +2202,18 @@ A weather station reports the following hourly evapotranspiration rates (mm/hr) 
 
 Use the **trapezoidal rule** with \(\Delta t = 1\) hr to estimate the **total evapotranspiration** over the 8-hour window.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The first and last readings count once. Everything in between counts twice.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+4.7 mm
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Trapezoidal rule:
 \[
@@ -1814,6 +2229,14 @@ Trapezoidal rule:
 
 **Total ET ≈ 4.7 mm** over the 8-hour window. (Notice the symmetry: the data are roughly bell-shaped around the midday peak.)
 
+```{r ap-et, fig.cap="Eight trapezoids, one for each hour.", fig.alt="Nine readings that rise from 0.1 to 1.0 at hour 4 and fall back to 0.1, joined by straight lines with the area beneath split into eight trapezoids.", echo=FALSE, fig.height=4}
+r <- c(0.1, 0.3, 0.6, 0.9, 1, 0.9, 0.6, 0.3, 0.1); plot(0:8, r, type = "n", ylim = c(0, 1.05), xlab = "Hour", ylab = "ET (mm/hr)"); for (i in 1:8) polygon(c(i - 1, i, i, i - 1), c(0, 0, r[i + 1], r[i]), col = "#2e6ec455", border = "#1a4b8c"); points(0:8, r, pch = 19, col = "#9a2820", cex = 1.3)
+```
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -1826,8 +2249,18 @@ c(z) = 4 + 0.1\,z^2 \quad \text{(mg/L)},
 \]
 where \(z\) is depth in meters from the surface. Find the **average concentration** over the 10-meter column.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Total first, then divide by the depth.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 7.33 mg/L
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \[
 \bar{c} = \frac{1}{10}\int_0^{10}(4 + 0.1\,z^2)\,dz
@@ -1839,6 +2272,14 @@ where \(z\) is depth in meters from the surface. Find the **average concentratio
 \]
 
 **Average concentration ≈ 7.33 mg/L.** The bottom water is much higher (\(c(10) = 14\) mg/L), but the cleaner upper water pulls the average down.
+
+```{r ap-column, fig.cap="The concentration and its average.", fig.alt="Curve rising from 4 at the surface to 14 at 10 meters, with a dashed line at the average of 7.33.", echo=FALSE, fig.height=4}
+curve(4 + 0.1*x^2, 0, 10, lwd = 3, col = "#1a4b8c", ylim = c(0, 15), xlab = "Depth (m)", ylab = "Concentration (mg/L)"); abline(h = 7.33, lwd = 2, lty = 2, col = "#9a2820"); text(2, 8.2, "Average = 7.33", col = "#9a2820")
+```
+
+</details>
+
+</details>
 
 </details>
 
@@ -1854,8 +2295,18 @@ where \(t\) is days from January 1. The model only applies between \(t = 30\) an
 
 **Before computing**, decide whether this is an always-positive accumulation, a net accumulation or an average-value problem. Say why.
 
-<details>
-<summary><strong>Click to reveal solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Is the rate ever negative in this window? Are they asking for an average?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It's an always-positive accumulation: about 1146 g C/m².
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 **Classification:** *always-positive accumulation*. The window is restricted to where \(U(t) \geq 0\), and you want the total carbon fixed, not an average rate or a net.
 
@@ -1876,5 +2327,16 @@ Let \(u = \frac{\pi(t-30)}{150}\), so \(du = \frac{\pi}{150}dt\), or \(dt = \fra
 \]
 
 **Total carbon uptake ≈ 1146 g C/m² ≈ 1.15 kg C/m²** over the growing season.
+
+```{r ap-fir, fig.cap="One hump of a sine curve, and it all counts.", fig.alt="One arch of a sine curve from day 30 to day 180 with a peak of 12 at day 105, shaded underneath.", echo=FALSE, fig.height=4}
+f <- function(x) 12*sin(pi*(x - 30)/150) + 0*x
+z <- seq(30, 180, length.out = 600); plot(NA, xlim = c(30, 180), ylim = range(0, f(seq(30, 180, length.out = 600))), xlab = "Days from January 1", ylab = "Uptake (g C per square meter per day)")
+polygon(c(30, z, 180), c(0, pmax(f(z), 0), 0), col = "#1a5e3a44", border = NA); polygon(c(30, z, 180), c(0, pmin(f(z), 0), 0), col = "#9a282044", border = NA)
+abline(h = 0, col = "gray40"); curve(f, 30, 180, n = 600, lwd = 3, col = "#1a4b8c", add = TRUE)
+```
+
+</details>
+
+</details>
 
 </details>

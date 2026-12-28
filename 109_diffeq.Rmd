@@ -30,7 +30,34 @@ No further information is given.
 List at least **6 factors** that might influence what happens next.
 <br><br><br><br><br><br><br><br><br><br><br>
 
-\newpage
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Who's in the room, how fast do they move, and where are the doors?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+How fast zombies move, how often people run into them, whether people fight back or hide, how long it takes to turn, whether the doors are locked, and whether zombies wear out.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Anything that changes how quickly people turn into zombies belongs on the list. Here are some more:
+
+- How crowded the room is
+- Whether anyone brought a cricket bat
+- Whether people panic or work together
+- Whether a zombie prefers the front row
+
+You could keep going for an hour. That's the problem.
+
+</details>
+
+</details>
+
+</details>
+
 
 ### Reflection
 
@@ -44,7 +71,33 @@ Discuss briefly.
 
 ---
 
-\newpage
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Pick one thing from your list. How would you put a number on it?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+No, no and no
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Solvable?** With ten things interacting, you'd have a stack of equations that all depend on each other. You'd need a computer, and even then you'd be guessing at the numbers.
+
+**Understandable?** Even if it gave you an answer, you wouldn't know which part of the model it came from.
+
+**Measurable?** How do you measure panic?
+
+So we start with something simple that we can understand. We can always add things later.
+
+</details>
+
+</details>
+
+</details>
+
 
 ## Part 2: The Art of Simplifying
 
@@ -60,6 +113,37 @@ Write your final list.
 
 <br><br><br><br><br><br><br><br><br>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What's the least you need for zombies to spread? Assume everything else away.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Nobody enters or leaves, nobody fights back, nobody recovers, zombies don't die, a bite works instantly, and everyone mixes evenly.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Your list might look something like this:
+
+1. The doors are locked, so there are always 149 people.
+2. Everyone is either human or zombie.
+3. Turning is instant and permanent.
+4. Zombies never die.
+5. No one fights back.
+6. Everyone is equally likely to run into everyone else.
+
+None of these is true. Together they leave us with one process, and that's one we can write down.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Identify the Core Mechanism
@@ -72,7 +156,27 @@ Focus on the single most important driver of change.
 
 ---
 
-\newpage
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What has to happen for the number of zombies to go up by one?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Zombies increase because **a zombie meets a human**.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+You need one of each. No zombies, no spread. No humans left, no spread. Everything else on your list only changes how often that meeting happens.
+
+</details>
+
+</details>
+
+</details>
+
 
 ## Part 3: Translating Into Mathematics
 
@@ -117,6 +221,32 @@ Complete:
 
 where \( \beta > 0 \).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You need both zombies and humans. How do you write "both" in math?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The rate is proportional to **the number of zombies times the number of humans**.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Very few zombies:** there aren't many bites, so it grows slowly.
+
+**Very few humans:** the zombies have a hard time finding anyone, so it's slow again.
+
+**One group or both?** Both. If either one is zero, the rate has to be zero. Multiplying does that for you, and adding doesn't: with 0 zombies and 149 humans, \(Z + S\) would give you a rate of 149.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Interpret the Structure
@@ -130,7 +260,34 @@ where \( \beta > 0 \).
 
 ---
 
-\newpage
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How many different zombie-and-human pairs can you make with 3 zombies and 10 humans?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It assumes everyone mixes evenly. \(\beta\) is in "per person per time".
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Multiplying \(Z\) and \(S\)** counts every possible pair. Three zombies and ten humans make 30 pairs. We're assuming each pair is equally likely to meet.
+
+**The real-world behavior** is contact. Double the zombies and you double the meetings. It's the same idea behind models of flu, and of predators meeting prey.
+
+**Units of \(\beta\):** the left side is people per hour, and \(ZS\) is people × people. So
+\[
+\beta = \frac{\text{people/hour}}{\text{people} \times \text{people}} = \frac{1}{\text{people} \times \text{hour}}
+\]
+
+</details>
+
+</details>
+
+</details>
+
 
 ## Part 4: Reducing the Model
 
@@ -161,8 +318,6 @@ Substitute into the differential equation:
 Now we have one equation involving only \(Z\).
 
 ---
-
-\newpage
 
 ## Part 5: From Rate Rule to Function \(Z(t)\)
 
@@ -212,8 +367,6 @@ Left side (after partial fractions):
 \]
 
 ---
-
-\newpage
 
 ## Part 6: Isolate \(Z\)
 
@@ -283,14 +436,12 @@ Z(t)
 
 ---
 
-\newpage
-
 ## Part 7: Interpret the Solution
 
 Discuss:
 
 - What happens as \(t \to \infty\)?
-- What is \(Z\) at \(t = 0\)?
+- What is \(Z\) at \(t = 0\)? What does that make \(A\)?
 - When is growth fastest?
 - What determines steepness?
 - How does the initial number of zombies affect the curve?
@@ -304,7 +455,43 @@ Sketch the curve and label:
 ---
 
 
-\newpage
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Put \(t = 0\) into the solution. It has to come out as one zombie. That gives you \(A\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Everyone turns in the end. It starts at \(Z = 1\) and grows fastest when half the room (about 75 people) has turned.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**As \(t \to \infty\):** \(e^{-149\beta t}\) goes to zero, so \(Z \to \frac{149}{1 + 0} = 149\). Everyone.
+
+**At \(t = 0\):** the exponential is 1, so
+\[
+Z(0) = \frac{149}{1 + A} = 1 \quad \Rightarrow \quad A = 148
+\]
+
+**Fastest growth:** the rate is \(\beta Z(149 - Z)\). That's an upside-down parabola with zeros at 0 and 149, so the top is halfway between them, at \(Z = 74.5\).
+
+**Steepness:** \(149\beta\). More people or a bigger \(\beta\) makes it steeper.
+
+**More zombies at the start:** the curve slides to the left. It has the same shape and the same ending, and you get there sooner.
+
+```{r zombie-curve, fig.cap="The number of zombies over time.", fig.alt="S-shaped curve of zombies over time that starts near 1, rises steeply through a marked point at 74.5, and levels off at a dashed line at 149. The three phases are labeled slow start, fastest growth and leveling off.", echo=FALSE, fig.height=4.5}
+curve(149/(1 + 148*exp(-x)), 0, 12, lwd = 3, col = "#1a4b8c", xlab = "Time", ylab = "Zombies", xaxt = "n", ylim = c(0, 165)); abline(h = 149, lty = 2, col = "gray40")
+points(log(148), 74.5, pch = 19, cex = 1.6, col = "#9a2820"); text(log(148), 74.5, "Fastest growth", pos = 4, offset = 1, col = "#9a2820"); text(1.5, 14, "Slow start"); text(10, 137, "Leveling off"); text(1, 156, "Everyone (149)")
+```
+
+</details>
+
+</details>
+
+</details>
+
 
 ## Part 8: Layering Complexity Back In
 
@@ -346,6 +533,37 @@ Discuss:
 - What does this threshold mean?
 - Could zombies fail to spread?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(Z(\beta S - \delta)\) has two pieces. \(Z\) is positive. What has to be true for the other piece to be positive?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+There have to be enough humans for zombies to be made faster than they're destroyed. If there aren't, they fail to spread.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Zombies are made at the rate \(\beta ZS\) and destroyed at the rate \(\delta Z\). They grow when
+\[
+\beta S > \delta \quad \Rightarrow \quad S > \frac{\delta}{\beta}
+\]
+
+**What the threshold means:** each zombie has to make at least one more zombie before it's taken out. That takes a big enough crowd.
+
+**Could they fail to spread?** Yes. If \(\frac{\delta}{\beta}\) is more than 148, there aren't enough humans in the room to get started, and the outbreak dies out.
+
+It's the same idea as herd immunity. Vaccinate enough people and \(S\) drops below the threshold.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Layer 2: Zombie Decay
@@ -357,6 +575,36 @@ Discuss:
 \]
 
 What happens if \( \mu \) increases?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Put \(\delta\) and \(\mu\) together.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The threshold goes up, so it's harder for zombies to spread.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Factor out \(Z\):
+\[
+\frac{dZ}{dt} = Z\left(\beta S - (\delta + \mu)\right)
+\]
+Zombies grow only if
+\[
+S > \frac{\delta + \mu}{\beta}
+\]
+A bigger \(\mu\) means zombies fall apart sooner and have less time to bite anyone. The threshold goes up. Make \(\mu\) big enough, and all you have to do is wait.
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -380,6 +628,34 @@ Before solving, predict:
 - Could oscillations occur?
 - What determines long-term behavior?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Swap the humans for rabbits and the zombies for foxes.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Yes, yes, and it depends on the four rates.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+This is a famous one. Replace humans with rabbits and zombies with foxes and you have the **predator-prey** (Lotka-Volterra) model.
+
+**Coexistence:** set both rates to zero. \(\frac{dS}{dt} = S(r - \beta Z) = 0\) gives \(Z = \frac{r}{\beta}\), and \(\frac{dZ}{dt} = Z(\beta S - \delta) = 0\) gives \(S = \frac{\delta}{\beta}\). At those two numbers, both groups hold steady.
+
+**Oscillations:** start anywhere else and they go around in circles. Lots of humans means more zombies. More zombies means fewer humans. Fewer humans means zombies die off, the humans recover, and off you go again.
+
+**In the long run:** \(r\), \(\beta\) and \(\delta\) set the center of the cycle, and where you start sets how big the swings are.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ## Final Reflection
@@ -395,18 +671,46 @@ Complete:
 
 > A differential equation is a mathematical statement that describes __________________________________________.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+For question 2, what did you know about the ending before we added any layers?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A differential equation is a mathematical statement that describes **how something changes, depending on what it is right now**.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**1.** The full version was too messy to solve and too messy to understand.
+
+**2.** It gave us the S-shape: a slow start, a fast middle, and everyone in the end. We also found out that growth is fastest when half the room has turned.
+
+**3.** The ending changed. With people fighting back, there's a threshold, and the outbreak can fail. With births, the two groups can chase each other around forever.
+
+**4.** It's a rule for how something changes, written in terms of what's there now. Solving it gives you the whole story over time.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ## The Modeling Workflow
 
-You just followed the core structure of applied mathematics:
+That's how you build a model:
 
-1. Observe complexity.  
-2. Strip to the core mechanism.  
+1. Look at how messy it is.  
+2. Strip it down to one mechanism.  
 3. Write a rate rule.  
-4. Integrate to understand behavior.  
-5. Add complexity deliberately.  
-6. Reanalyze.  
+4. Solve it to see what happens.  
+5. Add things back one at a time.  
+6. Look again.  
 
 A differential equation is your assumptions about change, written down so you can test them.
 

@@ -2,17 +2,15 @@
 
 # Study Guides {-}
 
-These study guides are designed to help you prepare for each test. Each guide follows the same structure:
+There's one study guide for each test. They all work the same way:
 
-1. **Skills Checklist**: A table of what you need to be able to do on this test
-2. **Prep Worksheet**: Build your own one-page reference sheet before you practice
-3. **Concept Check In**: Quick questions to test readiness before each section
-4. **Practice Problems**: Organized by topic with full solutions
-5. **Answer Key**: Worked solutions, hidden behind reveals so you can check yourself
+1. **Skills Checklist:** what you need to be able to do on this test
+2. **Prep Worksheet:** build your own reference sheet before you practice
+3. **Concept Check In:** a few quick questions to see if you're ready
+4. **Practice Problems:** organized by topic. Each one has a hint, then the answer, then the full solution.
 
-**Suggested workflow:** Complete the prep worksheet first, then work through each section's Concept Check In → Practice Problems. Use the solution reveals only after attempting the problems yourself.
+Do the prep worksheet first. Then work through the problems with your sheet beside you. Open the hint before you open the answer, and give each problem a proper go before you open anything.
 
----
 
 # Module 1: Riemann Sums, the Definite Integral, and the FTC {-}
 
@@ -137,40 +135,142 @@ Midpoint typically lands closest to the truth for smooth functions.
 
 **1.** What does each rectangle in a Riemann sum represent physically?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Height times width. What are the units?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A small piece of the total
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Each rectangle is a small contribution to the total accumulation: its width is a slice of time (or distance), and its height is the rate during that slice. Multiplying gives the amount accumulated in that little window.
+
+</details>
+
+</details>
+
 </details>
 
 **2.** If the rate is *increasing* on \([a,b]\), why does a left Riemann sum underestimate the integral?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Draw a rising curve and one rectangle that starts at the left.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Every rectangle is too short.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 The left endpoint of each subinterval gives the smallest value of the rate on that subinterval (because the rate is increasing). Each rectangle is too short, so the sum is below the true value.
+
+</details>
+
+</details>
+
 </details>
 
 **3.** What happens to a Riemann sum as \(n \to \infty\)?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What happens to the gaps?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It becomes the integral.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 As the subintervals get narrower, the constant-rate-per-rectangle assumption becomes more reasonable. In the limit, the Riemann sum equals the definite integral exactly.
+
+</details>
+
+</details>
+
 </details>
 
 ### Practice Problems {-}
 
 **1.** Compute the **left Riemann sum** for \(f(x) = x^2\) on \([0, 4]\) with \(n = 4\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Four rectangles, each 1 wide. Which \(x\) do you never use?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+14
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\Delta x = 1\). Left endpoints: 0, 1, 2, 3. Values: 0, 1, 4, 9. Sum: \(1(0+1+4+9) = 14\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** Compute the **right Riemann sum** for the same function and interval with \(n = 4\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Same rectangles. Slide over by one.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+30
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Right endpoints: 1, 2, 3, 4. Values: 1, 4, 9, 16. Sum: \(1(1+4+9+16) = 30\).
+
+</details>
+
+</details>
+
 </details>
 
 **3.** Compute the **midpoint Riemann sum** for the same function and interval with \(n = 4\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Read the height in the middle of each one: 0.5, 1.5, and so on.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+21
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Midpoints: 0.5, 1.5, 2.5, 3.5. Values: 0.25, 2.25, 6.25, 12.25. Sum: \(1(0.25 + 2.25 + 6.25 + 12.25) = 21\).
+
+</details>
+
+</details>
+
 </details>
 
 **4.** A stream gauge logs the flow rate \(Q(t)\) in m³/s every hour for 4 hours:
@@ -181,14 +281,48 @@ Midpoints: 0.5, 1.5, 2.5, 3.5. Values: 0.25, 2.25, 6.25, 12.25. Sum: \(1(0.25 + 
 
 Estimate the total volume of water that passed the gauge over the 4-hour window using a **left Riemann sum**. (Watch units: m³/s × hours needs conversion.)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How many seconds are in an hour?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+122,400 m³
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\Delta t = 1\) hour = 3600 s. Left rectangles use \(Q\) at \(t = 0, 1, 2, 3\): 5, 8, 12, 9. Left sum: \(1 \text{ h} \times (5+8+12+9) \text{ m}^3/\text{s} = 34\) m³/s · h. Converting: \(34 \times 3600 = 122{,}400\) m³.
+
+</details>
+
+</details>
+
 </details>
 
 **5.** Without computing, predict whether a left Riemann sum will over- or underestimate \(\int_0^2 e^x\,dx\). Explain.
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Is \(e^x\) going up or down?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It underestimates.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(e^x\) is increasing on \([0, 2]\), so left endpoints give the smallest values on each subinterval: the left sum underestimates.
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -205,34 +339,123 @@ For a smooth function, the trapezoidal rule is usually more accurate than basic 
 
 **1.** What does each "trapezoid" geometrically replace in this approximation?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What shape is the top of a rectangle? What about a trapezoid?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A rectangle
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 A rectangle. Instead of a flat top equal to the function's value at one endpoint, the trapezoid has a sloped top that connects the function's values at both endpoints.
+
+</details>
+
+</details>
+
 </details>
 
 **2.** Why is \(T_n = (L_n + R_n)/2\) always true?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+A trapezoid's height is the average of its two sides.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Each trapezoid is halfway between the left and right rectangles.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Each trapezoid's area equals the average of the corresponding left-rectangle and right-rectangle areas. Summing those averages gives the average of the two Riemann sums.
+
+</details>
+
+</details>
+
 </details>
 
 ### Practice Problems {-}
 
 **1.** Compute the trapezoidal estimate of \(\int_0^4 x^2\,dx\) with \(n = 4\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Ends once, middles twice
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+22
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\Delta x = 1\). Values at \(x = 0, 1, 2, 3, 4\): 0, 1, 4, 9, 16. \(T_4 = \tfrac{1}{2}[0 + 2(1+4+9) + 16] = \tfrac{1}{2}[0 + 28 + 16] = 22\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** For the stream-gauge table from the Riemann section (problem 4 above), compute the trapezoidal estimate of total volume.
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Same readings, but this time you use all five of them.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+124,200 m³
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(T_4 = \tfrac{1}{2}[5 + 2(8 + 12 + 9) + 6] = \tfrac{1}{2}[5 + 58 + 6] = 34.5\) m³/s · h. In m³: \(34.5 \times 3600 = 124{,}200\) m³. (Compare to the left sum's 122,400: trapezoidal is slightly higher and likely closer to the true value.)
+
+</details>
+
+</details>
+
 </details>
 
 **3.** Without computing, will the trapezoidal estimate of \(\int_0^1 \sqrt{x}\,dx\) over- or underestimate? Explain.
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Sketch \(\sqrt{x}\) and join two points on it with a straight line. Is the line above the curve or below it?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It underestimates.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\sqrt{x}\) is increasing and **concave down** on \([0, 1]\). For concave-down functions, the chord connecting two points lies *below* the curve, so each trapezoid's top lies below the curve: trapezoidal underestimates.
+
+```{r sg-trap, fig.cap="One trapezoid. Its top sits under the curve.", fig.alt="The square root curve from 0 to 1 with a straight line joining its two ends. The straight line is below the curve, and the area under the line is shaded.", echo=FALSE, fig.height=4}
+curve(sqrt(x), 0, 1, n = 500, type = "n", xlab = "x", ylab = "f(x)"); polygon(c(0, 1, 1), c(0, 1, 0), col = "#2e6ec455", border = "#1a4b8c", lwd = 2); curve(sqrt(x), 0, 1, n = 500, lwd = 3, col = "#9a2820", add = TRUE)
+```
+
+</details>
+
+</details>
+
 </details>
 
 **4.** A photosynthesis monitor records the CO₂ uptake rate (μmol/m²/s) every 30 minutes from 6:00 AM to 8:00 AM:
@@ -243,8 +466,25 @@ Each trapezoid's area equals the average of the corresponding left-rectangle and
 
 Estimate the total CO₂ taken up (μmol/m²) using the trapezoidal rule. (Convert: 30 min = 1800 s.)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Work in seconds from the start: \(\Delta t = 1800\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+41,400 μmol/m²
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\Delta t = 1800\) s. \(T_4 = \tfrac{1800}{2}[0 + 2(2 + 5 + 9) + 14] = 900[0 + 32 + 14] = 900 \times 46 = 41{,}400\) μmol/m².
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -263,46 +503,165 @@ Estimate the total CO₂ taken up (μmol/m²) using the trapezoidal rule. (Conve
 
 **1.** Why does \(\int_a^b c\,dx = c(b-a)\)? (No calculation: just reasoning.)
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What shape is it?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It's a rectangle.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 The rate is constant \(c\), so accumulation over \([a, b]\) is just (rate)(duration): a rectangle of width \(b-a\) and height \(c\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** If \(\int_0^5 f(x)\,dx = 12\) and \(\int_5^9 f(x)\,dx = 7\), what is \(\int_0^9 f(x)\,dx\)?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Add the pieces.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+19
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 By additivity, \(\int_0^9 f\,dx = 12 + 7 = 19\).
+
+</details>
+
+</details>
+
 </details>
 
 **3.** Why does reversing limits flip the sign?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Play the film backwards.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+You're undoing the change.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Going from \(b\) to \(a\) means accumulating "in reverse": every small slice contributes \(-f(x)\,dx\) instead of \(+f(x)\,dx\). The total accumulates with the opposite sign.
+
+</details>
+
+</details>
+
 </details>
 
 ### Practice Problems {-}
 
 **1.** Given \(\int_0^4 f\,dx = 10\) and \(\int_0^4 g\,dx = -3\), compute \(\int_0^4 [2f - 5g]\,dx\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Deal with the numbers in front first. Watch the two minus signs.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+35
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(2(10) - 5(-3) = 20 + 15 = 35\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** If \(\int_1^4 f\,dx = 8\), what is \(\int_4^1 f\,dx\)?
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You swapped the ends. What changes?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(-8\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 By limit reversal: \(-8\).
+
+</details>
+
+</details>
+
 </details>
 
 **3.** If \(\int_0^2 f\,dx = 3\) and \(\int_0^7 f\,dx = 11\), what is \(\int_2^7 f\,dx\)?
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You know the whole and one piece.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+8
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 By additivity: \(\int_0^7 = \int_0^2 + \int_2^7\), so \(\int_2^7 f\,dx = 11 - 3 = 8\).
+
+</details>
+
+</details>
+
 </details>
 
 **4.** Evaluate \(\int_3^3 e^{x^2}\,dx\). (Hint: look at the bounds before you do anything.)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How wide is the interval?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+0
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Zero: the bounds are equal, so the integral is zero regardless of the integrand. (You do *not* need to find an antiderivative for \(e^{x^2}\), which is good, because none exists in closed form.)
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -323,58 +682,211 @@ Indefinite integrals always include \(+C\).
 
 **1.** Why do antiderivatives always come with a "+ C"?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What's the derivative of a constant?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Because a constant disappears when you differentiate
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Any constant has derivative zero, so adding a constant to any antiderivative still gives a valid antiderivative. The \(+C\) captures the *family* of all antiderivatives.
+
+</details>
+
+</details>
+
 </details>
 
 **2.** What's the difference between an indefinite integral and a definite integral?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+One gives you a formula. What does the other one give you?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+An indefinite integral is a family of functions. A definite integral is a number.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 An indefinite integral \(\int f\,dx\) gives a *family of functions* (with \(+C\)). A definite integral \(\int_a^b f\,dx\) gives a single *number*: the net accumulation between \(a\) and \(b\).
+
+</details>
+
+</details>
+
 </details>
 
 **3.** Why doesn't \(+C\) appear in a definite integral's answer?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Write out \((F(b) + C) - (F(a) + C)\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It cancels.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Because the same constant cancels when you compute \(F(b) - F(a)\): \((F(b) + C) - (F(a) + C) = F(b) - F(a)\).
+
+</details>
+
+</details>
+
 </details>
 
 ### Practice Problems {-}
 
 **1.** \(\int (5 x^3 - 4 x + 1)\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+One term at a time
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{5}{4}x^4 - 2x^2 + x + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\dfrac{5}{4} x^4 - 2 x^2 + x + C\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** \(\int 7 e^{3 x}\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Differentiate \(e^{3x}\). What do you have to get rid of?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{7}{3}e^{3x} + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\dfrac{7}{3} e^{3 x} + C\).
+
+</details>
+
+</details>
+
 </details>
 
 **3.** \(\int \cos(2 x)\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Differentiate \(\sin(2x)\) and see what you get.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{1}{2}\sin(2x) + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\dfrac{1}{2}\sin(2 x) + C\).
+
+</details>
+
+</details>
+
 </details>
 
 **4.** \(\int \dfrac{1}{x}\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The power rule doesn't work here. Why not?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\ln\lvert x\rvert + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\ln|x| + C\).
+
+</details>
+
+</details>
+
 </details>
 
 **5.** \(\int \left(\dfrac{2}{x^3} + 5\sin x\right)\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Write \(\frac{2}{x^3}\) as \(2x^{-3}\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(-\frac{1}{x^2} - 5\cos x + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Rewrite: \(2 x^{-3} + 5\sin x\). Antiderivative: \(-x^{-2} - 5\cos x + C = -\dfrac{1}{x^2} - 5\cos x + C\).
+
+</details>
+
+</details>
+
 </details>
 
 **6.** Find an antiderivative of \(f(x) = 6 x^2 - 4\) that passes through the point \((1, 5)\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Find the whole family first. Then use the point to find \(C\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(F(x) = 2x^3 - 4x + 7\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 General antiderivative: \(F(x) = 2 x^3 - 4 x + C\). Plug in \((1, 5)\): \(5 = 2 - 4 + C \Rightarrow C = 7\). So \(F(x) = 2 x^3 - 4 x + 7\).
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -392,58 +904,211 @@ The FTC converts the limit-of-Riemann-sums definition into a clean algebraic pro
 
 **1.** Why doesn't it matter *which* antiderivative you choose when applying the FTC?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How different can two antiderivatives of the same function be?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The \(C\) cancels.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 All antiderivatives differ by a constant \(C\), which cancels in \(F(b) - F(a)\). The result is the same.
+
+</details>
+
+</details>
+
 </details>
 
 **2.** What does \(F(b) - F(a)\) represent physically when \(f\) is a rate?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The running total at the end, minus the running total at the start
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The net change
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 The net accumulated change of the quantity over \([a, b]\): exactly the total that the integral measures.
+
+</details>
+
+</details>
+
 </details>
 
 **3.** When can you *not* apply the FTC?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What do you need before you can use it?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+When you can't find an antiderivative, or the function isn't continuous
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 When the integrand has no elementary antiderivative (like \(e^{-x^2}\)), or when \(f\) is discontinuous on the interval. Then you fall back to numerical methods.
+
+</details>
+
+</details>
+
 </details>
 
 ### Practice Problems {-}
 
 **1.** Compute \(\int_1^3 (4 x^2 - 6 x + 2)\,dx\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Find \(F\), then \(F(3)\), then \(F(1)\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{44}{3}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Antiderivative: \(F(x) = \tfrac{4}{3} x^3 - 3 x^2 + 2 x\). \(F(3) = 36 - 27 + 6 = 15\). \(F(1) = \tfrac{4}{3} - 3 + 2 = \tfrac{1}{3}\). Difference: \(15 - \tfrac{1}{3} = \tfrac{44}{3}\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** Compute \(\int_0^2 e^{3 x}\,dx\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The antiderivative has a \(\frac{1}{3}\) in front. And \(e^0\) isn't zero.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{1}{3}(e^6 - 1) \approx 134.14\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(F(x) = \tfrac{1}{3} e^{3 x}\). \(F(2) - F(0) = \tfrac{1}{3}(e^6 - 1) \approx 134.14\).
+
+</details>
+
+</details>
+
 </details>
 
 **3.** Compute \(\int_1^e \dfrac{1}{x}\,dx\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What's \(\ln(e)\)? What's \(\ln(1)\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(F(x) = \ln|x|\). \(F(e) - F(1) = 1 - 0 = 1\).
+
+</details>
+
+</details>
+
 </details>
 
 **4.** Compute \(\int_0^{\pi} \sin x\,dx\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The antiderivative is \(-\cos x\), and \(\cos \pi = -1\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+2
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(F(x) = -\cos x\). \(F(\pi) - F(0) = -(-1) - (-1) = 2\).
+
+</details>
+
+</details>
+
 </details>
 
 **5.** A stream's flow rate is modeled as \(Q(t) = 4 t + 2\) m³/s for \(t \in [0, 10]\) seconds. Find the total volume of water that passed the gauge.
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+m³ per second, times seconds
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+220 m³
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Total volume \(= \int_0^{10} (4t + 2)\,dt = [2 t^2 + 2 t]_0^{10} = 200 + 20 = 220\) m³.
+
+</details>
+
+</details>
+
 </details>
 
 **6.** A pollutant decays at rate \(R(t) = -3 e^{-0.5 t}\) mg/L per day. Find the net change in concentration over the first 4 days.
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What happens to the \(-0.5\) when you integrate? Should your answer be positive or negative?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About \(-5.19\) mg/L
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\int_0^4 -3 e^{-0.5 t}\,dt = -3 \cdot \tfrac{1}{-0.5}\bigl[e^{-0.5 t}\bigr]_0^4 = 6(e^{-2} - 1) \approx 6(0.135 - 1) \approx -5.19\) mg/L. The pollutant decreased by about 5.19 mg/L.
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -562,20 +1227,71 @@ The single biggest skill on Test 2 is **identification before execution**. Look 
 
 **1.** What's the visual signal that substitution is the right move?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Look inside things. What's the derivative of what you find?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+An inside function with its derivative outside
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 The integrand contains a composite \(f(g(x))\), and the derivative \(g'(x)\) is also present in the integrand (possibly times a constant).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** What's the visual signal that integration by parts is the right move?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Would one of the two pieces get simpler if you differentiated it?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A product where one piece gets simpler
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 The integrand is a product of two functions, and at least one of them (a polynomial, log, or inverse trig) simplifies when you differentiate it.
+
+</details>
+
+</details>
+
 </details>
 
 **3.** What's the visual signal that partial fractions is the right move?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Fraction on fraction. Does the bottom factor?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A fraction of polynomials with a bottom that factors
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 A rational function (polynomial over polynomial), with the denominator factorable, and the numerator's degree less than the denominator's degree, *and* the derivative of the denominator is NOT in the numerator.
+
+</details>
+
+</details>
+
 </details>
 
 ### Practice Problems {-}
@@ -584,38 +1300,140 @@ For each, identify the appropriate technique. Don't evaluate.
 
 **1.** \(\int (3 x + 4)^7\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+There's something inside the brackets.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Substitution
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 **Substitution**, with \(u = 3 x + 4\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** \(\int x \ln x\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+It's a product with a \(\ln\) in it.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Integration by parts
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 **Integration by parts**, with \(u = \ln x\), \(dv = x\,dx\).
+
+</details>
+
+</details>
+
 </details>
 
 **3.** \(\int \dfrac{6}{x^2 - 4}\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Can you factor the bottom?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Partial fractions
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 **Partial fractions**: factor \(x^2 - 4 = (x-2)(x+2)\). The derivative of the denominator (\(2x\)) is not in the numerator.
+
+</details>
+
+</details>
+
 </details>
 
 **4.** \(\int \dfrac{2 x}{x^2 + 5}\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Differentiate the bottom and look at the top.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Substitution
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 **Substitution** (not partial fractions): \(u = x^2 + 5\), \(du = 2 x\,dx\): derivative of denominator is sitting in the numerator.
+
+</details>
+
+</details>
+
 </details>
 
 **5.** \(\int (5 x^2 - 3 x + 1)\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Is there anything here you can't do straight away?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Basic rules
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 **Basic rules only**: just polynomial term by term.
+
+</details>
+
+</details>
+
 </details>
 
 **6.** \(\int x^2 e^{x}\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+A product, and \(x^2\) gets simpler each time you differentiate it.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Integration by parts, twice
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 **Integration by parts** (twice). \(u = x^2\) simplifies on differentiation; \(dv = e^x\,dx\) is easy to integrate.
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -626,58 +1444,211 @@ For each, identify the appropriate technique. Don't evaluate.
 
 **1.** In \(\int 2 x \cos(x^2)\,dx\), what is \(u\) and why?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What's inside the cosine?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(u = x^2\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(u = x^2\), because its derivative \(du = 2 x\,dx\) is precisely what's sitting in the integrand alongside the composite \(\cos(x^2)\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** What do you do with the \(dx\) when you substitute?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You've changed rulers.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Swap it for \(du\).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Replace it with \(du / g'(x)\), or equivalently rearrange \(du = g'(x)\,dx\) to solve for \(dx\). The integrand must be entirely in \(u\) and \(du\) before integrating.
+
+</details>
+
+</details>
+
 </details>
 
 **3.** What's the difference between substitution in a definite vs indefinite integral?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+When the numbers on the integral sign are \(x\)'s, can you put them into a \(u\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Indefinite: switch back to \(x\). Definite: change the limits.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 For an indefinite integral, substitute back to \(x\) at the end and add \(+C\). For a definite integral, you can either substitute back *or* (more efficient) change the limits from \(x\)-values to the corresponding \(u\)-values and evaluate in \(u\).
+
+</details>
+
+</details>
+
 </details>
 
 ### Practice Problems {-}
 
 **1.** \(\int 2 x (x^2 + 3)^4\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(u = x^2 + 3\)
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{(x^2+3)^5}{5} + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(u = x^2 + 3\), \(du = 2 x\,dx\). \(\int u^4\,du = \tfrac{u^5}{5} + C = \tfrac{(x^2+3)^5}{5} + C\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** \(\int x\,e^{x^2}\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Look up at the exponent.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{1}{2}e^{x^2} + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(u = x^2\), \(du = 2 x\,dx\), so \(x\,dx = \tfrac{1}{2}du\). \(\tfrac{1}{2}\int e^u\,du = \tfrac{1}{2} e^{x^2} + C\).
+
+</details>
+
+</details>
+
 </details>
 
 **3.** \(\int \dfrac{6}{(2 x + 1)^3}\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(u = 2x + 1\), and write it as \(u^{-3}\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(-\frac{3}{2(2x+1)^2} + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(u = 2 x + 1\), \(du = 2\,dx\). \(\tfrac{6}{2}\int u^{-3}\,du = 3 \cdot \tfrac{u^{-2}}{-2} + C = -\tfrac{3}{2 u^2} + C = -\tfrac{3}{2(2 x + 1)^2} + C\).
+
+</details>
+
+</details>
+
 </details>
 
 **4.** \(\int \tan x\,dx\) (Hint: \(\tan x = \sin x / \cos x\).)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Let \(u\) be the bottom. Watch the minus sign.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(-\ln\lvert\cos x\rvert + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(u = \cos x\), \(du = -\sin x\,dx\). \(\int -\tfrac{1}{u}\,du = -\ln|u| + C = -\ln|\cos x| + C\) (often written as \(\ln|\sec x| + C\)).
+
+</details>
+
+</details>
+
 </details>
 
 **5.** \(\int_0^1 2 x (x^2 + 1)^3\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Change the limits: what's \(u\) when \(x = 0\), and when \(x = 1\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{15}{4}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(u = x^2 + 1\), \(du = 2 x\,dx\). Change limits: \(u(0) = 1\), \(u(1) = 2\). \(\int_1^2 u^3\,du = \tfrac{u^4}{4}\Big|_1^2 = 4 - \tfrac{1}{4} = \tfrac{15}{4}\).
+
+</details>
+
+</details>
+
 </details>
 
 **6.** \(\int \dfrac{x^2}{x^3 + 5}\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The top is almost the derivative of the bottom.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{1}{3}\ln\lvert x^3 + 5\rvert + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(u = x^3 + 5\), \(du = 3 x^2\,dx\), so \(x^2\,dx = \tfrac{1}{3}du\). \(\tfrac{1}{3}\int \tfrac{1}{u}\,du = \tfrac{1}{3}\ln|x^3 + 5| + C\).
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -688,56 +1659,192 @@ For an indefinite integral, substitute back to \(x\) at the end and add \(+C\). 
 
 **1.** What's the IBP formula in differential form?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Start from the product rule if you've forgotten it.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\int u\,dv = uv - \int v\,du\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\int u\,dv = uv - \int v\,du\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** What does LIATE stand for, and how is it used?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Five kinds of function, in order of who gets to be \(u\)
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Logs, Inverse trig, Algebraic, Trig, Exponential
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 **L**ogarithmic, **I**nverse trig, **A**lgebraic, **T**rigonometric, **E**xponential. Pick \(u\) to be whichever class appears *earliest* in the list: that's typically the factor that simplifies on differentiation.
+
+</details>
+
+</details>
+
 </details>
 
 **3.** When do you need to apply IBP more than once?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You had \(x^2\), and now you have \(x\). Are you done?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+When there's still a product left
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 When the resulting integral \(\int v\,du\) is *also* a product that needs IBP (e.g., \(\int x^2 e^x\,dx\) reduces to \(\int x e^x\,dx\) which still needs IBP), or when the same integral reappears and you can solve for it algebraically.
+
+</details>
+
+</details>
+
 </details>
 
 ### Practice Problems {-}
 
 **1.** \(\int x e^x\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(u = x\)
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(xe^x - e^x + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(u = x\), \(dv = e^x\,dx\), so \(du = dx\), \(v = e^x\). \(\int x e^x\,dx = x e^x - \int e^x\,dx = x e^x - e^x + C\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** \(\int x \sin x\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(u = x\). The integral of \(\sin x\) has a minus sign in it.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(-x\cos x + \sin x + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(u = x\), \(dv = \sin x\,dx\). \(du = dx\), \(v = -\cos x\). \(-x \cos x + \int \cos x\,dx = -x \cos x + \sin x + C\).
+
+</details>
+
+</details>
+
 </details>
 
 **3.** \(\int \ln x\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Multiply it by 1.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(x\ln x - x + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Treat as \(\int \ln x \cdot 1\,dx\). \(u = \ln x\), \(dv = dx\). \(du = \tfrac{1}{x}\,dx\), \(v = x\). \(x \ln x - \int x \cdot \tfrac{1}{x}\,dx = x \ln x - x + C\).
+
+</details>
+
+</details>
+
 </details>
 
 **4.** \(\int x \ln x\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(\ln\) comes before \(x\) in LIATE.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{x^2}{2}\ln x - \frac{x^2}{4} + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(u = \ln x\), \(dv = x\,dx\). \(du = \tfrac{1}{x}\,dx\), \(v = \tfrac{x^2}{2}\). \(\tfrac{x^2}{2}\ln x - \int \tfrac{x^2}{2} \cdot \tfrac{1}{x}\,dx = \tfrac{x^2}{2}\ln x - \tfrac{x^2}{4} + C\).
+
+</details>
+
+</details>
+
 </details>
 
 **5.** \(\int x^2 e^{-x}\,dx\) (needs IBP twice)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Go around once to get from \(x^2\) to \(x\), and again to get rid of the \(x\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(-e^{-x}(x^2 + 2x + 2) + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 **First pass:** \(u = x^2\), \(dv = e^{-x}\,dx\). \(du = 2 x\,dx\), \(v = -e^{-x}\). \(-x^2 e^{-x} + 2 \int x e^{-x}\,dx\).
 
 **Second pass on the remaining integral:** \(u = x\), \(dv = e^{-x}\,dx\). \(du = dx\), \(v = -e^{-x}\). \(\int x e^{-x}\,dx = -x e^{-x} + \int e^{-x}\,dx = -x e^{-x} - e^{-x} + C_1\).
 
 **Combine:** \(-x^2 e^{-x} + 2(-x e^{-x} - e^{-x}) + C = -e^{-x}(x^2 + 2 x + 2) + C\).
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -748,52 +1855,188 @@ Treat as \(\int \ln x \cdot 1\,dx\). \(u = \ln x\), \(dv = dx\). \(du = \tfrac{1
 
 **1.** What's the first thing to check before setting up a partial-fractions decomposition?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Compare the highest powers.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+That the top has a lower degree than the bottom
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 That the numerator's degree is *less than* the denominator's degree. If not, do polynomial long division first.
+
+</details>
+
+</details>
+
 </details>
 
 **2.** How do distinct linear, repeated linear, and irreducible quadratic factors differ in the decomposition?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+One term, several terms, or a term with an \(x\) on top
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+One term each, one for every power, and \(\frac{Ax + B}{\ldots}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Distinct linear \((x-a)\) → one term \(A/(x-a)\). Repeated linear \((x-a)^k\) → terms \(A_1/(x-a) + A_2/(x-a)^2 + \cdots + A_k/(x-a)^k\). Irreducible quadratic \((x^2+bx+c)\) → one term \((Ax+B)/(x^2+bx+c)\).
+
+</details>
+
+</details>
+
 </details>
 
 **3.** When is partial fractions the wrong tool for an integral that *looks* rational?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Could something easier work? Is there anything to split?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+When a substitution works, or when the bottom doesn't factor
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 When the derivative of the denominator is already in the numerator (use substitution instead), or when the denominator is an irreducible quadratic with a constant numerator, like \(\int \frac{1}{x^2+4}\,dx\). There's nothing to split, and it's an arctan integral.
+
+</details>
+
+</details>
+
 </details>
 
 ### Practice Problems {-}
 
 **1.** \(\int \dfrac{6}{x^2 - 9}\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Difference of two squares
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\ln\lvert x-3\rvert - \ln\lvert x+3\rvert + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Factor: \(x^2 - 9 = (x-3)(x+3)\). Decompose: \(\dfrac{6}{(x-3)(x+3)} = \dfrac{1}{x-3} - \dfrac{1}{x+3}\). Integrate: \(\ln|x-3| - \ln|x+3| + C = \ln\left|\dfrac{x-3}{x+3}\right| + C\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** \(\int \dfrac{5}{(x-1)(x+4)}\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+It's factored for you. Put in \(x = 1\), then \(x = -4\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\ln\lvert x-1\rvert - \ln\lvert x+4\rvert + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Decompose: \(\dfrac{5}{(x-1)(x+4)} = \dfrac{1}{x-1} - \dfrac{1}{x+4}\). Integrate: \(\ln|x-1| - \ln|x+4| + C\).
+
+</details>
+
+</details>
+
 </details>
 
 **3.** \(\int \dfrac{2 x + 1}{x^2 - x - 6}\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Factor it, then put in \(x = 3\) and \(x = -2\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{7}{5}\ln\lvert x-3\rvert + \frac{3}{5}\ln\lvert x+2\rvert + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Factor: \(x^2 - x - 6 = (x-3)(x+2)\). Decompose \(\dfrac{2x+1}{(x-3)(x+2)} = \dfrac{A}{x-3} + \dfrac{B}{x+2}\). Solving: \(2x + 1 = A(x+2) + B(x-3)\). At \(x=3\): \(7 = 5A \Rightarrow A = 7/5\). At \(x=-2\): \(-3 = -5B \Rightarrow B = 3/5\). Integrate: \(\tfrac{7}{5}\ln|x-3| + \tfrac{3}{5}\ln|x+2| + C\).
+
+</details>
+
+</details>
+
 </details>
 
 **4.** \(\int \dfrac{3}{(x-2)^2}\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Is there really anything to split here?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(-\frac{3}{x-2} + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 This is just a power: \(3(x-2)^{-2}\). Integrate: \(-\dfrac{3}{x-2} + C\). (Substitution \(u = x-2\) also works; partial fractions isn't really needed.)
+
+</details>
+
+</details>
+
 </details>
 
 **5.** \(\int \dfrac{1}{x(x+1)}\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Put in \(x = 0\), then \(x = -1\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\ln\lvert x\rvert - \ln\lvert x+1\rvert + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Decompose: \(\dfrac{1}{x(x+1)} = \dfrac{1}{x} - \dfrac{1}{x+1}\). Integrate: \(\ln|x| - \ln|x+1| + C = \ln\left|\dfrac{x}{x+1}\right| + C\).
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -909,40 +2152,156 @@ A definite integral \(\int_a^b f(x)\,dx\) is a *signed* quantity: regions where 
 
 **1.** If \(f(x) < 0\) on \([a, b]\), what does \(\int_a^b f\,dx\) equal, geometrically?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Every slice has a negative height.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Minus the area
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 It equals the **negative** of the geometric area between the curve and the \(x\)-axis. \(\int f\,dx\) is signed, so contributions from below the axis subtract.
+
+</details>
+
+</details>
+
 </details>
 
 **2.** What's the difference between net accumulation and total accumulation?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You earn \$100 and spend \$100. What's your net? How much moved?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Net lets them cancel. Total doesn't.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Net: gains and losses combine, signs can cancel: \(\int f\,dx\). Total: every contribution counts in magnitude: \(\int |f|\,dx\). A river that gains 10 m³ then loses 10 m³ has zero net but 20 m³ total throughput.
+
+```{r sg-triangles, fig.cap="Two triangles of the same size. One subtracts and the other adds.", fig.alt="Straight line from negative 2 to 2 that crosses zero at 2. The triangle below the axis is shaded red and the one above is shaded green.", echo=FALSE, fig.height=4}
+f <- function(x) x - 2 + 0*x
+z <- seq(0, 4, length.out = 600); plot(NA, xlim = c(0, 4), ylim = range(0, f(seq(0, 4, length.out = 600))), xlab = "x", ylab = "f(x)")
+polygon(c(0, z, 4), c(0, pmax(f(z), 0), 0), col = "#1a5e3a44", border = NA); polygon(c(0, z, 4), c(0, pmin(f(z), 0), 0), col = "#9a282044", border = NA)
+abline(h = 0, col = "gray40"); curve(f, 0, 4, n = 600, lwd = 3, col = "#1a4b8c", add = TRUE)
+```
+
+</details>
+
+</details>
+
 </details>
 
 ### Practice Problems {-}
 
 **1.** Compute \(\int_0^4 (x - 2)\,dx\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Draw it. You'll see two triangles.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+0
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(F(x) = \tfrac{x^2}{2} - 2x\). \(F(4) - F(0) = (8 - 8) - 0 = 0\). The integrand is negative on \([0, 2]\) and positive on \([2, 4]\); the two regions cancel.
+
+</details>
+
+</details>
+
 </details>
 
 **2.** For the same function on \([0, 4]\), compute the **total geometric area** between the curve and the \(x\)-axis.
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Same two triangles, but now they both count.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+4
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Split at \(x = 2\) where \(f = 0\). On \([0, 2]\): \(\int_0^2 (x-2)\,dx = (2 - 4) - 0 = -2\). Magnitude: 2. On \([2, 4]\): \(\int_2^4 (x-2)\,dx = (8 - 8) - (2 - 4) = 2\). Total: \(2 + 2 = 4\).
+
+</details>
+
+</details>
+
 </details>
 
 **3.** \(\int_{-2}^{4} (2 x - 5)\,dx\)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Be careful putting in the \(-2\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(-18\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(F(x) = x^2 - 5 x\). \(F(4) = -4\). \(F(-2) = 14\). \(F(4) - F(-2) = -18\).
+
+```{r sg-river, fig.cap="Downstream in green, backwater in red.", fig.alt="Upside-down parabola that is above the axis for the first 4 hours and drops to negative 32 by hour 8. The red area is much bigger than the green area.", echo=FALSE, fig.height=4}
+f <- function(x) 4*x - x^2 + 0*x
+z <- seq(0, 8, length.out = 600); plot(NA, xlim = c(0, 8), ylim = range(0, f(seq(0, 8, length.out = 600))), xlab = "Hours", ylab = "Flow (cubic meters per second)")
+polygon(c(0, z, 8), c(0, pmax(f(z), 0), 0), col = "#1a5e3a44", border = NA); polygon(c(0, z, 8), c(0, pmin(f(z), 0), 0), col = "#9a282044", border = NA)
+abline(h = 0, col = "gray40"); curve(f, 0, 8, n = 600, lwd = 3, col = "#1a4b8c", add = TRUE)
+```
+
+</details>
+
+</details>
+
 </details>
 
 **4.** A river's net flow rate (signed: positive = downstream, negative = backwater) over 8 hours is modeled as \(Q(t) = 4 t - t^2\) m³/s. Find the **net** volume that flowed downstream over the 8-hour window.
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+When does \(4t - t^2\) go negative?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(-\frac{128}{3}\) m³/s · h, or about \(-153{,}600\) m³
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\int_0^8 (4 t - t^2)\,dt = [2 t^2 - \tfrac{t^3}{3}]_0^8 = 128 - \tfrac{512}{3} = \tfrac{384 - 512}{3} = -\tfrac{128}{3}\) m³/s · h. The net flow was negative: there was more upstream backwater than downstream flow (in this idealized model). Convert: \(\approx -42.67 \times 3600 \approx -153{,}600\) m³.
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -957,46 +2316,165 @@ The geometric picture: the constant height of a rectangle with base \(b - a\) th
 
 **1.** What does it physically mean if \(\bar{f}\) on \([a, b]\) is negative?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Total divided by time
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It was below zero more than it was above.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 The function was negative more (in signed area) than it was positive over the interval, so the time-averaged rate was negative.
+
+</details>
+
+</details>
+
 </details>
 
 **2.** Why divide the integral by \(b - a\)?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How do you work out the average of a list?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It shares the total out evenly.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 The integral is a *total* (with units of "stuff"); dividing by the interval width converts that total back into a *rate* (per unit width), which is what an average rate is.
+
+</details>
+
+</details>
+
 </details>
 
 **3.** Can the average value of \(f\) on \([a, b]\) be greater than \(f(b)\)?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Think of a day that was hot at noon and cool at midnight.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Yes
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Yes. If \(f\) was high in the middle of the interval and dropped near the end, the average can exceed \(f(b)\).
+
+</details>
+
+</details>
+
 </details>
 
 ### Practice Problems {-}
 
 **1.** Find the average value of \(f(x) = x^2\) on \([0, 3]\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Total first: \(\int_0^3 x^2\,dx\)
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+3
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\bar{f} = \tfrac{1}{3}\int_0^3 x^2\,dx = \tfrac{1}{3}\bigl[\tfrac{x^3}{3}\bigr]_0^3 = \tfrac{1}{3} \cdot 9 = 3\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** Average value of \(g(x) = \sin x\) on \([0, \pi]\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What's the area under one hump of sine?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{2}{\pi} \approx 0.637\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\bar{g} = \tfrac{1}{\pi}\int_0^{\pi}\sin x\,dx = \tfrac{1}{\pi}[-\cos x]_0^{\pi} = \tfrac{1}{\pi}(1 + 1) = \tfrac{2}{\pi} \approx 0.637\).
+
+</details>
+
+</details>
+
 </details>
 
 **3.** A reservoir's water level (m) is modeled as \(L(t) = 30 + 5 \sin(2 \pi t / 24)\) over a 24-hour day. Find the **average water level** over the day.
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What does a full cycle of sine average out to?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+30 m
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\bar{L} = \tfrac{1}{24}\int_0^{24} \bigl[30 + 5 \sin(2 \pi t / 24)\bigr]\,dt\). The sine averages to zero over a full period, leaving \(\bar{L} = 30\) m.
+
+</details>
+
+</details>
+
 </details>
 
 **4.** A pollutant concentration is modeled as \(C(z) = 4 + 0.1 z^2\) mg/L in a 10-m water column (z = depth). Find the **average concentration** over the column.
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Integrate over the depth, then divide by 10.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 7.33 mg/L
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\bar{C} = \tfrac{1}{10}\int_0^{10}(4 + 0.1 z^2)\,dz = \tfrac{1}{10}\bigl[4 z + \tfrac{0.1}{3} z^3\bigr]_0^{10} = \tfrac{1}{10}(40 + 33.33) \approx 7.33\) mg/L.
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -1011,33 +2489,113 @@ If the curves cross at \(x = c\) inside \([a, b]\), split: \(A = \int_a^c |f - g
 
 **1.** Why does the formula use *top minus bottom*?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How tall is one thin strip?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+That's the height of each strip.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Because each thin vertical strip has area = (top \(y\)) × (\(dx\)) − (bottom \(y\)) × (\(dx\)) = (top − bottom) \(dx\). Summing all the strips gives the integral.
+
+</details>
+
+</details>
+
 </details>
 
 **2.** What goes wrong if you don't split at the crossing point?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What sign does \(f - g\) have on each side of the crossing?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Some of the area cancels.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 If \(f - g\) changes sign in \([a, b]\), the signed integral cancels positive and negative regions instead of summing them in magnitude. You'll get the *net* (signed) area, not the *geometric* (total) area.
+
+</details>
+
+</details>
+
 </details>
 
 **3.** Quick check: on \([0, 1]\), which is on top, \(f(x) = x^2\) or \(g(x) = x\)?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Try \(x = 0.5\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(g(x) = x\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 On \([0, 1]\), \(x \geq x^2\) (since \(x^2 \leq x\) when \(0 \leq x \leq 1\)), so \(g(x) = x\) is on top.
+
+</details>
+
+</details>
+
 </details>
 
 ### Practice Problems {-}
 
 **1.** Area between \(f(x) = x^2\) and \(g(x) = 2 x\) on \([0, 2]\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Where do they meet? Then test \(x = 1\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{4}{3}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Find intersections: \(x^2 = 2 x \Rightarrow x = 0, 2\). On \([0, 2]\), \(2 x \geq x^2\). \(A = \int_0^2 (2 x - x^2)\,dx = [x^2 - \tfrac{x^3}{3}]_0^2 = 4 - \tfrac{8}{3} = \tfrac{4}{3}\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** Area between \(f(x) = x^3\) and \(g(x) = x\) on \([-1, 1]\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+They cross in the middle, so you'll need two integrals.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{1}{2}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Intersections: \(x^3 = x \Rightarrow x = 0, \pm 1\). On \([-1, 0]\): \(x^3 \geq x\) (e.g., at \(x = -0.5\), \(x^3 = -0.125 > x = -0.5\)). On \([0, 1]\): \(x \geq x^3\). Split:
 
 \(\int_{-1}^0 (x^3 - x)\,dx = [\tfrac{x^4}{4} - \tfrac{x^2}{2}]_{-1}^0 = 0 - (\tfrac{1}{4} - \tfrac{1}{2}) = \tfrac{1}{4}\).
@@ -1045,18 +2603,57 @@ Intersections: \(x^3 = x \Rightarrow x = 0, \pm 1\). On \([-1, 0]\): \(x^3 \geq 
 \(\int_0^1 (x - x^3)\,dx = [\tfrac{x^2}{2} - \tfrac{x^4}{4}]_0^1 = \tfrac{1}{2} - \tfrac{1}{4} = \tfrac{1}{4}\).
 
 Total: \(\tfrac{1}{2}\).
+
+</details>
+
+</details>
+
 </details>
 
 **3.** Find the total geometric area between \(y = \sin x\) and \(y = 0\) on \([0, 2\pi]\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+One hump up, one hump down, and they both count.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+4
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\sin x \geq 0\) on \([0, \pi]\) and \(\sin x \leq 0\) on \([\pi, 2\pi]\). Both pieces contribute area \(\int_0^{\pi}\sin x\,dx = 2\). Total: \(2 + 2 = 4\).
+
+</details>
+
+</details>
+
 </details>
 
 **4.** A river's actual flow rate is \(Q(t) = 30 + 8 t - t^2\) m³/s; the minimum ecological flow is constant at 30 m³/s. Find the **volume of water that flowed above the minimum** between \(t = 0\) and \(t = 8\) days. (Convert appropriately.)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Take away the 30 first. How many seconds are in a day?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 7.4 million m³
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Excess rate: \(8 t - t^2 = t(8 - t)\), which is \(\geq 0\) on \([0, 8]\). \(\int_0^8 (8 t - t^2)\,dt = [4 t^2 - \tfrac{t^3}{3}]_0^8 = 256 - \tfrac{512}{3} = \tfrac{256}{3} \approx 85.33\) m³/s · days. Convert: \(85.33 \times 86400 \approx 7.37 \times 10^6\) m³ \(\approx 7.4\) million m³.
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -1074,40 +2671,142 @@ If \(f \equiv 1\), the integral computes the *area* of \(R\). If \(f\) is a dens
 
 **1.** What does \(dA\) represent?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Tiny what?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A tiny patch of area
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 A tiny piece of area in the \(xy\)-plane, often visualized as a small rectangle \(dx\,dy\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** If \(\rho(x, y)\) is biomass density (kg/m²) over a region, what does \(\iint \rho\,dA\) compute?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+kg per m², times m²
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The total biomass
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Total biomass (in kg): density × area, summed over the region.
+
+</details>
+
+</details>
+
 </details>
 
 ### Practice Problems {-}
 
 **1.** Evaluate \(\int_0^1 \int_0^2 (x + y)\,dy\,dx\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Do the \(y\) integral first. \(x\) is just a number.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+3
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Inner: \(\int_0^2 (x + y)\,dy = [x y + \tfrac{y^2}{2}]_0^2 = 2 x + 2\). Outer: \(\int_0^1 (2 x + 2)\,dx = [x^2 + 2 x]_0^1 = 3\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** \(\int_0^2 \int_0^3 x y\,dx\,dy\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Look at which \(d\) is on the inside. This time it's \(dx\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+9
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Inner: \(\int_0^3 x y\,dx = y \cdot \tfrac{x^2}{2}\Big|_0^3 = \tfrac{9 y}{2}\). Outer: \(\int_0^2 \tfrac{9 y}{2}\,dy = \tfrac{9}{4} y^2\Big|_0^2 = 9\).
+
+</details>
+
+</details>
+
 </details>
 
 **3.** A riparian strip is rectangular \(R = [0, 200] \times [0, 50]\) m. Biomass density: \(\rho(x, y) = 5 + 0.01\,x y\) kg/m². Find total biomass.
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You've seen this one in Chapter 6.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+300,000 kg
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Inner (\(y\) first): \(\int_0^{50}(5 + 0.01 x y)\,dy = [5 y + 0.005 x y^2]_0^{50} = 250 + 12.5 x\). Outer: \(\int_0^{200}(250 + 12.5 x)\,dx = [250 x + 6.25 x^2]_0^{200} = 50{,}000 + 250{,}000 = 300{,}000\) kg = 300 metric tons.
+
+</details>
+
+</details>
+
 </details>
 
 **4.** What does \(\iint_R 1\,dA\) compute if \(R = [0, 4] \times [0, 3]\)?
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Height 1, times the area
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+12
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 The area of \(R\) = \(4 \times 3 = 12\).
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -1125,34 +2824,119 @@ If \(\rho(x, y, z)\) is a density (mass per volume), \(\iiint \rho\,dV\) gives t
 
 **1.** What does \(\iiint_V 1\,dV\) compute?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+A tiny box, times 1
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The volume
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 The volume of the region \(V\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** What's the practical difference between a double integral and a triple integral?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How many directions are you adding in?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+One covers an area. The other fills a volume.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 A double integral accumulates over a 2D region (area); a triple integral accumulates over a 3D region (volume). One more dimension means one more iterated integral.
+
+</details>
+
+</details>
+
 </details>
 
 ### Practice Problems {-}
 
 **1.** \(\int_0^1 \int_0^1 \int_0^1 x y z\,dz\,dy\,dx\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Can you split it into three separate integrals?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{1}{8}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 The integrand separates: \(\bigl(\int_0^1 x\,dx\bigr)\bigl(\int_0^1 y\,dy\bigr)\bigl(\int_0^1 z\,dz\bigr) = \tfrac{1}{2} \cdot \tfrac{1}{2} \cdot \tfrac{1}{2} = \tfrac{1}{8}\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** Total mass of a rectangular soil-block \(V = [0, 2] \times [0, 3] \times [0, 1]\) m with density \(\rho(x, y, z) = 1500 + 100 z\) kg/m³ (denser at depth).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The density only depends on \(z\), so \(x\) and \(y\) just give you the area of the base.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+9300 kg
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\int_0^1\int_0^3\int_0^2 (1500 + 100 z)\,dx\,dy\,dz = 6 \int_0^1 (1500 + 100 z)\,dz = 6[1500 z + 50 z^2]_0^1 = 6(1550) = 9300\) kg.
+
+</details>
+
+</details>
+
 </details>
 
 **3.** Total dissolved oxygen in a small lake subsection \(V = [0, 100] \times [0, 80] \times [0, 5]\) m with concentration \(c(x) = 8 - 0.02 x\) mg/L (depending only on \(x\)). (Hint: convert L ↔ m³.)
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Find the average concentration first, then the volume in liters.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+280 kg
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Concentration averaged in \(x\): \(\bar{c} = \tfrac{1}{100}\int_0^{100}(8 - 0.02 x)\,dx = \tfrac{1}{100}[8 x - 0.01 x^2]_0^{100} = \tfrac{1}{100}(800 - 100) = 7\) mg/L. Volume: \(100 \times 80 \times 5 = 40{,}000\) m³ = \(4 \times 10^7\) L. Total mass = \(7 \times 4 \times 10^7 = 2.8 \times 10^8\) mg = 280 kg.
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -1269,46 +3053,165 @@ One pitfall I want to avoid:
 
 **1.** What does a differential equation describe that an ordinary equation doesn't?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What's the unknown: a number or a function?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A rule for how something changes
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 A *rule for how a quantity changes*, relating an unknown function to its own derivative, rather than a single fixed numerical relationship.
+
+</details>
+
+</details>
+
 </details>
 
 **2.** What does \(\dfrac{dP}{dt} = -kP\) describe physically when \(k > 0\)?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+If \(P\) is positive, what sign is the rate?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Exponential decay
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Exponential **decay**: the rate of change of \(P\) is negative and proportional to the current amount. Examples: radioactive decay, first-order pollutant decay, drug elimination from the bloodstream.
+
+</details>
+
+</details>
+
 </details>
 
 **3.** Why are units important when building a DE?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Can you add kilograms to kilograms per day?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Every term has to have the same units.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Every term must have units of "(quantity) per (independent variable)", e.g., individuals per day, mg per second. If units of two terms in the same equation don't match, the model is wrong.
+
+</details>
+
+</details>
+
 </details>
 
 ### Practice Problems {-}
 
 **1.** Translate: "A population grows at a per-capita rate of 0.04 per year, minus a constant emigration loss of 100 individuals per year." Write the DE for \(P(t)\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+"Per capita" means per individual, so multiply it by how many there are.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{dP}{dt} = 0.04P - 100\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\dfrac{dP}{dt} = 0.04 P - 100\). The "per-capita rate of 0.04" means the growth term is proportional to \(P\) with constant 0.04; the constant loss is just \(-100\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** Translate: "The temperature of a small pond cools at a rate proportional to the difference between the pond temperature and the surrounding air temperature (10°C)." Write the DE.
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The gap is \(T - 10\). If the pond is warmer than the air, should the rate be positive or negative?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{dT}{dt} = -k(T - 10)\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\dfrac{dT}{dt} = -k(T - 10)\), where \(k > 0\) is a cooling constant. The minus sign ensures heat flows from hot to cold.
+
+</details>
+
+</details>
+
 </details>
 
 **3.** Is "\(P(3) = 100\)" a differential equation? Why or why not?
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Is there a rate in it?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+No. It's an initial condition.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 No. It's an *initial condition* (a single piece of information about \(P\) at one specific time). A DE involves the *rate* of change of \(P\), like \(\dfrac{dP}{dt}\).
+
+</details>
+
+</details>
+
 </details>
 
 **4.** For a logistic-with-harvest model \(\dfrac{dP}{dt} = 0.4 P(1 - P/100) - H\), what are the units of \(H\) if \(P\) is in individuals and \(t\) is in years?
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What are the units of \(\frac{dP}{dt}\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Individuals per year
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(H\) must have units of "individuals per year", the same as \(\dfrac{dP}{dt}\), for the equation to balance.
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -1319,47 +3222,166 @@ No. It's an *initial condition* (a single piece of information about \(P\) at on
 
 **1.** What does a slope field's segment at \((t, y)\) represent?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Put your paddleboard there. Which way do you go?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The slope of the solution through that point
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 The slope \(\dfrac{dy}{dt} = f(t, y)\) of the solution curve passing through that point, i.e., the direction the solution is heading at that instant.
+
+</details>
+
+</details>
+
 </details>
 
 **2.** How do you find equilibria of an autonomous DE \(\dfrac{dy}{dt} = f(y)\)?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What's the rate when nothing is changing?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Set \(f(y) = 0\) and solve.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Set \(f(y) = 0\) and solve for \(y\). The roots are the equilibrium values \(y^*\), where the system would stay put if it ever arrived there.
+
+</details>
+
+</details>
+
 </details>
 
 **3.** What's the physical meaning of a *stable* equilibrium vs an *unstable* one?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Give it a nudge.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Stable comes back. Unstable runs away.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 **Stable:** small perturbations decay; the system returns to the equilibrium (e.g., logistic population at carrying capacity \(K\)).  
 **Unstable:** small perturbations grow; the system runs away from equilibrium (e.g., logistic at \(P = 0\): any small population grows away from extinction).
+
+</details>
+
+</details>
+
 </details>
 
 ### Practice Problems {-}
 
 **1.** Find the equilibria of \(\dfrac{dP}{dt} = P(6 - P)\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Two things multiplied together make zero.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(P = 0\) and \(P = 6\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Set \(P(6 - P) = 0\). Roots: \(P = 0\) and \(P = 6\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** Classify each equilibrium in problem 1 as stable or unstable.
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Test 1, 5 and 7.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+0 is unstable and 6 is stable.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(f(P) = P(6 - P)\). For \(P\) just above 0 (say \(P = 1\)): \(f(1) = 5 > 0\), so \(P\) grows away from 0 → **unstable**. For \(P\) just below 6 (say \(P = 5\)): \(f(5) = 5 > 0\), so \(P\) grows toward 6. For \(P\) just above 6: \(f(7) = -7 < 0\), so \(P\) decreases back toward 6 → **stable**.
+
+</details>
+
+</details>
+
 </details>
 
 **3.** Find and classify the equilibria of \(\dfrac{dy}{dt} = y^2 - 4\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(y^2 = 4\) has two answers. Test \(-3\), 0 and 3.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(-2\) is stable and 2 is unstable.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(y^2 - 4 = 0 \Rightarrow y = \pm 2\). At \(y = -2\): \(f(-3) = 5 > 0\), \(f(-1) = -3 < 0\), so arrows point toward \(-2\) on both sides → **stable**. At \(y = 2\): \(f(1) = -3 < 0\), \(f(3) = 5 > 0\), arrows point away from 2 on both sides → **unstable**.
+
+</details>
+
+</details>
+
 </details>
 
 **4.** Find the equilibria of the logistic-with-harvest \(\dfrac{dP}{dt} = P(3 - P) - 2\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Set it to zero, tidy up the signs, and factor.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(P = 1\) and \(P = 2\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(P(3 - P) - 2 = 0 \Rightarrow -P^2 + 3 P - 2 = 0 \Rightarrow P^2 - 3 P + 2 = 0 \Rightarrow (P - 1)(P - 2) = 0\). Equilibria: \(P = 1\) and \(P = 2\). (Quick check on classification: at \(P = 1.5\), \(\dfrac{dP}{dt} = 1.5(1.5) - 2 = 0.25 > 0\): population grows from 1 toward 2. So \(P = 1\) is *unstable*, \(P = 2\) is *stable*.)
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -1370,40 +3392,142 @@ Set \(P(6 - P) = 0\). Roots: \(P = 0\) and \(P = 6\).
 
 **1.** What structural feature makes a DE *separable*?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Can you get each variable on its own side?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It splits into a \(t\) part times a \(y\) part.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 You can write the equation in the form \(g(y)\,dy = f(t)\,dt\): that is, the right-hand side factors as a function of \(t\) times a function of \(y\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** Why must you add \(+C\) **before** applying the initial condition?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What would you be solving for?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+You need a \(C\) before you can find it.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 The general solution contains an arbitrary constant. You need \(+C\) to be present so you can solve for the specific value of \(C\) that makes the initial condition true.
+
+</details>
+
+</details>
+
 </details>
 
 ### Practice Problems {-}
 
 **1.** Solve \(\dfrac{dy}{dx} = 4 y\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Divide by \(y\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(y = Ae^{4x}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Separate: \(\dfrac{dy}{y} = 4\,dx\). Integrate: \(\ln|y| = 4 x + C\). Exponentiate: \(|y| = e^{4 x + C} = e^C e^{4 x}\). Let \(A = \pm e^C\): \(y = A e^{4 x}\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** Solve \(\dfrac{dP}{dt} = -0.03 P\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+It's the last one with a different number.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(P = Ae^{-0.03t}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Separate and integrate as above: \(P(t) = A e^{-0.03 t}\). (Exponential decay with rate 0.03 per unit time.)
+
+</details>
+
+</details>
+
 </details>
 
 **3.** Solve \(\dfrac{dy}{dx} = x y\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(\int x\,dx = \frac{x^2}{2}\)
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(y = Ae^{x^2/2}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\dfrac{dy}{y} = x\,dx\). Integrate: \(\ln|y| = \tfrac{x^2}{2} + C\). \(y = A e^{x^2/2}\).
+
+</details>
+
+</details>
+
 </details>
 
 **4.** Solve \(\dfrac{dy}{dt} = -k(y - 5)\) (Newton's cooling toward ambient = 5).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Call the gap \(u = y - 5\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(y = 5 + Ae^{-kt}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Let \(u = y - 5\), so \(du/dt = dy/dt = -k u\). Solve: \(u = A e^{-k t}\). Therefore \(y = 5 + A e^{-k t}\).
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -1414,46 +3538,165 @@ Let \(u = y - 5\), so \(du/dt = dy/dt = -k u\). Solve: \(u = A e^{-k t}\). There
 
 **1.** What does an IVP have that a generic DE doesn't?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+A whole family, or one curve?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+A starting value
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 An **initial condition**: the value of the unknown function at one point (often \(y(0) = y_0\)). It pins down the constant of integration and gives a *unique* solution.
+
+</details>
+
+</details>
+
 </details>
 
 **2.** You're told \(P(0) = 3\) and \(P(3) = 16\), and someone hands you the model \(P(t) = 2 e^{k t}\). What's wrong, and how do you fix it?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What does the model say at \(t = 0\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The 2 should be a 3. Then \(k \approx 0.558\).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 The model says \(P(0) = 2 e^0 = 2\), but the data say 3, so the initial condition wasn't used. Use it: \(P(t) = 3 e^{k t}\). Then the second point gives \(k\): \(16 = 3 e^{3 k} \Rightarrow k = \tfrac{1}{3}\ln\tfrac{16}{3} \approx 0.558\).
+
+</details>
+
+</details>
+
 </details>
 
 ### Practice Problems {-}
 
 **1.** Solve the IVP \(\dfrac{dy}{dx} = 4 y\), \(y(0) = 3\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You have the general solution already. Put in \(x = 0\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(y = 3e^{4x}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 General solution: \(y = A e^{4 x}\). Apply \(y(0) = 3\): \(A = 3\). So \(y = 3 e^{4 x}\).
+
+</details>
+
+</details>
+
 </details>
 
 **2.** Solve the IVP \(\dfrac{dP}{dt} = 0.05 P\), \(P(0) = 100\). Find \(P(10)\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The number in front is the starting value.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(100e^{0.05t}\), and \(P(10) \approx 164.87\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(P(t) = 100 e^{0.05 t}\). \(P(10) = 100 e^{0.5} \approx 164.87\).
+
+</details>
+
+</details>
+
 </details>
 
 **3.** A radioactive isotope decays with half-life \(t_{1/2} = 5\) years. Find the rate constant \(k\) in \(\dfrac{dN}{dt} = -k N\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+After 5 years there's half left: \(\frac{1}{2} = e^{-5k}\)
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(k \approx 0.139\) per year
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Half-life: \(t_{1/2} = \ln 2 / k\). Solve: \(k = \ln 2 / 5 \approx 0.1386\) per year.
+
+</details>
+
+</details>
+
 </details>
 
 **4.** Find the unknown rate constant if \(P(t) = 2 e^{k t}\) and \(P(3) = 16\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Divide by 2 before you take logs.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{\ln 8}{3} \approx 0.693\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(16 = 2 e^{3 k} \Rightarrow e^{3 k} = 8 \Rightarrow 3 k = \ln 8 \Rightarrow k = \tfrac{\ln 8}{3} \approx 0.693\).
+
+</details>
+
+</details>
+
 </details>
 
 **5.** A pond's pollutant concentration follows \(\dfrac{dC}{dt} = -0.4 C\) (per day), with initial concentration 50 mg/L. Find \(C(t)\) and how long until the concentration is 10 mg/L.
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Write down \(C(t)\), then set it equal to 10.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(C(t) = 50e^{-0.4t}\), and about 4.0 days
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(C(t) = 50 e^{-0.4 t}\). Solve \(10 = 50 e^{-0.4 t} \Rightarrow e^{-0.4 t} = 0.2 \Rightarrow t = -\tfrac{\ln 0.2}{0.4} = \tfrac{\ln 5}{0.4} \approx 4.02\) days.
+
+</details>
+
+</details>
+
 </details>
 
 ---
@@ -1464,50 +3707,186 @@ Half-life: \(t_{1/2} = \ln 2 / k\). Solve: \(k = \ln 2 / 5 \approx 0.1386\) per 
 
 **1.** Why is exponential growth/decay the "natural" solution to \(\dfrac{dy}{dt} = k y\)?
 
-<details><summary><strong>Answer</strong></summary>
-Because \(e^{kt}\) is the unique function whose derivative is \(k\) times itself. Any quantity changing at a rate proportional to its current value follows that family of curves.
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What do you get when you differentiate \(e^{kt}\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Its derivative is \(k\) times itself.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Because \(e^{kt}\) is the only kind of function whose derivative is \(k\) times itself. Any quantity changing at a rate proportional to its current value follows that family of curves.
+
+</details>
+
+</details>
+
 </details>
 
 **2.** In the logistic model \(\dfrac{dP}{dt} = r P(1 - P/K)\), what does \(K\) represent biologically?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What makes the bracket zero?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The most the environment can support
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 The **carrying capacity**: the population size the environment can sustain. When \(P = K\), the per-capita rate of growth is zero, and the population stays at \(K\).
+
+</details>
+
+</details>
+
 </details>
 
 **3.** Where does logistic growth grow fastest, and why?
 
-<details><summary><strong>Answer</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+A few animals with lots of room, or lots of animals with no room?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+At \(\frac{K}{2}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 At \(P = K/2\), where the product of "population size" and "available room to grow" \((1 - P/K)\) is maximized. Below \(K/2\), there are fewer individuals reproducing; above \(K/2\), each one's growth rate is constrained by resources.
+
+</details>
+
+</details>
+
 </details>
 
 ### Practice Problems {-}
 
 **1.** Find the doubling time of a population growing at 4% per year.
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(\ln 2 \approx 0.693\)
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 17.3 years
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(t_d = \dfrac{\ln 2}{0.04} \approx 17.33\) years.
+
+</details>
+
+</details>
+
 </details>
 
 **2.** Carbon-14 has a half-life of about 5730 years. Find its decay constant \(k\).
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Same formula, the other way round
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About \(1.21 \times 10^{-4}\) per year
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(k = \ln 2 / 5730 \approx 1.21 \times 10^{-4}\) per year.
+
+</details>
+
+</details>
+
 </details>
 
 **3.** A population follows \(\dfrac{dP}{dt} = 0.2 P (1 - P/500)\). Find the equilibria and classify them.
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+When is it zero? Then test something in between.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+0 is unstable and 500 is stable.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Equilibria: \(P = 0\) (unstable) and \(P = 500\) (stable). At \(P = 250\), \(\dfrac{dP}{dt} = 0.2(250)(0.5) = 25\) > 0, growing toward 500.
+
+</details>
+
+</details>
+
 </details>
 
 **4.** A model: \(\dfrac{dP}{dt} = 0.3 P (1 - P / 1000)\) with \(P(0) = 100\). At what population size is growth fastest?
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Do you need the 100?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+500
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 Fastest growth occurs at \(P = K/2 = 500\). At that point, \(\dfrac{dP}{dt} = 0.3(500)(0.5) = 75\) per unit time.
+
+</details>
+
+</details>
+
 </details>
 
 **5.** A pollutant in a stream has a constant input rate of 5 mg/min and decays at rate 0.1 per minute. Set up the DE for the pollutant mass \(M(t)\), find the equilibrium, and classify it.
 
-<details><summary><strong>Solution</strong></summary>
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What goes in, minus what goes out
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{dM}{dt} = 5 - 0.1M\). It settles at 50 mg, and it's stable.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 \(\dfrac{dM}{dt} = 5 - 0.1 M\). Equilibrium: \(M^* = 50\) mg. Stability: \(f'(M) = -0.1 < 0\) at \(M^* = 50\), so it's **stable**: the system approaches 50 mg in the long run.
+
+</details>
+
+</details>
+
 </details>

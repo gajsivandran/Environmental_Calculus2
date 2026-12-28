@@ -1,8 +1,8 @@
 # Applications of Integration: Discussion and Activities
 
 **Goal for this section**  
-Build the habit of asking: *What is accumulating? Over what variable? What do the units imply?*  
-Then practice translating that story into an integral, and interpreting the result.
+Every time you see an integral, ask: *What is accumulating? Over what variable? What do the units tell me?*  
+Then turn the story into an integral, and turn the answer back into a story.
 
 ---
 
@@ -16,11 +16,77 @@ Then practice translating that story into an integral, and interpreting the resu
 4. What does the \(dx\) or \(dt\) tell you about what you are adding up?
 5. What would it mean if an integral gave a negative answer in a real system?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Think about your bank account. What's the rate, what's the total, and what does a negative month look like?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. Something building up over time, like sleep debt
+2. Per something, or all of it
+3. An integral *is* the small pieces added up
+4. What you're adding up over, and how big each piece is
+5. More went out than came in
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**1.** Accumulation is a total that builds up a bit at a time: snow on a roof, money in an account, kilometers on a car.
+
+**2.** A rate is per something: 60 km per hour. A total is how much altogether: 180 km.
+
+**3.** If the rate is changing, you can't multiply once. You multiply over a tiny slice, where it's almost constant, and add up all the slices. Make the slices infinitely thin and that's an integral.
+
+**4.** \(dt\) says you're adding up slices of time. \(dx\) says you're adding up slices of distance. It's also the width of each slice, so it brings its own units.
+
+**5.** The losses beat the gains. A lake that ends the month with less water than it started with has a negative integral. It isn't a mistake.
+
+</details>
+
+</details>
+
+</details>
+
+
 **Prompt Set B: Units as a reality check**
 
 6. Suppose \(r(t)\) has units of mm/hr and you integrate \(r(t)\,dt\). What are the units of the result? Does that match what you want to measure?
 7. Suppose \(\rho(x,y)\) has units of kg/m\(^2\). What does \(\iint_R \rho(x,y)\,dA\) represent?
 8. If your units don’t cancel cleanly into something meaningful, what are two possible reasons?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Multiply the units of the function by the units of the \(d\)-something.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+6. mm. Yes, that's how much rain fell.
+7. The total mass, in kg
+8. Mismatched units, or the wrong integral
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**6.**
+\[
+\frac{\text{mm}}{\text{hr}} \times \text{hr} = \text{mm}
+\]
+That's a depth of rain, which is what you want from a rain gauge.
+
+**7.** \(dA\) is an area in m², so kg/m² × m² = kg. It's the total mass in the region.
+
+**8.** You might have mixed units, like a flow per *second* integrated over *days*. Or you might be integrating the wrong thing, like a concentration when you needed concentration × flow.
+
+</details>
+
+</details>
+
+</details>
+
 
 **Prompt Set C: Total vs net vs “area between curves”**
 
@@ -33,6 +99,35 @@ Then practice translating that story into an integral, and interpreting the resu
    \]
 10. If two curves cross, what changes about the setup for **geometric area**? What doesn’t change for **net accumulation**?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Which one ignores losses completely? Which one subtracts them? Which one counts them as positive?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+9. In order: (i), (ii), (iii)
+10. For area you have to split at the crossing. For net you don't change anything.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**9.**
+
+- \(\int P(t)\,dt\) adds up production only. That's **(i)**, how much was produced.
+- \(\int (P(t) - L(t))\,dt\) subtracts the losses. That's **(ii)**, the net change.
+- \(\int |P(t) - L(t)|\,dt\) counts every gap as positive, whichever curve is on top. That's **(iii)**, how different they are.
+
+**10.** For geometric area, find where they cross, split the integral there, and do top minus bottom on each piece. For net accumulation, use one integral and let the signs do their job.
+
+</details>
+
+</details>
+
+</details>
+
+
 **Prompt Set D: When data are messy (numerical integration)**
 
 11. When you measure something daily, why isn’t the “true integral” immediately available?
@@ -40,29 +135,65 @@ Then practice translating that story into an integral, and interpreting the resu
 13. In your streamflow example, why were the “fit” total and the “rectangles” total close but not identical?
 14. If you were writing a report, when would you trust the fitted model more than the data rectangles? When would you do the opposite?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What do you know about the river at 3 AM last Tuesday?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+11. You only know the flow at the moments you measured.
+12. You gain a formula and lose the spikes.
+13. They make different assumptions about the same data.
+14. Trust the model if it's a good fit and the data are noisy. Trust the data if the spikes are real.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**11.** The true integral needs the flow at every moment. You have one reading a day, and you have to assume something about the other 23 hours and 59 minutes.
+
+**12.** A smooth function gives you something you can integrate by hand, and it evens out the noise. It also evens out things that really happened, like a one-day flood.
+
+**13.** The rectangles use every reading, noise included. The fitted curve only keeps the overall shape. They used the same data, so they came out close.
+
+**14.** I'd go with the model if the noise is mostly from the instrument and the curve follows the data well. I'd go with the rectangles if a few big storms carry most of the water, because the smooth curve will miss them.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ## In-Class Mini-Workflow 
 
 **Step 1: Story**
+
 - What is changing?  
 - What is being added up?  
 - Over what variable?
 
 **Step 2: Units**
+
 - Write the units of the integrand.
 - Write the units of the differential (\(dx\), \(dt\), \(dA\), \(dV\)).
 - Multiply them to predict the units of the result.
 
 **Step 3: Setup**
+
 - Total? Net? Area between curves? Average?
 - Write the correct integral.
 
 **Step 4: Compute or approximate**
+
 - If there’s a clean function, integrate.
 - If data are discrete or messy, approximate numerically.
 
 **Step 5: Interpret**
+
 - What does the number mean in context?
 - Sense check: Is the sign reasonable? Is the magnitude plausible?
 
@@ -105,6 +236,44 @@ f_{\text{avg}}=\frac{1}{2}\cdot \frac{56}{3}=\frac{28}{3}
 **Follow-up prompt**
 
 - If \(f(x)\) were sometimes negative, how would that affect the “average”?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Total, shared out evenly. What's the width of the interval?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{28}{3} \approx 9.33\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**What does "average value" mean?** It's the one constant value that would give you the same total.
+
+**Why divide by \(b - a\)?** The integral is the total. Dividing by the width shares it out evenly.
+
+**The rectangle:** it's 2 wide and \(\frac{28}{3}\) high, and its area is \(\frac{56}{3}\), exactly the same as the area under the curve.
+
+\[
+f_{\text{avg}} = \frac{1}{2}\left[\frac{x^3}{3}\right]_2^4 = \frac{1}{2}\left(\frac{64}{3} - \frac{8}{3}\right) = \frac{1}{2} \cdot \frac{56}{3} = \frac{28}{3}
+\]
+
+**The follow-up:** the negative parts would pull the average down. If there's as much below the axis as above it, the average is zero.
+
+```{r wb-avg, fig.cap="The curve and its average. The two shaded areas are the same size.", fig.alt="Parabola from 4 at x equals 2 to 16 at x equals 4, with a dashed line at 9.33. The gap below the line on the left is shaded red and the gap above the line on the right is shaded green.", echo=FALSE, fig.height=4}
+z <- seq(2, 4, 0.01); a <- 28/3; plot(z, z^2, type = "n", ylim = c(0, 16), xlab = "x", ylab = "f(x)")
+polygon(c(z, 4, 2), c(pmax(z^2, a), a, a), col = "#1a5e3a44", border = NA); polygon(c(z, 4, 2), c(pmin(z^2, a), a, a), col = "#9a282044", border = NA)
+lines(z, z^2, lwd = 3, col = "#1a4b8c"); abline(h = a, lwd = 2, lty = 2, col = "#9a2820"); text(2.4, 10.3, "Average = 9.33", col = "#9a2820")
+```
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -202,6 +371,46 @@ legend(
 
 - Replace “area” with “net difference.” What changes in the setup?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+To find out who's on top, test a number in each half: \(x = -0.5\) and \(x = 0.5\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{1}{2}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**1.** \(x = x^3\) when \(x = -1\), 0 or 1.
+
+**2.** At \(x = -0.5\), \(f = -0.5\) and \(g = -0.125\). So \(g\) is on top.
+
+**3.** At \(x = 0.5\), \(f = 0.5\) and \(g = 0.125\). So \(f\) is on top.
+
+**4.** On the left half \(f - g\) is negative, and on the right half it's positive. In one integral they'd cancel, and you'd get zero. There's clearly some area there.
+
+\[
+\begin{aligned}
+\int_{-1}^{0}(x^3 - x)\,dx &= \left[\frac{x^4}{4} - \frac{x^2}{2}\right]_{-1}^{0} = 0 - \left(\frac{1}{4} - \frac{1}{2}\right) = \frac{1}{4} \\
+\int_{0}^{1}(x - x^3)\,dx &= \left[\frac{x^2}{2} - \frac{x^4}{4}\right]_{0}^{1} = \frac{1}{4}
+\end{aligned}
+\]
+\[
+\text{Area} = \frac{1}{4} + \frac{1}{4} = \frac{1}{2}
+\]
+
+**The extension:** for net difference, don't split. One integral of \(f - g\) from \(-1\) to 1, and the answer is 0.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ## Worked Example 3: Numerical Integration from Data (no curve fitting)
@@ -274,6 +483,46 @@ Careful: the 7 rectangles cover 7 days, but the trapezoids only connect the 7 po
 
 - Which method (rectangles or trapezoids) seems more defensible here, and why?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Add up the seven flows. How many seconds are in a day?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Rectangles: about 30.2 million m³ for 7 days. Trapezoids: about 26.7 million m³, but only for 6 days.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**1.** m³/s × day. The seconds don't cancel, so you're stuck with a unit nobody uses.
+
+**2.** Because the flow is per *second*. One day is 86,400 s.
+
+**3.**
+\[
+\begin{aligned}
+\sum Q_i &= 42 + 55 + 61 + 58 + 49 + 45 + 40 = 350 \\
+V &\approx 86{,}400 \times 350 = 30{,}240{,}000 \text{ m}^3
+\end{aligned}
+\]
+
+**4.** Trapezoids:
+\[
+V \approx \frac{86{,}400}{2}\left[42 + 2(55 + 61 + 58 + 49 + 45) + 40\right] = 86{,}400 \times 309 \approx 26{,}700{,}000 \text{ m}^3
+\]
+It's smaller, but that doesn't mean the rectangles are wrong. Seven points only have six gaps between them. The trapezoids cover 6 days and the rectangles cover 7.
+
+**The reflection:** if each reading is the *average* flow for its day, use the rectangles. Each one stands for a whole day, and you get all seven. If each reading was taken at one moment, such as noon, the trapezoids do a better job of the time in between, and you should say you've covered 6 days.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ## Counting Species
@@ -294,11 +543,39 @@ How would I work out how many Kangaroos there are in Australia?
 
 ![](images/KangarooDistrib.jpg){fig.cap="" fig.alt="Map of Australia showing where kangaroos are found." style="display:block; width:450px; margin:10px auto;"}
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You can't count them all. What if you counted a small piece really well?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Count a few small samples, turn each count into a density, and multiply by the area.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Trees on campus:** mark out a few plots, say 50 m by 50 m, and count every tree in each one. Divide by the area of the plot to get trees per square meter. Then multiply by the area of campus. If the lawns and the wooded parts are very different, do them separately and add them up.
+
+**Kangaroos:** it's the same idea, from a plane. Fly in straight lines, count the kangaroos in a strip on each side, and you have a density for that part of the country. The density is high in some places and close to zero in others, so you can't use one number for the whole continent. Cut the map into pieces, multiply each piece's density by its area, and add them up.
+
+Make the pieces smaller and smaller and you have
+\[
+\text{kangaroos} = \iint_{\text{Australia}} \rho(x, y)\,dA
+\]
+That's a double integral, and it's where we're going next.
+
+</details>
+
+</details>
+
+</details>
+
+
 <br><br><br><br><br><br><br><br><br><br>
 
 
-
-\newpage
 
 ## Thinking with Double Integrals
 
@@ -321,6 +598,31 @@ For each statement below, decide whether a **double integral** is appropriate an
 3. Total mass of algae in a shallow lake, where concentration varies by location.  
 4. Total distance traveled by a migrating animal.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Is it spread over an area, or along a line?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1 and 3 are double integrals. 2 and 4 aren't.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. **Yes.** Rain falls on an area. If you want the volume of water, add up depth × area over the field. (If the rain rate changes during the storm, you'll need to integrate over time as well.)
+2. **No.** A trail is a line. It's a single integral along the trail, divided by its length.
+3. **Yes.** The algae are spread across the surface of the lake, so add up mass per m² over the area.
+4. **No.** The animal travels along a path. Integrate its speed over time.
+
+</details>
+
+</details>
+
+</details>
+
+
 
 ---
 
@@ -331,6 +633,32 @@ Suppose \(f(x,y)\) has units of **kg/m²**.
 1. What are the units of \(f(x,y)\,dA\)?  
 2. What are the units of \(\iint_R f(x,y)\,dA\)?  
 3. What real-world quantity might this integral represent?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(dA\) is a tiny area.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. kg
+2. kg
+3. The total mass of something spread over the ground
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. \(\frac{\text{kg}}{\text{m}^2} \times \text{m}^2 = \text{kg}\). It's the mass on one tiny patch.
+2. Still kg. Adding up kilograms gives you kilograms.
+3. Leaf litter on a forest floor, snow on a roof, or fertilizer on a field
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -353,6 +681,31 @@ Now compare with:
 
 3. What is the small piece now?
 4. How is the logic the same? How is it different?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What shape is each little piece?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Same logic: a value times a small piece, all added up. The piece goes from a thin strip to a small patch.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. The total of \(f\) from \(a\) to \(b\).
+2. A thin strip: height \(f(x)\), width \(dx\).
+3. A tiny patch of ground with area \(dA\), and a height of \(f(x, y)\) above it.
+4. **The same:** find the value, multiply by the size of the piece, add them all up. **Different:** you're covering an area now, so you have to move in two directions, and the answer is a volume.
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -385,6 +738,35 @@ Suppose pollution is distributed uniformly over a rectangular area.
 **Discussion prompt**  
 Why does this integral reduce to “density × area”?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Is the density different anywhere?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+60 kg. The density is the same everywhere, so there's nothing to add up a bit at a time.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. \(\iint_R 5\,dA\)
+2. It has to be positive, because the density is positive everywhere. The area is 12 m², so expect something around 5 × 12.
+
+\[
+\int_0^4\int_0^3 5\,dy\,dx = \int_0^4 15\,dx = 60 \text{ kg}
+\]
+
+Every patch has the same density, so you can take the 5 outside. What's left is \(\iint_R dA\), and that's just the area: \(5 \times 12 = 60\).
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Example 2: Variable Density Over a Rectangle
@@ -413,6 +795,35 @@ R = \{(x,y)\mid 0 \le x \le 4,\; 0 \le y \le 3\}.
 \]
 
 *(Do not compute yet: focus on interpretation.)*
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Swap \(x\) and \(y\) in \(x + y\). Did anything change?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Either order works. Holding \(x\) constant means walking straight up one strip of the region. (The total comes to 42 kg.)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. \(\iint_R (x + y)\,dA\)
+2. It doesn't matter here. The region is a rectangle, and \(x + y\) is just as easy both ways.
+3. Pick a value of \(x\) and stay on it. You're walking in a straight line in the \(y\) direction, adding up what you find.
+
+If you'd like to check yourself:
+\[
+\int_0^4\left[xy + \frac{y^2}{2}\right]_0^3 dx = \int_0^4 \left(3x + \frac{9}{2}\right)dx = 24 + 18 = 42 \text{ kg}
+\]
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -471,6 +882,32 @@ filled.contour(
 )
 
 ```
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Do the inside first. What's left when the \(y\) is gone?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. The total along one strip
+2. All the strips
+3. It's two ordinary integrals, one after the other.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. With \(x\) fixed, \(\int_0^3 (x + y)\,dy = 3x + \frac{9}{2}\). That's the mass per meter of width in the strip at that \(x\).
+2. The outer integral moves the strip from \(x = 0\) to \(x = 4\) and adds up every strip.
+3. Think of slicing a loaf of bread. The inner integral gives you the area of one slice. The outer integral adds up the slices to give you the loaf.
+
+</details>
+
+</details>
+
+</details>
+
 
 
 ---
@@ -547,6 +984,36 @@ filled.contour(
 **Key idea prompt**  
 What does it mean for a function to be “odd” in one variable over symmetric bounds?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+For every point at \(y = 2\) there's a point at \(y = -2\). What do they add up to?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Zero
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. A rectangle centered on the origin, 4 wide and 6 high.
+2. Zero.
+3. The top half has positive values and the bottom half has the same values with a minus sign. They cancel, point by point.
+
+\[
+\int_{-2}^{2}\int_{-3}^{3} y\,dy\,dx = \int_{-2}^{2}\left[\frac{y^2}{2}\right]_{-3}^{3}dx = \int_{-2}^{2} 0\,dx = 0
+\]
+
+**Odd in \(y\)** means that changing the sign of \(y\) changes the sign of the function: \(f(x, -y) = -f(x, y)\). When the bounds are the same distance on each side of zero, an odd function always integrates to zero. If you spot it, you're done.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ## Part F: Average Value Over a Region
@@ -568,11 +1035,40 @@ f_{\text{avg}} = \frac{1}{\text{Area}(R)} \iint_R f(x,y)\,dA
 - What would the units of \(f_{\text{avg}}\) be?
 - How does this mirror the 1D average value formula?
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How did we do it for a single integral?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Divide the total by the area. The units are the same as \(f\).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. The total of \(f\) over the whole region.
+2. Divide by the area of the region.
+
+**Units:** if \(f\) is in kg/m², the integral is in kg. Divide by m² and you're back to kg/m². An average always has the same units as the thing you're averaging.
+
+**Compared with 1D:**
+\[
+f_{\text{avg}} = \frac{1}{b-a}\int_a^b f(x)\,dx \qquad\qquad f_{\text{avg}} = \frac{1}{\text{Area}}\iint_R f(x,y)\,dA
+\]
+It's the total divided by the size, both times. The size was a length, and now it's an area.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 
-
-\newpage
 
 ## Area Between Two Curves: Conceptual and Computational Practice
 
@@ -648,6 +1144,71 @@ legend("topright",
 4. Evaluate the area.
 
 :::
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Set them equal to each other. Then test \(x = 0\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{32}{3} \approx 10.7\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Given
+\[
+f(x)=6-x^2,\qquad g(x)=2.
+\]
+
+**1) Intersection points**
+
+Solve \(f(x)=g(x)\):
+\[
+6-x^2=2 \;\Rightarrow\; x^2=4 \;\Rightarrow\; x=\pm 2.
+\]
+
+**2) Which is on top?**
+
+Pick \(x=0\):
+\[
+f(0)=6,\quad g(0)=2 \;\Rightarrow\; f(x)\ge g(x)\text{ on }[-2,2].
+\]
+
+**3) Set up area integral (top − bottom)**
+
+\[
+A=\int_{-2}^{2}\big(f(x)-g(x)\big)\,dx
+=\int_{-2}^{2}\big((6-x^2)-2\big)\,dx
+=\int_{-2}^{2}(4-x^2)\,dx.
+\]
+
+**4) Evaluate**
+
+Antiderivative:
+\[
+\int (4-x^2)\,dx = 4x-\frac{x^3}{3}.
+\]
+
+\[
+A=\left[4x-\frac{x^3}{3}\right]_{-2}^{2}
+=\left(8-\frac{8}{3}\right)-\left(-8+\frac{8}{3}\right)
+=\frac{16}{3}-\left(-\frac{16}{3}\right)
+=\frac{32}{3}.
+\]
+
+**Answer:** \(\displaystyle A=\frac{32}{3}\).
+
+---
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -760,6 +1321,110 @@ Without breaking the interval apart, compute:
 
 :::
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+They cross three times. In Part B, just integrate and see what you get.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Part B: 0. Part C: \(\frac{1}{2}\).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Given
+\[
+f(x)=x,\qquad g(x)=x^3,\qquad x\in[-1,1].
+\]
+
+**Part A: Intersection points and who’s on top**
+
+Solve \(x=x^3\):
+\[
+x^3-x=0 \;\Rightarrow\; x(x^2-1)=0 \;\Rightarrow\; x=-1,0,1.
+\]
+
+Compare \(f-g = x-x^3 = x(1-x^2)\).
+
+- On \((-1,0)\): \(f-g<0\Rightarrow f<g\) (so \(g\) is on top).
+- On \((0,1)\): \(f-g>0\Rightarrow f>g\) (so \(f\) is on top).
+
+So:
+
+- On \([-1,0]\), top \(=g(x)=x^3\).
+- On \([0,1]\), top \(=f(x)=x\).
+
+---
+
+**Part B: Do NOT Split the Integral (net/signed area)**
+
+\[
+\int_{-1}^{1}(f-g)\,dx=\int_{-1}^{1}(x-x^3)\,dx.
+\]
+
+Antiderivative:
+\[
+\int (x-x^3)\,dx=\frac{x^2}{2}-\frac{x^4}{4}.
+\]
+
+\[
+\left[\frac{x^2}{2}-\frac{x^4}{4}\right]_{-1}^{1}
+=\left(\frac12-\frac14\right)-\left(\frac12-\frac14\right)=0.
+\]
+
+**Answer (Part B):** \(0\).
+
+This represents the **net (signed) area**. Cancellation occurs because positive and negative regions are equal in magnitude.
+
+---
+
+**Part C: Geometric area (split so integrand is nonnegative)**
+
+\[
+A=\int_{-1}^{0}(x^3-x)\,dx+\int_{0}^{1}(x-x^3)\,dx.
+\]
+
+First integral:
+\[
+\int_{-1}^{0}(x^3-x)\,dx
+=\left[\frac{x^4}{4}-\frac{x^2}{2}\right]_{-1}^{0}
+=\frac14.
+\]
+
+Second integral:
+\[
+\int_{0}^{1}(x-x^3)\,dx
+=\left[\frac{x^2}{2}-\frac{x^4}{4}\right]_{0}^{1}
+=\frac14.
+\]
+
+Total:
+\[
+A=\frac14+\frac14=\frac12.
+\]
+
+**Answer (Part C):** \(\displaystyle A=\frac12.\)
+
+Net area \(=0\), geometric area \(=\frac12\).
+
+---
+
+**Part D: Reflection**
+
+1. The net is 0 and the area is \(\frac{1}{2}\).
+2. In Part B the left side is negative and the right side is positive, and they cancel. In Part C we made both of them positive.
+3. Split it when you want area and the curves cross.
+4. The net difference: how much more \(f\) had than \(g\), after the gains and losses cancel.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Problem 3: Net Change Between Two Rates {-}
@@ -835,6 +1500,60 @@ legend("topleft",
 4. Explain how this problem is structurally similar to area between curves.
 
 :::
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+In minus out
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It gains 16 million gallons.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\[
+I(t)=5+2t,\qquad O(t)=3+t,\qquad 0\le t\le 4.
+\]
+
+**1) Net rate**
+
+\[
+\text{Net}(t)=I(t)-O(t)=2+t.
+\]
+
+**2) Net change**
+
+\[
+\Delta V=\int_{0}^{4}(2+t)\,dt.
+\]
+
+Antiderivative:
+\[
+2t+\frac{t^2}{2}.
+\]
+
+\[
+\Delta V=\left[2t+\frac{t^2}{2}\right]_{0}^{4}
+=8+8=16.
+\]
+
+**Answer:** \(16\) million gallons gained.
+
+This is structurally identical to area between curves: inflow minus outflow.
+
+---
+
+The two rate curves are just two functions, and the net change is the area between them. In is on top the whole time, so it's all gain.
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -951,6 +1670,73 @@ legend("topright",
 5. Why are the two answers different?
 :::
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+They cross at \(t = 4\). Sketch the two triangles.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Net advantage: 0. Total difference: 32.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\[
+R_1(t)=8-t,\qquad R_2(t)=t,\qquad 0\le t\le 8.
+\]
+
+**1) Equal when**
+
+\[
+8-t=t \Rightarrow t=4.
+\]
+
+**2) Net advantage**
+
+\[
+\int_{0}^{8}(8-2t)\,dt
+=\left[8t-t^2\right]_{0}^{8}
+=0.
+\]
+
+Net advantage: \(0\).
+
+**3) Geometric difference**
+
+\[
+A=\int_{0}^{4}(8-2t)\,dt+\int_{4}^{8}(2t-8)\,dt.
+\]
+
+First:
+\[
+\left[8t-t^2\right]_{0}^{4}=16.
+\]
+
+Second:
+\[
+\left[t^2-8t\right]_{4}^{8}=16.
+\]
+
+Total:
+\[
+A=32.
+\]
+
+Net \(=0\), geometric difference \(=32\).
+
+---
+
+**What it means:** Species 1 was ahead for the first 4 and Species 2 was ahead for the last 4, by exactly the same amount. Overall, neither one grew more. The net lets those two leads cancel. The total difference counts both of them.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Problem 5: Both Functions Negative {-}
@@ -1024,240 +1810,18 @@ legend("topright",
 
 :::
 
----
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-### Core Ideas to Understand  {-}
+Which is bigger, \(-1\) or \(-3\)?
 
-- Area between curves is always **top minus bottom**.
-- When curves cross, you must consider **where the sign changes**.
-- A single integral measures **net accumulation**, not always geometric area.
-- Cancellation reflects signed area.
-- Negative functions do not break the method: subtraction handles the sign.
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
 
-<details open>
-<summary><strong>Click to Unlock Solutions</strong></summary>
+\(\frac{8\sqrt{2}}{3} \approx 3.77\)
 
-<div id="sol_set2" hidden markdown="1" style="margin-top:0.75rem;">
-
-
-
-**Answer Key: Area Between Two Curves (Detailed)**
-
-This key emphasizes two core ideas:
-
-1. **Geometric area** between curves is computed using **top − bottom**, and if the curves cross you must split the integral so the integrand stays nonnegative.
-2. A single integral of \((\text{one} - \text{other})\) over an interval gives **net (signed) accumulation**, not necessarily geometric area.
-
----
-
-**Problem 1: Basic Geometric Area (No Crossing)**
-
-Given
-\[
-f(x)=6-x^2,\qquad g(x)=2.
-\]
-
-**1) Intersection points**
-
-Solve \(f(x)=g(x)\):
-\[
-6-x^2=2 \;\Rightarrow\; x^2=4 \;\Rightarrow\; x=\pm 2.
-\]
-
-**2) Which is on top?**
-
-Pick \(x=0\):
-\[
-f(0)=6,\quad g(0)=2 \;\Rightarrow\; f(x)\ge g(x)\text{ on }[-2,2].
-\]
-
-**3) Set up area integral (top − bottom)**
-
-\[
-A=\int_{-2}^{2}\big(f(x)-g(x)\big)\,dx
-=\int_{-2}^{2}\big((6-x^2)-2\big)\,dx
-=\int_{-2}^{2}(4-x^2)\,dx.
-\]
-
-**4) Evaluate**
-
-Antiderivative:
-\[
-\int (4-x^2)\,dx = 4x-\frac{x^3}{3}.
-\]
-
-\[
-A=\left[4x-\frac{x^3}{3}\right]_{-2}^{2}
-=\left(8-\frac{8}{3}\right)-\left(-8+\frac{8}{3}\right)
-=\frac{16}{3}-\left(-\frac{16}{3}\right)
-=\frac{32}{3}.
-\]
-
-**Answer:** \(\displaystyle A=\frac{32}{3}\).
-
----
-
-**Problem 2: When Curves Cross**
-
-Given
-\[
-f(x)=x,\qquad g(x)=x^3,\qquad x\in[-1,1].
-\]
-
-**Part A: Intersection points and who’s on top**
-
-Solve \(x=x^3\):
-\[
-x^3-x=0 \;\Rightarrow\; x(x^2-1)=0 \;\Rightarrow\; x=-1,0,1.
-\]
-
-Compare \(f-g = x-x^3 = x(1-x^2)\).
-
-- On \((-1,0)\): \(f-g<0\Rightarrow f<g\) (so \(g\) is on top).
-- On \((0,1)\): \(f-g>0\Rightarrow f>g\) (so \(f\) is on top).
-
-So:
-
-- On \([-1,0]\), top \(=g(x)=x^3\).
-- On \([0,1]\), top \(=f(x)=x\).
-
----
-
-**Part B: Do NOT Split the Integral (net/signed area)**
-
-\[
-\int_{-1}^{1}(f-g)\,dx=\int_{-1}^{1}(x-x^3)\,dx.
-\]
-
-Antiderivative:
-\[
-\int (x-x^3)\,dx=\frac{x^2}{2}-\frac{x^4}{4}.
-\]
-
-\[
-\left[\frac{x^2}{2}-\frac{x^4}{4}\right]_{-1}^{1}
-=\left(\frac12-\frac14\right)-\left(\frac12-\frac14\right)=0.
-\]
-
-**Answer (Part B):** \(0\).
-
-This represents the **net (signed) area**. Cancellation occurs because positive and negative regions are equal in magnitude.
-
----
-
-**Part C: Geometric area (split so integrand is nonnegative)**
-
-\[
-A=\int_{-1}^{0}(x^3-x)\,dx+\int_{0}^{1}(x-x^3)\,dx.
-\]
-
-First integral:
-\[
-\int_{-1}^{0}(x^3-x)\,dx
-=\left[\frac{x^4}{4}-\frac{x^2}{2}\right]_{-1}^{0}
-=\frac14.
-\]
-
-Second integral:
-\[
-\int_{0}^{1}(x-x^3)\,dx
-=\left[\frac{x^2}{2}-\frac{x^4}{4}\right]_{0}^{1}
-=\frac14.
-\]
-
-Total:
-\[
-A=\frac14+\frac14=\frac12.
-\]
-
-**Answer (Part C):** \(\displaystyle A=\frac12.\)
-
-Net area \(=0\), geometric area \(=\frac12\).
-
----
-
-**Problem 3: Net Change Between Two Rates**
-
-\[
-I(t)=5+2t,\qquad O(t)=3+t,\qquad 0\le t\le 4.
-\]
-
-**1) Net rate**
-
-\[
-\text{Net}(t)=I(t)-O(t)=2+t.
-\]
-
-**2) Net change**
-
-\[
-\Delta V=\int_{0}^{4}(2+t)\,dt.
-\]
-
-Antiderivative:
-\[
-2t+\frac{t^2}{2}.
-\]
-
-\[
-\Delta V=\left[2t+\frac{t^2}{2}\right]_{0}^{4}
-=8+8=16.
-\]
-
-**Answer:** \(16\) million gallons gained.
-
-This is structurally identical to area between curves: inflow minus outflow.
-
----
-
-**Problem 4: Crossing Rates (Net vs Geometric Difference)**
-
-\[
-R_1(t)=8-t,\qquad R_2(t)=t,\qquad 0\le t\le 8.
-\]
-
-**1) Equal when**
-
-\[
-8-t=t \Rightarrow t=4.
-\]
-
-**2) Net advantage**
-
-\[
-\int_{0}^{8}(8-2t)\,dt
-=\left[8t-t^2\right]_{0}^{8}
-=0.
-\]
-
-Net advantage: \(0\).
-
-**3) Geometric difference**
-
-\[
-A=\int_{0}^{4}(8-2t)\,dt+\int_{4}^{8}(2t-8)\,dt.
-\]
-
-First:
-\[
-\left[8t-t^2\right]_{0}^{4}=16.
-\]
-
-Second:
-\[
-\left[t^2-8t\right]_{4}^{8}=16.
-\]
-
-Total:
-\[
-A=32.
-\]
-
-Net \(=0\), geometric difference \(=32\).
-
----
-
-**Problem 5: Both Functions Negative**
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \[
 f(x)=-x^2-1,\qquad g(x)=-3.
@@ -1301,49 +1865,29 @@ If you reversed top and bottom, you would get the negative of this value.
 
 ---
 
-**Summary of Final Answers**
+</details>
 
-- Problem 1: \(\displaystyle \frac{32}{3}\)
-- Problem 2: Net \(=0\), Geometric \(=\frac12\)
-- Problem 3: \(16\) million gallons gained
-- Problem 4: Net \(=0\), Geometric \(=32\)
-- Problem 5: \(\displaystyle \frac{8\sqrt{2}}{3}\)
+</details>
+
+</details>
 
 
+---
 
-</div>
+### Core Ideas to Understand  {-}
 
-<form onsubmit="unlock_set2(); return false;" id="gate_set2" style="margin-top:0.75rem;">
-  <input type="password" id="pwd_set2" placeholder="Enter password" aria-label="Answer key password">
-  <button type="submit">Unlock</button>
-  <span id="msg_set2" style="margin-left:0.5rem;" aria-live="polite"></span>
-</form>
+- Area between curves is always **top minus bottom**.
+- When curves cross, you must consider **where the sign changes**.
+- A single integral measures **net accumulation**, not always geometric area.
+- Cancellation reflects signed area.
+- Negative functions do not break the method: subtraction handles the sign.
 
-<script>
-function unlock_set2() {
-  var input = document.getElementById('pwd_set2');
-  var msg   = document.getElementById('msg_set2');
-  var sol   = document.getElementById('sol_set2');
-  var gate  = document.getElementById('gate_set2');
-  var pw    = (input.value || '').trim();
-  var det   = gate.closest('details'); if (det) det.open = true;
-
-  if (pw === 'koala') {
-    sol.hidden = false;
-    gate.hidden = true;
-    input.value = '';
-    msg.textContent = '';
-  } else {
-    msg.textContent = 'Stop guessing :) Ask a TA';
-    input.value = '';
-    input.focus();
-  }
-}
-</script>
+Every answer is now with its question. Open the hint, then the answer, then the full solution.
 
 
 
-\newpage
+
+
 ## Double and Triple Integrals: Conceptual and Computational Practice
 
 These problems are designed to help you practice:
@@ -1407,6 +1951,60 @@ ggplot(grid, aes(x = x, y = y, fill = value)) +
 3. Explain why this integral represents volume.  
 :::
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Do \(y\) first. The \(4 - x\) is just a number while you do it.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+5
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Given
+\[
+f(x,y)=4-x-y,\qquad 0\le x\le 2,\;0\le y\le 1.
+\]
+
+**1) Set up the volume integral**
+\[
+V=\int_{0}^{2}\int_{0}^{1}(4-x-y)\,dy\,dx.
+\]
+
+**2) Evaluate**
+
+Inner integral:
+\[
+\int_{0}^{1}(4-x-y)\,dy
+=\Big[(4-x)y-\frac{y^2}{2}\Big]_{0}^{1}
+=(4-x)-\frac12
+=\frac{7}{2}-x.
+\]
+
+Outer integral:
+\[
+V=\int_{0}^{2}\left(\frac{7}{2}-x\right)\,dx
+=\Big[\frac{7}{2}x-\frac{x^2}{2}\Big]_{0}^{2}
+=7-2=5.
+\]
+
+**Answer:** \(\boxed{5}\)
+
+**3) Why this represents volume**
+Each small rectangle \(dA\) in the \(xy\)-plane contributes a “column” of volume \(f(x,y)\,dA\). Adding (integrating) over the whole region gives total volume.
+
+---
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Problem 2: Net Accumulation Over a Region (Sign Matters) {-}
@@ -1454,12 +2052,69 @@ ggplot(grid, aes(x = x, y = y, fill = value)) +
   theme_minimal(base_size = 14)
 
 ```
+
 ::: promptbox
 1. Set up the double integral representing the net pollutant mass above or below background.  
 2. Evaluate the integral without splitting the region.  
 3. Why does cancellation occur?  
 4. Does this mean there is no pollutant present? Explain.  
 :::
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Swap \(x\) and \(y\). What happens to \(x - y\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+0, but that doesn't mean the lake is clean.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Given
+\[
+C(x,y)=x-y,\qquad 0\le x\le 2,\;0\le y\le 2.
+\]
+
+**1) Set up the net total**
+\[
+M=\int_{0}^{2}\int_{0}^{2}(x-y)\,dy\,dx.
+\]
+
+**2) Evaluate without splitting**
+
+Inner integral:
+\[
+\int_{0}^{2}(x-y)\,dy
+=\Big[xy-\frac{y^2}{2}\Big]_{0}^{2}
+=2x-2.
+\]
+
+Outer integral:
+\[
+M=\int_{0}^{2}(2x-2)\,dx
+=\Big[x^2-2x\Big]_{0}^{2}
+=(4-4)-0=0.
+\]
+
+**Answer:** \(\boxed{0}\)
+
+**3) Why cancellation occurs**
+On parts of the square where \(x>y\), the integrand is positive; where \(x<y\), it is negative. Those contributions cancel.
+
+**4) Does this mean there is no pollutant present?**
+No. It means the *model* \(C(x,y)=x-y\) represents positive and negative deviations relative to a reference level (or a signed “anomaly”), so the **net** total can be zero even though magnitudes are not.
+
+---
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -1532,152 +2187,18 @@ ggplot(grid, aes(x = x, y = y, fill = value)) +
 5. Explain why the two answers differ (if they do).  
 :::
 
----
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-### Problem 4: Triple Integral with Nonlinear Density {-}
+For a fixed \(x\), \(y\) goes from the axis up to the curve. So how big can \(y\) get?
 
-A solid occupies the region
-\[
-0 \le x \le 1,\quad 0 \le y \le x,\quad 0 \le z \le x+y.
-\]
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
 
-Density varies according to
-\[
-\rho(x,y,z) = 3x^2 + yz.
-\]
+Both are \(\frac{16}{5}\). The sign never changes.
 
-::: promptbox
-1. Write the triple integral for the total mass of the solid.  
-2. Evaluate the integral.  
-3. Which variable would you integrate with respect to first to simplify computation?  
-4. Interpret what the inner integral represents physically.  
-:::
-
----
-
-### Problem 5: Atmospheric Mixing in a Valley (Environmental Triple Integral) {-}
-
-A valley is approximated by a rectangular box (units in km):
-\[
-0 \le x \le 4,\quad -2 \le y \le 2,\quad 0 \le z \le 1.
-\]
-
-A pollutant’s concentration (mass per km\(^3\)) varies with position as
-\[
-C(x,y,z) = e^{-z}\,(2 + x)\,|y|.
-\]
-
-::: promptbox
-1. Write a triple integral that represents the **total pollutant mass** in the valley.  
-2. Evaluate the integral.  
-3. Explain how symmetry in \(y\) helps you simplify the computation.  
-4. In one sentence, interpret what the factor \(e^{-z}\) suggests physically.  
-:::
-
-
----
-
-## Core Ideas Across These Problems
-
-- Curved boundaries require careful bounds.  
-- Order of integration matters computationally.  
-- Sign changes inside a region affect net accumulation.  
-- Symmetry arguments can replace heavy computation.  
-- Absolute value removes cancellation and changes interpretation.  
-
-
-
-<details open>
-<summary><strong>Click to Unlock Solutions</strong></summary>
-
-<div id="sol_set3" hidden markdown="1" style="margin-top:0.75rem;">
-
-
-
-**Solution Key: Double and Triple Integrals (Detailed)**
-
-This key emphasizes two recurring ideas:
-
-1. A double integral accumulates over **area** and a triple integral accumulates over **volume**.  
-2. Symmetry and sign structure (including absolute value) can simplify setup and computation.
-
----
-
-**Problem 1: Volume Under a Surface (Basic Double Integral)**
-
-Given
-\[
-f(x,y)=4-x-y,\qquad 0\le x\le 2,\;0\le y\le 1.
-\]
-
-**1) Set up the volume integral**
-\[
-V=\int_{0}^{2}\int_{0}^{1}(4-x-y)\,dy\,dx.
-\]
-
-**2) Evaluate**
-
-Inner integral:
-\[
-\int_{0}^{1}(4-x-y)\,dy
-=\Big[(4-x)y-\frac{y^2}{2}\Big]_{0}^{1}
-=(4-x)-\frac12
-=\frac{7}{2}-x.
-\]
-
-Outer integral:
-\[
-V=\int_{0}^{2}\left(\frac{7}{2}-x\right)\,dx
-=\Big[\frac{7}{2}x-\frac{x^2}{2}\Big]_{0}^{2}
-=7-2=5.
-\]
-
-**Answer:** \(\boxed{5}\)
-
-**3) Why this represents volume**
-Each small rectangle \(dA\) in the \(xy\)-plane contributes a “column” of volume \(f(x,y)\,dA\). Adding (integrating) over the whole region gives total volume.
-
----
-
-**Problem 2: Net Accumulation Over a Region (Sign Matters)**
-
-Given
-\[
-C(x,y)=x-y,\qquad 0\le x\le 2,\;0\le y\le 2.
-\]
-
-**1) Set up the net total**
-\[
-M=\int_{0}^{2}\int_{0}^{2}(x-y)\,dy\,dx.
-\]
-
-**2) Evaluate without splitting**
-
-Inner integral:
-\[
-\int_{0}^{2}(x-y)\,dy
-=\Big[xy-\frac{y^2}{2}\Big]_{0}^{2}
-=2x-2.
-\]
-
-Outer integral:
-\[
-M=\int_{0}^{2}(2x-2)\,dx
-=\Big[x^2-2x\Big]_{0}^{2}
-=(4-4)-0=0.
-\]
-
-**Answer:** \(\boxed{0}\)
-
-**3) Why cancellation occurs**
-On parts of the square where \(x>y\), the integrand is positive; where \(x<y\), it is negative. Those contributions cancel.
-
-**4) Does this mean there is no pollutant present?**
-No. It means the *model* \(C(x,y)=x-y\) represents positive and negative deviations relative to a reference level (or a signed “anomaly”), so the **net** total can be zero even though magnitudes are not.
-
----
-
-**Problem 3: Curved Boundary. Does the Sign Change?**
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Given
 \[
@@ -1733,7 +2254,46 @@ There is no sign change, so there is no cancellation. Net accumulation equals to
 
 ---
 
-**Problem 4: Triple Integral with Nonlinear Density**
+</details>
+
+</details>
+
+</details>
+
+
+---
+
+### Problem 4: Triple Integral with Nonlinear Density {-}
+
+A solid occupies the region
+\[
+0 \le x \le 1,\quad 0 \le y \le x,\quad 0 \le z \le x+y.
+\]
+
+Density varies according to
+\[
+\rho(x,y,z) = 3x^2 + yz.
+\]
+
+::: promptbox
+1. Write the triple integral for the total mass of the solid.  
+2. Evaluate the integral.  
+3. Which variable would you integrate with respect to first to simplify computation?  
+4. Interpret what the inner integral represents physically.  
+:::
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Work from the inside out: \(z\), then \(y\), then \(x\). It gets messy in the middle, so expand \(y(x+y)^2\) carefully.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{25}{24} \approx 1.04\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Region:
 \[
@@ -1763,7 +2323,17 @@ So
 M=\int_{0}^{1}\int_{0}^{x}\left(3x^2(x+y)+\frac{y(x+y)^2}{2}\right)\,dy\,dx.
 \]
 
-Carrying out the \(y\)-integration simplifies to:
+Expand it, so every term is a power of \(y\):
+\[
+3x^3 + 3x^2y + \frac{1}{2}\left(x^2y + 2xy^2 + y^3\right)
+\]
+
+Integrate from 0 to \(x\):
+\[
+3x^4 + \frac{3x^4}{2} + \frac{1}{2}\left(\frac{x^4}{2} + \frac{2x^4}{3} + \frac{x^4}{4}\right) = \frac{9}{2}x^4 + \frac{17}{24}x^4
+\]
+
+That adds up to:
 \[
 \int_{0}^{x}\left(3x^2(x+y)+\frac{y(x+y)^2}{2}\right)\,dy
 =\frac{125}{24}x^4.
@@ -1787,7 +2357,46 @@ Integrating with respect to \(z\) first is simplest because the integrand is pol
 
 ---
 
-**Problem 5: Atmospheric Mixing in a Valley (Environmental Triple Integral)**
+</details>
+
+</details>
+
+</details>
+
+
+---
+
+### Problem 5: Atmospheric Mixing in a Valley (Environmental Triple Integral) {-}
+
+A valley is approximated by a rectangular box (units in km):
+\[
+0 \le x \le 4,\quad -2 \le y \le 2,\quad 0 \le z \le 1.
+\]
+
+A pollutant’s concentration (mass per km\(^3\)) varies with position as
+\[
+C(x,y,z) = e^{-z}\,(2 + x)\,|y|.
+\]
+
+::: promptbox
+1. Write a triple integral that represents the **total pollutant mass** in the valley.  
+2. Evaluate the integral.  
+3. Explain how symmetry in \(y\) helps you simplify the computation.  
+4. In one sentence, interpret what the factor \(e^{-z}\) suggests physically.  
+:::
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Each piece has only one variable in it, so you can do three separate integrals and multiply.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(64(1 - e^{-1}) \approx 40.5\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Valley box (km):
 \[
@@ -1843,41 +2452,26 @@ The factor \(e^{-z}\) suggests concentration **decreases with height** (e.g., po
 
 ---
 
-**Summary of Final Answers**
+</details>
 
-- Problem 1: \(\boxed{5}\)  
-- Problem 2: \(\boxed{0}\)  
-- Problem 3: Net \(=\boxed{\frac{16}{5}}\), Magnitude \(=\boxed{\frac{16}{5}}\)  
-- Problem 4: \(\boxed{\frac{25}{24}}\)  
-- Problem 5: \(\boxed{64(1-e^{-1})}\)  
+</details>
+
+</details>
 
 
-</div>
 
-<form onsubmit="unlock_set3(); return false;" id="gate_set3" style="margin-top:0.75rem;">
-  <input type="password" id="pwd_set3" placeholder="Enter password" aria-label="Answer key password">
-  <button type="submit">Unlock</button>
-  <span id="msg_set3" style="margin-left:0.5rem;" aria-live="polite"></span>
-</form>
+---
 
-<script>
-function unlock_set3() {
-  var input = document.getElementById('pwd_set3');
-  var msg   = document.getElementById('msg_set3');
-  var sol   = document.getElementById('sol_set3');
-  var gate  = document.getElementById('gate_set3');
-  var pw    = (input.value || '').trim();
-  var det   = gate.closest('details'); if (det) det.open = true;
+## Core Ideas Across These Problems
 
-  if (pw === 'roo') {
-    sol.hidden = false;
-    gate.hidden = true;
-    input.value = '';
-    msg.textContent = '';
-  } else {
-    msg.textContent = 'Stop guessing :) Ask a TA';
-    input.value = '';
-    input.focus();
-  }
-}
-</script>
+- Curved boundaries require careful bounds.  
+- Order of integration matters computationally.  
+- Sign changes inside a region affect net accumulation.  
+- Symmetry arguments can replace heavy computation.  
+- Absolute value removes cancellation and changes interpretation.  
+
+
+
+Every answer is now with its question. Open the hint, then the answer, then the full solution.
+
+

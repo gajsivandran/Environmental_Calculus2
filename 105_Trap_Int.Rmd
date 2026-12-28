@@ -128,6 +128,32 @@ What could we replace \(b_1\) and \(b_2\) with?
 
 :::
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Turn the trapezoid on its side. Which two sides are parallel now?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The height of the function at each end of the slice: \(f(x_{i-1})\) and \(f(x_i)\). The \(h\) becomes \(\Delta x\).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+In the formula, the parallel sides usually run along the top and the bottom. Under our curve they stand up straight, one at each end of the slice. So \(b_1\) and \(b_2\) are the heights of the function, and the distance between them is the width of the slice:
+\[
+A = \frac{1}{2}\left[f(x_{i-1}) + f(x_i)\right]\Delta x
+\]
+In words, it's the average of the two heights times the width.
+
+</details>
+
+</details>
+
+</details>
+
+
 
 ## Problem: Approximating an Integral with the Trapezoid Rule
 
@@ -181,6 +207,30 @@ For this problem:
 \Delta x = 
 \]
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(a = 1\), \(b = 7\), \(n = 3\)
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\Delta x = 2\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\[
+\Delta x = \frac{b - a}{n} = \frac{7 - 1}{3} = 2
+\]
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Step 2: Identify the \(x_i\) and  \(f(x_i)\) Values
@@ -201,6 +251,35 @@ x_3 &=
 \]
 
 These \(x_i\) values mark the endpoints of each trapezoid.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Start at 1 and take steps of 2. How many points do you need for three trapezoids?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(x = 1, 3, 5, 7\) and \(f(x) = 1, 9, 25, 49\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Three trapezoids need four points, because each pair of neighbors shares one.
+
+| \(i\) | \(x_i = 1 + 2i\) | \(f(x_i) = x_i^2\) |
+|:-:|:-:|:-:|
+| 0 | 1 | 1 |
+| 1 | 3 | 9 |
+| 2 | 5 | 25 |
+| 3 | 7 | 49 |
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -247,6 +326,32 @@ which simplifies to the trapezoid rule formula above.
 
 <br><br><br><br><br><br><br><br><br><br><br><br>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Ends once, middles twice
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+118
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\[
+T_3 = \frac{2}{2}\left[1 + 2(9) + 2(25) + 49\right] = 1 + 18 + 50 + 49 = 118
+\]
+
+The exact answer is 114, so we're 4 too high. The curve bends upward, so the straight tops of the trapezoids sit a little above it.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Summary
@@ -258,8 +363,6 @@ The trapezoid rule is still a **Riemann sum**, but it improves accuracy by:
 
 
 
-\newpage
-
 ## Definite Integrals and the Fundamental Theorem of Calculus
 
 So far you've been approximating totals from rates with rectangles and trapezoids. This part of the workbook goes with Chapter 4: what happens when you take that approximation to its limit, and how antiderivatives let you compute the result exactly.
@@ -270,10 +373,10 @@ So far you've been approximating totals from rates with rectangles and trapezoid
 
 Left, right, midpoint and trapezoid sums all estimate a total from a rate. They also let you reason about whether your estimate is too high or too low.
 
-In this section, we take the next conceptual step:
+Now we take it one step further:
 
-> **Riemann sums are a process.  
-> The definite integral is the result of that process.**
+> A Riemann sum is an estimate.  
+> The definite integral is where the estimates end up.
 
 ---
 
@@ -286,7 +389,7 @@ A Riemann sum is a structured way to approximate accumulation:
 3. Multiply rate by width
 4. Add all contributions
 
-This mirrors how environmental data are handled in practice: discrete measurements represent continuous processes.
+It's the same with field data. You have readings, and you need a total.
 
 ---
 
@@ -311,7 +414,7 @@ The **definite integral** is defined as:
 \sum_{i=1}^n f(x_i^*)\Delta x
 \]
 
-This definition formalizes accumulation with perfect resolution.
+It's the total you'd get if you could measure without ever missing anything.
 
 ---
 
@@ -329,7 +432,7 @@ means:
 
 ## Evaluating a Definite Integral (Step by Step)
 
-Before learning shortcut rules for integrals, it is essential to practice the **core process** used to evaluate a definite integral. This section will guide you through that process one step at a time, with checkpoints to help you reflect on what each step means.
+Let's do one slowly. There are checkpoints along the way so you can see if you're on track.
 
 ---
 
@@ -359,6 +462,29 @@ Consider the integral:
 - Function: __________________________  
 - Interval: __________________________
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+It's the bit between the integral sign and the \(dx\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(x^2\), from 1 to 4
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+- **Function:** \(f(x) = x^2\)
+- **Interval:** from \(x = 1\) (the bottom number) to \(x = 4\) (the top number)
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Step 2: Find an antiderivative
@@ -384,6 +510,32 @@ F(x) = \rule{6cm}{0.15mm}
 
 *(Do not include a constant of integration.)*
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What would you differentiate to get \(x^2\)? Start with \(x^3\). It's not quite right, so fix it.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(F(x) = \frac{x^3}{3}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The derivative of \(x^3\) is \(3x^2\). That's three times too big, so divide by 3:
+\[
+F(x) = \frac{x^3}{3}
+\]
+Check it: \(F'(x) = \frac{3x^2}{3} = x^2\).
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Step 3: Evaluate the antiderivative at the bounds
@@ -402,6 +554,30 @@ F(4) = \rule{6cm}{0.15mm}
 F(1) = \rule{6cm}{0.15mm}
 \]
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Put 4 in, then put 1 in.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(F(4) = \frac{64}{3}\) and \(F(1) = \frac{1}{3}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\[
+F(4) = \frac{4^3}{3} = \frac{64}{3} \qquad\qquad F(1) = \frac{1^3}{3} = \frac{1}{3}
+\]
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Step 4: Subtract to find the net accumulation
@@ -416,6 +592,30 @@ The value of the definite integral is found by subtracting:
 \[
 F(4) - F(1) = \rule{6cm}{0.15mm}
 \]
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Top minus bottom. They already have the same denominator.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+21
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\[
+F(4) - F(1) = \frac{64}{3} - \frac{1}{3} = \frac{63}{3} = 21
+\]
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -433,6 +633,30 @@ Your final answer represents the **total accumulated amount** of \(x^2\) from \(
 \[
 \rule{12cm}{0.15mm}
 \]
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Can \(x^2\) ever be negative?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It's positive, because \(x^2\) is never negative. Adding a \(C\) wouldn't change it.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**The sign:** \(x^2\) is above the axis the whole way from 1 to 4, so everything adds and nothing subtracts.
+
+**Adding \(C\):** you'd have \(\left(\frac{64}{3} + C\right) - \left(\frac{1}{3} + C\right)\). The \(C\)'s cancel, and you get 21 again.
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -459,6 +683,32 @@ When evaluating the definite integral, you would compute:
 \rule{12cm}{0.15mm}
 \]
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Open up the brackets.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It cancels, so a definite integral doesn't need one.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\[
+(F(4) + C) - (F(1) + C) = F(4) - F(1) + C - C = F(4) - F(1)
+\]
+
+A definite integral measures the *change* between two points. It doesn't matter where you started counting from.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ## Summary: The Evaluation Process
@@ -482,6 +732,30 @@ Evaluate the following using the same steps:
 
 <br><br><br><br><br><br><br><br><br><br>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What do you differentiate to get \(3x^2\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+8
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\[
+\int_0^2 3x^2\,dx = \left[x^3\right]_0^2 = 8 - 0 = 8
+\]
+
+</details>
+
+</details>
+
+</details>
+
+
 
 
 
@@ -501,7 +775,7 @@ Evaluate the following using the same steps:
 \int_a^b c f(x)\,dx = c\int_a^b f(x)\,dx
 \]
 
-Linearity reflects additive physical processes.
+Two taps running into one bath: add up what came out of each tap.
 
 ---
 
@@ -520,7 +794,7 @@ If \(a<c<b\),
 \int_a^b f(x)dx = -\int_b^a f(x)dx
 \]
 
-Direction matters.
+Going backwards undoes what you did going forwards.
 
 ---
 
@@ -530,7 +804,7 @@ Direction matters.
 \int_a^b c\,dx = c(b-a)
 \]
 
-This anchors integration to everyday reasoning.
+It's just rate × time.
 
 ---
 
@@ -581,6 +855,41 @@ Find net carbon exchange from \(t=1\) to \(t=4\).
 
 :::
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+One term at a time. What do you differentiate to get 7?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(F(t) = t^3 + 7t\), and the net exchange is 84 kg.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Antiderivative:**
+\[
+F(t) = t^3 + 7t
+\]
+
+**Evaluate:**
+\[
+\begin{aligned}
+F(4) &= 64 + 28 = 92 \\
+F(1) &= 1 + 7 = 8 \\
+F(4) - F(1) &= 92 - 8 = 84 \text{ kg}
+\end{aligned}
+\]
+The rate is in kg/hr and we integrated over hours, so the answer is in kg.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ## Conceptual Questions
@@ -588,6 +897,30 @@ Find net carbon exchange from \(t=1\) to \(t=4\).
 Why are Riemann sums a *process* rather than a final answer?
 
 <br><br><br><br><br><br><br><br>
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What happens if you use twice as many rectangles? Do you get the same number?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Every choice of \(n\) gives you a different estimate. The final answer is what they're all heading toward.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+A Riemann sum is something you *do*: choose \(n\), choose left, right or midpoint, and add up the rectangles. Change your mind about any of those and you get a different number.
+
+As \(n\) gets bigger, those numbers settle down to one value. That value is the definite integral.
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -600,6 +933,30 @@ Evaluate:
 
 <br><br><br><br><br><br><br><br>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Two terms, so two easy antiderivatives
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+16
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\[
+\int_0^2 (3x^2 + 4x)\,dx = \left[x^3 + 2x^2\right]_0^2 = (8 + 8) - 0 = 16
+\]
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Summary
@@ -609,13 +966,12 @@ Antiderivatives are a fast way to compute that change, but you still need to kno
 
 
 
-\newpage
-
 ## Practice: Properties of Definite Integrals & the Fundamental Theorem of Calculus
 
-These problems are designed to help you practice using the **properties of definite integrals** and the **Fundamental Theorem of Calculus** in a purposeful way.
+More practice with the **properties of definite integrals** and the **Fundamental Theorem of Calculus**.
 
 As you work, ask yourself:
+
 - Can I simplify this integral *before* computing?
 - Does the sign of the rate matter?
 - What does the result represent physically?
@@ -640,6 +996,57 @@ f(t) = 5t^2 - 4t + 6.
 
 3. Evaluate the integral.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Three terms, three easy integrals
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. \(5\int_0^2 t^2\,dt - 4\int_0^2 t\,dt + 6\int_0^2 1\,dt\) 2. The \(5t^2\) term, but only just 3. \(\frac{52}{3} \approx 17.3\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Let \(f(t)=5t^2-4t+6\).
+
+1. **Rewrite using linearity**
+\[
+\int_0^2 (5t^2-4t+6)\,dt
+=
+5\int_0^2 t^2\,dt
+-4\int_0^2 t\,dt
++6\int_0^2 1\,dt.
+\]
+Split into simpler integrals and pull constants out.
+
+2. **Largest contributor**
+They're closer than you'd think. \(5t^2\) gives \(\frac{40}{3} \approx 13.3\), \(-4t\) gives \(-8\), and the 6 gives 12. The \(t^2\) term wins, but only just. On a longer interval it would win easily, because \(t^2\) grows faster than the others.
+
+3. **Evaluate**
+\[
+\int_0^2 (5t^2-4t+6)\,dt
+=
+\left[\frac{5}{3}t^3-2t^2+6t\right]_0^2
+=
+\frac{40}{3}-8+12
+=
+\frac{52}{3}.
+\]
+Use an antiderivative and evaluate at the bounds (FTC Part II).
+
+---
+
+###
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### A2. Constant Multiple Rule
@@ -656,6 +1063,62 @@ N(t) = 12(0.5t^2 + 1)
 \int_0^3 N(t)\,dt.
 \]
 3. Interpret your answer, including units.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Take the 12 outside and leave it there until the end.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+90 mg
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(N(t)=12(0.5t^2+1)\) (mg/day)
+
+1. **Factor out the constant**
+\[
+\int_0^3 N(t)\,dt
+=
+12\int_0^3 (0.5t^2+1)\,dt.
+\]
+A constant multiplier can be pulled outside the integral.
+
+2. **Evaluate**
+\[
+12\int_0^3 (0.5t^2+1)\,dt
+=
+12\left[\frac{1}{6}t^3+t\right]_0^3
+=
+12\left(\frac{27}{6}+3\right)
+=
+12(7.5)
+=
+90.
+\]
+So,
+\[
+\int_0^3 N(t)\,dt = 90\ \text{mg}.
+\]
+Integrate the simpler expression first, then multiply by 12.
+
+3. **Interpretation (with units)**
+Total nutrient uptake over 3 days is **90 mg**.  
+Integrating mg/day over days gives mg (a total amount).
+
+---
+
+###
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -676,6 +1139,74 @@ as a sum of two simpler integrals.
 2. Evaluate each integral and compute the total carbon uptake over \([0,2]\).
 
 3. Interpret your result, including units.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Split off the 2. The exponential is its own antiderivative.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(4e^2 \approx 29.6\) kg
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(C(t)=4e^t+2\) (kg/day)
+
+1. **Rewrite as a sum**
+
+\[
+\int_0^2 (4e^t+2)\,dt
+=
+4\int_0^2 e^t\,dt
++
+2\int_0^2 1\,dt.
+\]
+
+Use linearity to split the exponential part from the constant part.
+
+2. **Evaluate and total**
+
+\[
+4\int_0^2 e^t\,dt
+=
+4\left[e^t\right]_0^2
+=
+4(e^2-1),
+\qquad
+2\int_0^2 1\,dt
+=
+2[t]_0^2
+=
+4.
+\]
+Total:
+\[
+\int_0^2 (4e^t+2)\,dt
+=
+4(e^2-1)+4
+=
+4e^2.
+\]
+
+\(\int e^t dt=e^t\) and \(\int 1 dt=t\).
+
+3. **Interpretation (with units)**
+Total carbon uptake over \([0,2]\) is **\(4e^2\) kg** (approximately \(29.6\) kg).  
+A rate in kg/day integrated over days gives total kg.
+
+---
+
+###
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -700,6 +1231,65 @@ g(t) = 4e^{t} + 2.
 
 3. Explain why exponential rates can produce much larger accumulation even over short time intervals.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You did the second one in A3.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+12 and about 29.6. The exponential one wins.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(f(t)=4t+2\), \(g(t)=4e^t+2\) on \([0,2]\)
+
+1. **Compute both totals**
+
+\[
+\int_0^2 f(t)\,dt
+=
+\int_0^2 (4t+2)\,dt
+=
+\left[2t^2+2t\right]_0^2
+=
+8+4
+=
+12.
+\]
+
+\[
+\int_0^2 g(t)\,dt
+=
+\int_0^2 (4e^t+2)\,dt
+=
+4e^2
+\approx 29.6.
+\]
+
+Use FTC Part II to evaluate each definite integral.
+
+2. **Which is greater?**
+The exponential process \(g(t)\) produces greater accumulation.  
+Exponential growth accelerates, so the area under the curve increases quickly.
+
+3. **Why exponential can be much larger**
+Because \(e^t\) increases at an increasing rate (its slope increases as \(t\) increases), the accumulated area grows faster than for a linear rate.  
+A “steepening” rate creates disproportionately more area toward the right end of the interval.
+
+---
+
+###
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Concept Check (Exponential Rates)
@@ -708,6 +1298,35 @@ Without computing:
 
 - How does the *shape* of \(e^t\) influence accumulation compared to a linear rate?
 - What happens to the accumulation if the interval length increases slightly?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Draw a straight line and an exponential on the same axes. Where's most of the area?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It bends upward, so most of the area is near the end. Making the interval a bit longer adds a lot.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+- **Shape effect:** Since \(e^t\) curves upward (increasing slope), the accumulation grows faster than a linear rate that increases at a constant slope.  
+- **Slightly longer interval:** A small increase in interval length adds a disproportionately large amount of accumulation because the rate is much larger near the right endpoint.
+
+---
+
+
+
+###
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -729,6 +1348,95 @@ R(t) = 6 - 2t
    - total nutrient removal  
    - net nutrient change on \([0,5]\)
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+When is \(6 - 2t\) equal to zero?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+In: 9 kg. Out: 4 kg. Net: a gain of 5 kg.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(R(t)=6-2t\) (kg/day)
+
+1. **When positive/negative**
+\[
+6-2t>0 \Rightarrow t<3,
+\quad
+6-2t<0 \Rightarrow t>3,
+\quad
+R(3)=0.
+\]
+Solve \(R(t)=0\) to find the sign-change time.
+
+2. **Sketch (description)**
+A straight line with intercept \(R(0)=6\), slope \(-2\), crossing the \(t\)-axis at \(t=3\).  
+Linear rate decreases steadily and crosses zero once.
+
+3. **Split the integral**
+
+\[
+\int_0^5 R(t)\,dt
+=
+\int_0^3 (6-2t)\,dt
++
+\int_3^5 (6-2t)\,dt.
+\]
+
+Split where the rate changes sign to separate input vs removal.
+
+4. **Compute input, removal, net**
+Total input (where \(R>0\)):
+\[
+\int_0^3 (6-2t)\,dt
+=
+\left[6t-t^2\right]_0^3
+=
+18-9
+=
+9\ \text{kg}.
+\]
+
+Net change on \([0,5]\):
+\[
+\int_0^5 (6-2t)\,dt
+=
+\left[6t-t^2\right]_0^5
+=
+30-25
+=
+5\ \text{kg}.
+\]
+
+Total removal (magnitude of negative part):
+\[
+\text{removal} = 9-5 = 4\ \text{kg}.
+\]
+(Equivalently, \(\int_3^5 (6-2t)\,dt=-4\) kg, so removal is \(4\) kg.)  
+Net = input − removal, and the negative integral gives the signed removal.
+
+---
+
+###
+
+```{r wb-wetland, fig.cap="Gains until day 3, losses after that.", fig.alt="Straight line falling from 6 to negative 4 over 5 days. The area above the axis up to day 3 is shaded green and the area below it from day 3 to day 5 is shaded red.", echo=FALSE, fig.height=4}
+f <- function(x) 6 - 2*x + 0*x
+z <- seq(0, 5, length.out = 600); plot(NA, xlim = c(0, 5), ylim = range(0, f(seq(0, 5, length.out = 600))), xlab = "Time (days)", ylab = "Net flux (kg/day)")
+polygon(c(0, z, 5), c(0, pmax(f(z), 0), 0), col = "#1a5e3a44", border = NA); polygon(c(0, z, 5), c(0, pmin(f(z), 0), 0), col = "#9a282044", border = NA)
+abline(h = 0, col = "gray40"); curve(f, 0, 5, n = 600, lwd = 3, col = "#1a4b8c", add = TRUE)
+```
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### B2. Same Net Change, Different Behavior
@@ -748,6 +1456,95 @@ g(t) = \sin\!\left(\frac{\pi t}{2}\right)
 1. Compute the net change for each system.
 2. Compare the *total* amount exchanged in each system.
 3. Explain how two systems can have the same net change but behave very differently.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+For the total, make every loss positive before you add.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Both nets are 0. The totals are 4 and \(\frac{8}{\pi} \approx 2.55\).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+System A: \(f(t)=2-t\)  
+System B: \(g(t)=\sin\left(\frac{\pi t}{2}\right)\) on \([0,4]\)
+
+1. **Net change**
+
+System A:
+
+\[
+\int_0^4 (2-t)\,dt
+=
+\left[2t-\frac{t^2}{2}\right]_0^4
+=
+8-8
+=
+0.
+\]
+
+System B:
+Let \(u=\frac{\pi t}{2}\), so \(dt=\frac{2}{\pi}du\), and \(t:0\to 4\) maps to \(u:0\to 2\pi\):
+\[
+\int_0^4 \sin\left(\frac{\pi t}{2}\right)\,dt
+=
+\frac{2}{\pi}\int_0^{2\pi}\sin(u)\,du
+=
+\frac{2}{\pi}\left[-\cos(u)\right]_0^{2\pi}
+=
+0.
+\]
+Net change is the signed area; both cancel to zero.
+
+2. **Total amount exchanged**
+System A:
+Positive on \([0,2]\), negative on \([2,4]\).
+\[
+\text{Total exchange}=\int_0^2 (2-t)\,dt + \int_2^4 (t-2)\,dt = 2+2=4.
+\]
+
+System B:
+Over one full period, positive on \([0,2]\), negative on \([2,4]\), and symmetric:
+\[
+\text{Total exchange}=\int_0^4 \left|\sin\left(\frac{\pi t}{2}\right)\right|dt
+=
+2\int_0^2 \sin\left(\frac{\pi t}{2}\right)dt
+=
+2\cdot \frac{2}{\pi}\int_0^\pi \sin(u)\,du
+=
+2\cdot \frac{2}{\pi}\cdot 2
+=
+\frac{8}{\pi}.
+\]
+So System A has total exchange \(4\), System B has total exchange \(\frac{8}{\pi}\approx 2.55\).  
+“Total exchanged” means integrate the absolute value (or add magnitudes of positive/negative parts).
+
+3. **Explanation**
+They can have the same net change because gains and losses cancel, even if the timing and magnitude of exchanges differ.  
+Net change compresses all behavior into one signed number, hiding internal variability.
+
+---
+
+
+
+###
+
+```{r wb-twosystems, fig.cap="Both systems have a net change of zero.", fig.alt="Two graphs over 4 time units. System A is a straight line falling from 2 to negative 2. System B is one full sine wave between 1 and negative 1. In both, the shaded area above the axis matches the shaded area below it.", echo=FALSE, fig.width=8, fig.height=3.8}
+op <- par(mfrow = c(1, 2), mar = c(4, 4, 2, 1)); z <- seq(0, 4, 0.01)
+for (k in 1:2) { y <- if (k == 1) 2 - z else sin(pi*z/2); plot(z, y, type = "n", ylim = c(-2, 2), xlab = "t", ylab = "Rate", main = c("System A", "System B")[k]); polygon(c(0, z, 4), c(0, pmax(y, 0), 0), col = "#1a5e3a44", border = NA); polygon(c(0, z, 4), c(0, pmin(y, 0), 0), col = "#9a282044", border = NA); abline(h = 0, col = "gray40"); lines(z, y, lwd = 3, col = "#1a4b8c") }
+par(op)
+```
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -771,6 +1568,60 @@ A(x) = \int_1^x r(t)\,dt.
 3. Explain what \(A'(x)\) represents.
 4. State the units of \(A(x)\).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Integrate from 1 up to \(x\). The \(x\) stays in your answer.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(A(x) = \frac{3}{2}x^2 + 2x - \frac{7}{2}\), and \(A(4) = 28.5\) kg
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(r(t)=3t+2\) (kg/hr), \(A(x)=\int_1^x r(t)\,dt\)
+
+1. **Explicit formula**
+\[
+A(x)=\int_1^x (3t+2)\,dt
+=
+\left[\frac{3}{2}t^2+2t\right]_1^x
+=
+\left(\frac{3}{2}x^2+2x\right)-\left(\frac{3}{2}+2\right)
+=
+\frac{3}{2}x^2+2x-\frac{7}{2}.
+\]
+Build \(A(x)\) by integrating and subtracting the value at the lower limit.
+
+2. **Compute \(A(4)\)**
+\[
+A(4)=\frac{3}{2}(16)+8-\frac{7}{2}=24+8-3.5=28.5=\frac{57}{2}.
+\]
+Plug \(x=4\) into your explicit accumulation function.
+
+3. **Meaning of \(A'(x)\)**
+\[
+A'(x)=r(x)=3x+2.
+\]
+FTC Part I says the derivative of the accumulation is the original rate.
+
+4. **Units of \(A(x)\)**
+Kilograms (kg).  
+Integrating kg/hr over hours gives kg.
+
+---
+
+###
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### C2. Interpreting Accumulation Without Computing
@@ -780,6 +1631,37 @@ Based on the behavior of the rate function:
 - Where would the accumulation function increase most rapidly?
 - Where would it be concave up?
 - What would a flat section of the accumulation function represent?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The slope of \(A\) is \(r\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Where the rate is biggest, where the rate is going up, and where the rate is zero
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+- **Increase most rapidly:** Where the rate is largest (largest \(r(t)\)).  
+- **Concave up:** Where the rate is increasing (where \(r'(t)>0\)).  
+- **Flat section:** Where the rate is zero (no accumulation).  
+Slope of accumulation is the rate; concavity depends on whether the rate is increasing/decreasing.
+
+---
+
+
+
+###
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -798,6 +1680,72 @@ f(t) = t^2 - 4t.
    - using an antiderivative and FTC Part II
 3. Explain why both approaches give the same result.
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Factor it: \(t(t - 4)\)
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(-\frac{25}{3} \approx -8.3\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\(f(t)=t^2-4t\)
+
+1. **Where positive/negative**
+\[
+t^2-4t=t(t-4).
+\]
+So \(f(t)<0\) on \((0,4)\), \(f(t)>0\) on \((4,\infty)\) (and \(f=0\) at \(t=0,4\)).  
+Factor to find zeros and test intervals.
+
+2. **Net change on \([0,5]\)**
+
+**Split at sign change \(t=4\):**
+\[
+\int_0^5 (t^2-4t)\,dt
+=
+\int_0^4 (t^2-4t)\,dt+\int_4^5 (t^2-4t)\,dt.
+\]
+(First part negative, second part positive.)
+
+**FTC Part II (direct):**
+\[
+\int_0^5 (t^2-4t)\,dt
+=
+\left[\frac{t^3}{3}-2t^2\right]_0^5
+=
+\frac{125}{3}-50
+=
+-\frac{25}{3}.
+\]
+Both methods compute the same signed area; splitting just reveals the negative vs positive contributions.
+
+3. **Why both match**
+Splitting the interval doesn’t change the total signed area; it only separates it into pieces that add back to the same value.  
+Additivity guarantees the split-integral sum equals the original integral.
+
+---
+
+##
+
+```{r wb-d1, fig.cap="A big loss, and then a small gain.", fig.alt="Parabola below the axis from 0 to 4, shaded red, and above it from 4 to 5, shaded green.", echo=FALSE, fig.height=4}
+f <- function(x) x^2 - 4*x + 0*x
+z <- seq(0, 5, length.out = 600); plot(NA, xlim = c(0, 5), ylim = range(0, f(seq(0, 5, length.out = 600))), xlab = "t", ylab = "f(t)")
+polygon(c(0, z, 5), c(0, pmax(f(z), 0), 0), col = "#1a5e3a44", border = NA); polygon(c(0, z, 5), c(0, pmin(f(z), 0), 0), col = "#9a282044", border = NA)
+abline(h = 0, col = "gray40"); curve(f, 0, 5, n = 600, lwd = 3, col = "#1a4b8c", add = TRUE)
+```
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 
@@ -809,6 +1757,44 @@ Answer in complete sentences.
 2. When is it useful to split an integral before computing it?
 3. Can a system experience large total exchange but small net change? Explain.
 4. What information does a definite integral **not** provide on its own?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+For question 3, think about your bank account.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. You keep refining it. 2. When the sign changes. 3. Yes, if gains and losses cancel. 4. When things happened.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. **Riemann sums as a process**
+Because you refine the partition (increase \(n\)) to make the approximation converge to the exact integral.  
+
+2. **When to split an integral**
+When the function changes sign, changes behavior, or the interval is naturally broken into segments with known information.  
+
+3. **Large exchange but small net change**
+Yes. Large positive and negative contributions can nearly cancel, producing a small net change.  
+
+4. **What a definite integral does not provide**
+It does not show *when* changes happen within the interval, only the total signed accumulation.  
+
+---
+
+
+
+###
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -852,6 +1838,57 @@ Compute:
 \int_{0}^{4} [3p(x) - 2q(x)]\,dx
 \]
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+For question 2, how long is the interval from \(-1\) to 3?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. 2 2. \(-9\) 3. \(-2\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+1. \[
+\int_{2}^{6}[f(x)+g(x)]dx
+=
+\int_{2}^{6}f(x)dx+\int_{2}^{6}g(x)dx
+=
+5+(-3)=2.
+\]
+Add the given integral values using linearity.
+
+2. \[
+\int_{-1}^{3}[h(x)-4]dx
+=
+\int_{-1}^{3}h(x)dx-\int_{-1}^{3}4\,dx
+=
+7-4(3-(-1))=7-16=-9.
+\]
+Treat the constant as \(4\cdot 1\) and use \(\int_a^b 1\,dx=b-a\).
+
+3. \[
+\int_{0}^{4}[3p(x)-2q(x)]dx
+=
+3\int_{0}^{4}p(x)dx-2\int_{0}^{4}q(x)dx
+=
+3(6)-2(10)=18-20=-2.
+\]
+Pull out constants, then combine.
+
+---
+
+###
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### E2. Constant Multiple Rule
@@ -875,6 +1912,44 @@ find:
 \[
 \int_{-2}^{2} \tfrac{1}{3} f(x)\,dx
 \]
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The constant can wait outside.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+4. \(-12\) 5. 3
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+4. \[
+\int_{1}^{5}6r(x)\,dx=6\int_{1}^{5}r(x)\,dx=6(-2)=-12.
+\]
+Constants factor out of integrals.
+
+5. \[
+\int_{-2}^{2}\frac{1}{3}f(x)\,dx
+=
+\frac{1}{3}\int_{-2}^{2}f(x)\,dx
+=
+\frac{1}{3}\cdot 9=3.
+\]
+Multiply the known integral by \(\frac{1}{3}\).
+
+---
+
+###
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -904,6 +1979,48 @@ Determine:
 \int_{2}^{4} g(x)\,dx
 \]
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+For question 7, you know the whole and one of the pieces.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+6. 3 7. 4
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+6. \[
+\int_{0}^{7}f(x)\,dx
+=
+\int_{0}^{3}f(x)\,dx+\int_{3}^{7}f(x)\,dx
+=
+4+(-1)=3.
+\]
+Add the pieces over adjacent intervals.
+
+7. \[
+\int_{2}^{4}g(x)\,dx
+=
+\int_{1}^{4}g(x)\,dx-\int_{1}^{2}g(x)\,dx
+=
+6-2=4.
+\]
+Use additivity by subtraction to isolate the missing interval.
+
+---
+
+###
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### E4. Combining Multiple Properties
@@ -932,558 +2049,18 @@ Find:
 \int_{-4}^{4} [-h(x)]\,dx
 \]
 
----
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-### E5. Conceptual (No Computation Required)
+Put the pieces together first. Then deal with the numbers.
 
-10. Without evaluating any integrals, explain **why**  
-\[
-\int_{a}^{b} [f(x) + c]\,dx
-\]  
-can always be written as the sum of **two simpler integrals**.  
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
 
-What does each part represent?
+8. 9 9. \(-2\)
 
-
-## Practice Set F: Indefinite Integrals
-
-For each problem, find the **most general antiderivative**.  
-Be sure to include the **constant of integration** \(C\).
-
----
-
-### F1. Polynomial Function
-
-Evaluate:
-\[
-\int (4x^3 - 6x + 5)\,dx
-\]
-
----
-
-### F2. Constant Multiple and Power Rule
-
-Evaluate:
-\[
-\int 7x^{1/2}\,dx
-\]
-
----
-
-### F3. Exponential Function
-
-Evaluate:
-\[
-\int 3e^{x}\,dx
-\]
-
----
-
-### F4. Trigonometric Function (Sine)
-
-Evaluate:
-\[
-\int \sin x\,dx
-\]
-
----
-
-### F5. Trigonometric Function (Cosine)
-
-Evaluate:
-\[
-\int 5\cos x\,dx
-\]
-
----
-
-
-
-
-
-
-
-
-
-
-
-
-
-<details open>
-<summary><strong>Click to Unlock Solutions</strong></summary>
-
-<div id="sol_set1" hidden markdown="1" style="margin-top:0.75rem;">
-
-
-## Answer Key
-
----
-
-## Practice Set A: Linearity and Constants
-
-### A1. Using Linearity
-
-Let \(f(t)=5t^2-4t+6\).
-
-1. **Rewrite using linearity**
-\[
-\int_0^2 (5t^2-4t+6)\,dt
-=
-5\int_0^2 t^2\,dt
--4\int_0^2 t\,dt
-+6\int_0^2 1\,dt.
-\]
-**Guidance:** Split into simpler integrals and pull constants out.
-
-2. **Largest contributor**
-The term \(5t^2\).  
-**Guidance:** On \([0,2]\), \(t^2\) grows faster than \(t\) or a constant, so it tends to dominate.
-
-3. **Evaluate**
-\[
-\int_0^2 (5t^2-4t+6)\,dt
-=
-\left[\frac{5}{3}t^3-2t^2+6t\right]_0^2
-=
-\frac{40}{3}-8+12
-=
-\frac{52}{3}.
-\]
-**Guidance:** Use an antiderivative and evaluate at the bounds (FTC Part II).
-
----
-
-### A2. Constant Multiple Rule
-
-\(N(t)=12(0.5t^2+1)\) (mg/day)
-
-1. **Factor out the constant**
-\[
-\int_0^3 N(t)\,dt
-=
-12\int_0^3 (0.5t^2+1)\,dt.
-\]
-**Guidance:** A constant multiplier can be pulled outside the integral.
-
-2. **Evaluate**
-\[
-12\int_0^3 (0.5t^2+1)\,dt
-=
-12\left[\frac{1}{6}t^3+t\right]_0^3
-=
-12\left(\frac{27}{6}+3\right)
-=
-12(7.5)
-=
-90.
-\]
-So,
-\[
-\int_0^3 N(t)\,dt = 90\ \text{mg}.
-\]
-**Guidance:** Integrate the simpler expression first, then multiply by 12.
-
-3. **Interpretation (with units)**
-Total nutrient uptake over 3 days is **90 mg**.  
-**Guidance:** Integrating mg/day over days gives mg (a total amount).
-
----
-
-### A3. Accumulation with an Exponential Rate
-
-\(C(t)=4e^t+2\) (kg/day)
-
-1. **Rewrite as a sum**
-
-\[
-\int_0^2 (4e^t+2)\,dt
-=
-4\int_0^2 e^t\,dt
-+
-2\int_0^2 1\,dt.
-\]
-
-**Guidance:** Use linearity to split the exponential part from the constant part.
-
-2. **Evaluate and total**
-
-\[
-4\int_0^2 e^t\,dt
-=
-4\left[e^t\right]_0^2
-=
-4(e^2-1),
-\qquad
-2\int_0^2 1\,dt
-=
-2[t]_0^2
-=
-4.
-\]
-Total:
-\[
-\int_0^2 (4e^t+2)\,dt
-=
-4(e^2-1)+4
-=
-4e^2.
-\]
-
-**Guidance:** \(\int e^t dt=e^t\) and \(\int 1 dt=t\).
-
-3. **Interpretation (with units)**
-Total carbon uptake over \([0,2]\) is **\(4e^2\) kg** (approximately \(29.6\) kg).  
-**Guidance:** A rate in kg/day integrated over days gives total kg.
-
----
-
-### A4. Comparing Exponential and Linear Growth
-
-\(f(t)=4t+2\), \(g(t)=4e^t+2\) on \([0,2]\)
-
-1. **Compute both totals**
-
-\[
-\int_0^2 f(t)\,dt
-=
-\int_0^2 (4t+2)\,dt
-=
-\left[2t^2+2t\right]_0^2
-=
-8+4
-=
-12.
-\]
-
-\[
-\int_0^2 g(t)\,dt
-=
-\int_0^2 (4e^t+2)\,dt
-=
-4e^2
-\approx 29.6.
-\]
-
-**Guidance:** Use FTC Part II to evaluate each definite integral.
-
-2. **Which is greater?**
-The exponential process \(g(t)\) produces greater accumulation.  
-**Guidance:** Exponential growth accelerates, so the area under the curve increases quickly.
-
-3. **Why exponential can be much larger**
-Because \(e^t\) increases at an increasing rate (its slope increases as \(t\) increases), the accumulated area grows faster than for a linear rate.  
-**Guidance:** A “steepening” rate creates disproportionately more area toward the right end of the interval.
-
----
-
-### Concept Check (Exponential Rates): No Computation
-
-- **Shape effect:** Since \(e^t\) curves upward (increasing slope), the accumulation grows faster than a linear rate that increases at a constant slope.  
-- **Slightly longer interval:** A small increase in interval length adds a disproportionately large amount of accumulation because the rate is much larger near the right endpoint.
-
----
-
-## Practice Set B: Signed Accumulation and Additivity
-
-### B1. Positive vs. Negative Contributions
-
-\(R(t)=6-2t\) (kg/day)
-
-1. **When positive/negative**
-\[
-6-2t>0 \Rightarrow t<3,
-\quad
-6-2t<0 \Rightarrow t>3,
-\quad
-R(3)=0.
-\]
-**Guidance:** Solve \(R(t)=0\) to find the sign-change time.
-
-2. **Sketch (description)**
-A straight line with intercept \(R(0)=6\), slope \(-2\), crossing the \(t\)-axis at \(t=3\).  
-**Guidance:** Linear rate decreases steadily and crosses zero once.
-
-3. **Split the integral**
-
-\[
-\int_0^5 R(t)\,dt
-=
-\int_0^3 (6-2t)\,dt
-+
-\int_3^5 (6-2t)\,dt.
-\]
-
-**Guidance:** Split where the rate changes sign to separate input vs removal.
-
-4. **Compute input, removal, net**
-Total input (where \(R>0\)):
-\[
-\int_0^3 (6-2t)\,dt
-=
-\left[6t-t^2\right]_0^3
-=
-18-9
-=
-9\ \text{kg}.
-\]
-
-Net change on \([0,5]\):
-\[
-\int_0^5 (6-2t)\,dt
-=
-\left[6t-t^2\right]_0^5
-=
-30-25
-=
-5\ \text{kg}.
-\]
-
-Total removal (magnitude of negative part):
-\[
-\text{removal} = 9-5 = 4\ \text{kg}.
-\]
-(Equivalently, \(\int_3^5 (6-2t)\,dt=-4\) kg, so removal is \(4\) kg.)  
-**Guidance:** Net = input − removal, and the negative integral gives the signed removal.
-
----
-
-### B2. Same Net Change, Different Behavior
-
-System A: \(f(t)=2-t\)  
-System B: \(g(t)=\sin\left(\frac{\pi t}{2}\right)\) on \([0,4]\)
-
-1. **Net change**
-
-System A:
-
-\[
-\int_0^4 (2-t)\,dt
-=
-\left[2t-\frac{t^2}{2}\right]_0^4
-=
-8-8
-=
-0.
-\]
-
-System B:
-Let \(u=\frac{\pi t}{2}\), so \(dt=\frac{2}{\pi}du\), and \(t:0\to 4\) maps to \(u:0\to 2\pi\):
-\[
-\int_0^4 \sin\left(\frac{\pi t}{2}\right)\,dt
-=
-\frac{2}{\pi}\int_0^{2\pi}\sin(u)\,du
-=
-\frac{2}{\pi}\left[-\cos(u)\right]_0^{2\pi}
-=
-0.
-\]
-**Guidance:** Net change is the signed area; both cancel to zero.
-
-2. **Total amount exchanged**
-System A:
-Positive on \([0,2]\), negative on \([2,4]\).
-\[
-\text{Total exchange}=\int_0^2 (2-t)\,dt + \int_2^4 (t-2)\,dt = 2+2=4.
-\]
-
-System B:
-Over one full period, positive on \([0,2]\), negative on \([2,4]\), and symmetric:
-\[
-\text{Total exchange}=\int_0^4 \left|\sin\left(\frac{\pi t}{2}\right)\right|dt
-=
-2\int_0^2 \sin\left(\frac{\pi t}{2}\right)dt
-=
-2\cdot \frac{2}{\pi}\int_0^\pi \sin(u)\,du
-=
-2\cdot \frac{2}{\pi}\cdot 2
-=
-\frac{8}{\pi}.
-\]
-So System A has total exchange \(4\), System B has total exchange \(\frac{8}{\pi}\approx 2.55\).  
-**Guidance:** “Total exchanged” means integrate the absolute value (or add magnitudes of positive/negative parts).
-
-3. **Explanation**
-They can have the same net change because gains and losses cancel, even if the timing and magnitude of exchanges differ.  
-**Guidance:** Net change compresses all behavior into one signed number, hiding internal variability.
-
----
-
-## Practice Set C: Accumulation Functions (FTC Part I)
-
-### C1. Building an Accumulation Function
-
-\(r(t)=3t+2\) (kg/hr), \(A(x)=\int_1^x r(t)\,dt\)
-
-1. **Explicit formula**
-\[
-A(x)=\int_1^x (3t+2)\,dt
-=
-\left[\frac{3}{2}t^2+2t\right]_1^x
-=
-\left(\frac{3}{2}x^2+2x\right)-\left(\frac{3}{2}+2\right)
-=
-\frac{3}{2}x^2+2x-\frac{7}{2}.
-\]
-**Guidance:** Build \(A(x)\) by integrating and subtracting the value at the lower limit.
-
-2. **Compute \(A(4)\)**
-\[
-A(4)=\frac{3}{2}(16)+8-\frac{7}{2}=24+8-3.5=28.5=\frac{57}{2}.
-\]
-**Guidance:** Plug \(x=4\) into your explicit accumulation function.
-
-3. **Meaning of \(A'(x)\)**
-\[
-A'(x)=r(x)=3x+2.
-\]
-**Guidance:** FTC Part I says the derivative of the accumulation is the original rate.
-
-4. **Units of \(A(x)\)**
-Kilograms (kg).  
-**Guidance:** Integrating kg/hr over hours gives kg.
-
----
-
-### C2. Interpreting Accumulation Without Computing
-
-- **Increase most rapidly:** Where the rate is largest (largest \(r(t)\)).  
-- **Concave up:** Where the rate is increasing (where \(r'(t)>0\)).  
-- **Flat section:** Where the rate is zero (no accumulation).  
-**Guidance:** Slope of accumulation is the rate; concavity depends on whether the rate is increasing/decreasing.
-
----
-
-## Practice Set D: Evaluating Definite Integrals Using FTC Part II
-
-### D1. Two Approaches to Net Change
-
-\(f(t)=t^2-4t\)
-
-1. **Where positive/negative**
-\[
-t^2-4t=t(t-4).
-\]
-So \(f(t)<0\) on \((0,4)\), \(f(t)>0\) on \((4,\infty)\) (and \(f=0\) at \(t=0,4\)).  
-**Guidance:** Factor to find zeros and test intervals.
-
-2. **Net change on \([0,5]\)**
-
-**Split at sign change \(t=4\):**
-\[
-\int_0^5 (t^2-4t)\,dt
-=
-\int_0^4 (t^2-4t)\,dt+\int_4^5 (t^2-4t)\,dt.
-\]
-(First part negative, second part positive.)
-
-**FTC Part II (direct):**
-\[
-\int_0^5 (t^2-4t)\,dt
-=
-\left[\frac{t^3}{3}-2t^2\right]_0^5
-=
-\frac{125}{3}-50
-=
--\frac{25}{3}.
-\]
-**Guidance:** Both methods compute the same signed area; splitting just reveals the negative vs positive contributions.
-
-3. **Why both match**
-Splitting the interval doesn’t change the total signed area; it only separates it into pieces that add back to the same value.  
-**Guidance:** Additivity guarantees the split-integral sum equals the original integral.
-
----
-
-## Conceptual Reflection (Sample Strong Answers)
-
-1. **Riemann sums as a process**
-Because you refine the partition (increase \(n\)) to make the approximation converge to the exact integral.  
-
-2. **When to split an integral**
-When the function changes sign, changes behavior, or the interval is naturally broken into segments with known information.  
-
-3. **Large exchange but small net change**
-Yes. Large positive and negative contributions can nearly cancel, producing a small net change.  
-
-4. **What a definite integral does not provide**
-It does not show *when* changes happen within the interval, only the total signed accumulation.  
-
----
-
-## Practice Set E
-
-### E1. Linearity (Sum and Difference)
-
-1. \[
-\int_{2}^{6}[f(x)+g(x)]dx
-=
-\int_{2}^{6}f(x)dx+\int_{2}^{6}g(x)dx
-=
-5+(-3)=2.
-\]
-**Guidance:** Add the given integral values using linearity.
-
-2. \[
-\int_{-1}^{3}[h(x)-4]dx
-=
-\int_{-1}^{3}h(x)dx-\int_{-1}^{3}4\,dx
-=
-7-4(3-(-1))=7-16=-9.
-\]
-**Guidance:** Treat the constant as \(4\cdot 1\) and use \(\int_a^b 1\,dx=b-a\).
-
-3. \[
-\int_{0}^{4}[3p(x)-2q(x)]dx
-=
-3\int_{0}^{4}p(x)dx-2\int_{0}^{4}q(x)dx
-=
-3(6)-2(10)=18-20=-2.
-\]
-**Guidance:** Pull out constants, then combine.
-
----
-
-### E2. Constant Multiple Rule
-
-4. \[
-\int_{1}^{5}6r(x)\,dx=6\int_{1}^{5}r(x)\,dx=6(-2)=-12.
-\]
-**Guidance:** Constants factor out of integrals.
-
-5. \[
-\int_{-2}^{2}\frac{1}{3}f(x)\,dx
-=
-\frac{1}{3}\int_{-2}^{2}f(x)\,dx
-=
-\frac{1}{3}\cdot 9=3.
-\]
-**Guidance:** Multiply the known integral by \(\frac{1}{3}\).
-
----
-
-### E3. Additivity Over Intervals
-
-6. \[
-\int_{0}^{7}f(x)\,dx
-=
-\int_{0}^{3}f(x)\,dx+\int_{3}^{7}f(x)\,dx
-=
-4+(-1)=3.
-\]
-**Guidance:** Add the pieces over adjacent intervals.
-
-7. \[
-\int_{2}^{4}g(x)\,dx
-=
-\int_{1}^{4}g(x)\,dx-\int_{1}^{2}g(x)\,dx
-=
-6-2=4.
-\]
-**Guidance:** Use additivity by subtraction to isolate the missing interval.
-
----
-
-### E4. Combining Multiple Properties
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 8. First compute
 \[
@@ -1506,7 +2083,7 @@ Then
 9.
 \]
 
-**Guidance:** Use additivity to get \(\int f\), then linearity for \(2f+1\).
+Use additivity to get \(\int f\), then linearity for \(2f+1\).
 
 9. First
 \[
@@ -1516,23 +2093,90 @@ So
 \[
 \int_{-4}^{4}[-h(x)]dx=-\int_{-4}^{4}h(x)\,dx=-2.
 \]
-**Guidance:** Add the two halves, then apply the negative sign via the constant multiple rule.
+Add the two halves, then apply the negative sign via the constant multiple rule.
+
+---
+
+###
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
 ### E5. Conceptual (No Computation Required)
 
+10. Without evaluating any integrals, explain **why**  
+\[
+\int_{a}^{b} [f(x) + c]\,dx
+\]  
+can always be written as the sum of **two simpler integrals**.  
+
+What does each part represent?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Where does the constant go?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+One integral for \(f\), and one for a rectangle that's \(c\) high
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
 10. \[
 \int_a^b [f(x)+c]\,dx=\int_a^b f(x)\,dx+\int_a^b c\,dx
 \]
 where the first term is the accumulation from the varying part and the second term is the constant background contribution \(c(b-a)\).  
-**Guidance:** Linearity lets you separate “variable accumulation” from “constant accumulation.”
+Linearity lets you separate “variable accumulation” from “constant accumulation.”
+
+
+
+
+
+###
+
+</details>
+
+</details>
+
+</details>
+
 
 
 ## Practice Set F: Indefinite Integrals
 
+For each problem, find the **most general antiderivative**.  
+Be sure to include the **constant of integration** \(C\).
+
+---
 
 ### F1. Polynomial Function
+
+Evaluate:
+\[
+\int (4x^3 - 6x + 5)\,dx
+\]
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Add one to the power and divide by the new power.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(x^4 - 3x^2 + 5x + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \[
 \int (4x^3 - 6x + 5)\,dx
@@ -1540,11 +2184,40 @@ where the first term is the accumulation from the varying part and the second te
 x^4 - 3x^2 + 5x + C.
 \]
 
-**Guidance:** Apply the power rule term-by-term and add the constant of integration.
+Apply the power rule term-by-term and add the constant of integration.
+
+---
+
+###
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
 ### F2. Constant Multiple and Power Rule
+
+Evaluate:
+\[
+\int 7x^{1/2}\,dx
+\]
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+\(\frac{1}{2} + 1 = \frac{3}{2}\). Dividing by \(\frac{3}{2}\) is the same as multiplying by what?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\frac{14}{3}x^{3/2} + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \[
 \int 7x^{1/2}\,dx
@@ -1552,11 +2225,40 @@ x^4 - 3x^2 + 5x + C.
 \frac{14}{3}x^{3/2} + C.
 \]
 
-**Guidance:** Pull out the constant and increase the exponent by one.
+Pull out the constant and increase the exponent by one.
+
+---
+
+###
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
 ### F3. Exponential Function
+
+Evaluate:
+\[
+\int 3e^{x}\,dx
+\]
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+This one's a gift.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(3e^x + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \[
 \int 3e^{x}\,dx
@@ -1564,11 +2266,40 @@ x^4 - 3x^2 + 5x + C.
 3e^{x} + C.
 \]
 
-**Guidance:** The exponential function \(e^x\) is its own derivative.
+The exponential function \(e^x\) is its own derivative.
+
+---
+
+###
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
 ### F4. Trigonometric Function (Sine)
+
+Evaluate:
+\[
+\int \sin x\,dx
+\]
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+The derivative of \(\cos x\) is \(-\sin x\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(-\cos x + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \[
 \int \sin x\,dx
@@ -1576,11 +2307,56 @@ x^4 - 3x^2 + 5x + C.
 -\cos x + C.
 \]
 
-**Guidance:** The derivative of \(-\cos x\) is \(\sin x\).
+The derivative of \(-\cos x\) is \(\sin x\).
+
+---
+
+###
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
 ### F5. Trigonometric Function (Cosine)
+
+Evaluate:
+\[
+\int 5\cos x\,dx
+\]
+
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+Every answer is now with its question. Open the hint, then the answer, then the full solution.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What do you differentiate to get \(\cos x\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(5\sin x + C\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \[
 \int 5\cos x\,dx
@@ -1588,41 +2364,16 @@ x^4 - 3x^2 + 5x + C.
 5\sin x + C.
 \]
 
-**Guidance:** The antiderivative of \(\cos x\) is \(\sin x\), scaled by the constant.
+The antiderivative of \(\cos x\) is \(\sin x\), scaled by the constant.
 
 ---
 
-### Key Reminder
+</details>
 
-Always include the constant of integration \(C\), since indefinite integrals represent a family of functions.
+</details>
+
+</details>
 
 
-</div>
 
-<form onsubmit="unlock_set1(); return false;" id="gate_set1" style="margin-top:0.75rem;">
-  <input type="password" id="pwd_set1" placeholder="Enter password" aria-label="Answer key password">
-  <button type="submit">Unlock</button>
-  <span id="msg_set1" style="margin-left:0.5rem;" aria-live="polite"></span>
-</form>
 
-<script>
-function unlock_set1() {
-  var input = document.getElementById('pwd_set1');
-  var msg   = document.getElementById('msg_set1');
-  var sol   = document.getElementById('sol_set1');
-  var gate  = document.getElementById('gate_set1');
-  var pw    = (input.value || '').trim();
-  var det   = gate.closest('details'); if (det) det.open = true;
-
-  if (pw === 'redback') {
-    sol.hidden = false;
-    gate.hidden = true;
-    input.value = '';
-    msg.textContent = '';
-  } else {
-    msg.textContent = 'Stop guessing :) Ask a TA';
-    input.value = '';
-    input.focus();
-  }
-}
-</script>

@@ -431,3 +431,17 @@ hr {
 .book .book-body .page-wrapper .page-inner h1::before {
   content: none !important;
 }
+
+/* ---------- hint / answer / worked solution reveals ---------- */
+details.reveal {
+  border-left: 4px solid var(--blue-border);
+  background: var(--blue-light);
+  border-radius: var(--radius);
+  padding: 0.5rem 1rem;
+  margin: 0.75rem 0;
+}
+details.reveal > summary { font-weight: 700; cursor: pointer; color: var(--blue-dark); }
+details.reveal-answer { border-left-color: var(--amber-border); background: var(--amber-light); }
+details.reveal-answer > summary { color: var(--amber-dark); }
+details.reveal-solution { border-left-color: var(--green-border); background: #ffffff; }
+details.reveal-solution > summary { color: var(--green-dark); }

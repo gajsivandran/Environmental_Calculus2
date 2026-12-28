@@ -1,11 +1,12 @@
 # Week 1 In-Class: Riemann Sums → Derivatives → Antiderivatives
 
 This class session is structured around **three connected ideas**:
+
 1. Approximating accumulation using Riemann sums [FOCUS]  
 2. Practicing derivatives as rates of change  
 3. Previewing antiderivatives as a way to undo rates  
 
-The emphasis is on **reasoning, interpretation, and sketches**, not speed.
+Take your time. I care about your reasoning and your sketches more than how many you finish.
 
 ---
 
@@ -13,7 +14,7 @@ The emphasis is on **reasoning, interpretation, and sketches**, not speed.
 
 ### Environmental Context: Streamflow After a Storm {-}
 
-After a heavy rain event, the **streamflow** in a small watershed changes over the course of the day. Hydrologists model the streamflow rate \( q(t) \) (in cubic meters per hour) as a**piecewise linear function** of time \( t \) (in hours since the storm began).
+After a heavy rain event, the **streamflow** in a small watershed changes over the course of the day. Hydrologists model the streamflow rate \( q(t) \) (in cubic meters per hour) as a **piecewise linear function** of time \( t \) (in hours since the storm began).
 
 The streamflow is given by:
 
@@ -68,11 +69,62 @@ grid()
    - \(2 \le t < 6\)
    - \(6 \le t \le 8\)
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Look at the number in front of \(t\). Is it positive or negative? How big is it?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It rises steadily for 2 hours, jumps to 60, falls slowly until hour 6, and then falls twice as fast.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+\[
+q(t) =
+\begin{cases}
+20 + 10t, & 0 \le t < 2 \\
+60 - 5(t - 2), & 2 \le t < 6 \\
+40 - 10(t - 6), & 6 \le t \le 8
+\end{cases}
+\]
+
+1. **\(0 \le t < 2\)**  
+   Streamflow is **increasing linearly**:
+   - \(q(0)=20\) m\(^3\)/hr
+   - \(q(2^-)=20+10(2)=40\) m\(^3\)/hr  
+   Interpretation: runoff is building after the storm begins.
+
+2. **\(2 \le t < 6\)**  
+   Streamflow **decreases slowly and linearly**:
+   - \(q(2)=60\) m\(^3\)/hr
+   - \(q(6)=60-5(6-2)=40\) m\(^3\)/hr  
+   Interpretation: flow recedes after the peak.
+
+3. **\(6 \le t \le 8\)**  
+   Streamflow **decreases faster**:
+   - \(q(6)=40\) m\(^3\)/hr
+   - \(q(8)=40-10(8-6)=20\) m\(^3\)/hr  
+   Interpretation: returning toward baseline.
+
+---
+
+The function jumps at \(t = 2\). A jump at a single point has no width, so it doesn't change the area.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 #### B. Calculating Accumulated Water Volume {-}
 
-The **total volume of water** that flows past a point in the stream is given by the**area under the streamflow curve**.
+The **total volume of water** that flows past a point in the stream is given by the **area under the streamflow curve**.
 
 1. Explain why the area under \(q(t)\) represents total water volume. Use the units of the problem to back up your argument
 
@@ -84,16 +136,189 @@ The **total volume of water** that flows past a point in the stream is given by 
 
 3. Compute the total area under \(q(t)\) from \(t = 0\) to \(t = 8\).
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Cut each piece into a rectangle with a triangle on top.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+60, 200 and 60 m³, for a total of 320 m³
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**B1. Why area under \(q(t)\) is volume (units)**
+
+- \(q(t)\) has units: \(\text{m}^3/\text{hour}\)
+- Multiply by time (hours):  
+  \[
+  \left(\frac{\text{m}^3}{\text{hr}}\right)(\text{hr})=\text{m}^3
+  \]
+So the area under \(q(t)\) over a time interval gives total water volume (m\(^3\)).
+
+---
+
+**B2. Volume on each interval (rectangles + triangles)**
+
+Because the streamflow is **linear on each interval**, the area under \(q(t)\) can be computed by decomposing each region into **rectangles and triangles**.
+
+---
+
+**Interval 1: \(0 \le t < 2\)**  
+
+- Minimum flow on this interval: \(20\) m\(^3\)/hr  
+- Flow increases by \(40 - 20 = 20\) m\(^3\)/hr over 2 hours  
+
+Break the region into:
+
+- A rectangle of height \(20\) and width \(2\)
+- A triangle with base \(2\) and height \(20\)
+
+\[
+V_1 = (20)(2) + \tfrac{1}{2}(2)(20) = 40 + 20 = 60\ \text{m}^3
+\]
+
+---
+
+**Interval 2: \(2 \le t < 6\)**  
+
+- Flow decreases from \(60\) to \(40\) m\(^3\)/hr  
+- Minimum flow: \(40\) m\(^3\)/hr  
+- Decrease of \(20\) m\(^3\)/hr over 4 hours  
+
+Break the region into:
+
+- A rectangle of height \(40\) and width \(4\)
+- A triangle with base \(4\) and height \(20\)
+
+\[
+V_2 = (40)(4) + \tfrac{1}{2}(4)(20) = 160 + 40 = 200\ \text{m}^3
+\]
+
+---
+
+**Interval 3: \(6 \le t \le 8\)**  
+
+- Flow decreases from \(40\) to \(20\) m\(^3\)/hr  
+- Minimum flow: \(20\) m\(^3\)/hr  
+- Decrease of \(20\) m\(^3\)/hr over 2 hours  
+
+Break the region into:
+
+- A rectangle of height \(20\) and width \(2\)
+- A triangle with base \(2\) and height \(20\)
+
+\[
+V_3 = (20)(2) + \tfrac{1}{2}(2)(20) = 40 + 20 = 60\ \text{m}^3
+\]
+
+---
+
+**B3. Total volume from \(t=0\) to \(t=8\)**
+
+\[
+V_{\text{total}} = V_1+V_2+V_3 = 60+200+60 = 320\ \text{m}^3
+\]
+
+\[
+\boxed{V_{\text{total}} = 320\ \text{m}^3}
+\]
+
+---
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 #### C. Interpretation {-}
 
 1. What does your final numerical value represent physically?
 2. During which 1 hour interval did the stream contribute the **largest amount of water**? Why?
-3. If you were estimating this area using rectangles instead of exact geometry, where would your approximation likely **overestimate** or**underestimate** the true value?
+3. If you were estimating this area using rectangles instead of exact geometry, where would your approximation likely **overestimate** or **underestimate** the true value?
     - Assume you are using 8 sub-intervals (n=8)
     - State how you are deciding on the 'height' of the rectangles
     - No calculations - just make a graphical reasoning
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Which hour starts at the highest flow? For question 3, look at whether the graph is going up or down.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. The water that went past in 8 hours. 2. From hour 2 to hour 3. 3. Left-hand rectangles are too low while the flow is rising and too high while it's falling.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**C1. What does the final value represent?**
+
+\[
+\boxed{320\ \text{m}^3}
+\]
+is the **total volume of water** that flowed past the point during the 8-hour period.
+
+---
+
+**C2. During which 1-hour interval is the volume largest?**
+
+
+Largest interval is:
+\[
+\boxed{[2,3]\ \text{hours} \text{ with } 57.5\ \text{m}^3}
+\]
+
+**Why:** it starts at the highest flow (60) and remains high through that hour.
+
+---
+
+**C3. Overestimate vs underestimate using rectangles (graphical reasoning only)**
+
+We partition \([0,8]\) into \(n=8\) equal subintervals, so each rectangle has width
+\[
+\Delta t = \frac{8-0}{8} = 1\ \text{hour}.
+\]
+
+To decide the *height* of each rectangle, we must choose a sampling rule. Two common choices are:
+
+- **Left-hand rectangles:** height on \([k,k+1]\) is \(q(k)\)
+- **Right-hand rectangles:** height on \([k,k+1]\) is \(q(k+1)\)
+
+Now use only the **shape of the graph**:
+
+- On \(0 \le t < 2\), the streamflow is **increasing**.
+  - **Left-hand rectangles** use the *smaller* value at the start of each interval, so they will tend to **underestimate** the area here.
+  - **Right-hand rectangles** use the *larger* value at the end of each interval, so they will tend to **overestimate** the area here.
+
+- On \(2 \le t \le 8\), the streamflow is **decreasing**.
+  - **Left-hand rectangles** use the *larger* value at the start of each interval, so they will tend to **overestimate** the area here.
+  - **Right-hand rectangles** use the *smaller* value at the end of each interval, so they will tend to **underestimate** the area here.
+
+**Conclusion (graph-based):**
+
+- **Left-hand sum:** underestimate on \([0,2)\), overestimate on \([2,8]\).
+- **Right-hand sum:** overestimate on \([0,2)\), underestimate on \([2,8]\).
+
+Because the graph is decreasing for *most* of the interval (from \(t=2\) to \(t=8\)), you should expect the **left-hand method to have a stronger tendency to overestimate overall**, while the **right-hand method tends to underestimate overall**.
+
+*(If you want to visualize this: draw the rectangles on the graph and notice whether the tops of the rectangles mostly sit above or below the curve on each region.)*
+
+---
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -149,9 +374,9 @@ plot(
 grid()
 ```
 
-NOTE: This plot rotates the axis so that the independent variable is on the y axis - this is common when looking at vertical profiles as it feel more intuitive (depth is down).
+NOTE: This plot rotates the axis so that the independent variable is on the y axis - this is common when looking at vertical profiles as it feels more intuitive (depth is down).
 
-Carefully think about how this impacts the 'area' your are calculating.
+Carefully think about how this impacts the 'area' you are calculating.
 
 ---
 
@@ -162,525 +387,18 @@ Carefully think about how this impacts the 'area' your are calculating.
    - \(30 \le z < 150\)
    - \(150 \le z \le 300\)
 
----
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
 
-#### B. Calculating Accumulated Salt Content Over Depth {-}
+Compare the three slopes: 0.010, 0.015 and 0.002.
 
-The **total salt content per unit horizontal area** in the water column can be represented by the**area under the concentration curve**.
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
 
-1. Explain why the area under \(C(z)\) represents total salt content per unit area.  
-   Use the units of the problem to support your explanation.
+It gets saltier the whole way down: slowly, then faster, then hardly at all.
 
-2. Using simple geometric shapes (rectangles and triangles), calculate the accumulated salt content in the intervals:
-   - \(0 \le z < 30\)
-   - \(30 \le z < 150\)
-   - \(150 \le z \le 300\)
-
-3. Compute the total area under \(C(z)\) from \(z = 0\) to \(z = 300\).
-
----
-
-
-## Riemann Sums
-
-### Environmental Context: Algal Biomass Growth Over Time {-}
-
-After a nutrient pulse, **algal biomass** in a lake or coastal system can increase rapidly. Ecologists often measure the growth rate at discrete time points and use these data to estimate**how much biomass was added** over a given time period.
-
-Let \(G(t)\) be the **algal growth rate** (in g/m\(^2\)/day): how fast biomass is being added at time \(t\) (in days) after the nutrient input.
-
-
-### Observed Data {-}
-
-| Time \(t\) (days) | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
-|:-----------------:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| \(G(t)\) (g/m\(^2\)/day) | 5 | 9 | 16 | 28 | 45 | 60 | 70 |
-
-
-#### A. Plotting the Data {-}
-
-1. Sketch a plot of the growth rate versus time.
-
-2. Describe how the growth rate changes over time.
-
----
-
-#### B. Left-Hand Riemann Sum {-}
-
-A **Riemann sum** is written as
-\[
-\sum_{i=1}^{n} f(x_i^*)\,\Delta x.
-\]
-
-The width of the rectangles
-\[
-\Delta x = \frac{b - a}{n}.
-\]
-
-- **Left Riemann sum:**  
-  \[
-  x_i^* = a + (i - 1)\Delta x
-  \]
-
-- **Right Riemann sum:**  
-  \[
-  x_i^* = a + i\Delta x
-  \]
-
-- **Midpoint Riemann sum:**  
-  \[
-  x_i^* = a + \left(i - \tfrac{1}{2}\right)\Delta x
-  \]
-
-Note:
-
-- a is the left edge of the interval we are interested in 
-- b is the right edge of the interval
-
-Use the data to approximate the **total biomass added** from \(t = 0\) to \(t = 6\) using 
-\(n = 3\)
-
-1. Identify the subinterval width \(\Delta t\).
-2. Using **left endpoints** expression above, create a table of \( x_i \) and\(f(x_i) \). 
-3. Compute the numerical value of the Riemann sum. 
-4. State the units of your result and explain what the number represents physically.
-
----
-
-#### C. Right-Hand Riemann Sum {-}
-
-Repeat the approximation using **right endpoints**.
-
-1. Write the right-hand Riemann sum,
-2. Using **right endpoints** expression above, create a table of \( x_i \) and\(f(x_i) \). 
-3. Compute the numerical value of the Riemann sum.
-4. Compare this result to the left-hand sum.
-   - Which is larger?
-   - Why does this make sense given the shape of the graph?
-
----
-
-#### D. Midpoint Riemann Sum {-}
-
-Now approximate the biomass added using the **midpoint rule**.
-
-1. Identify the midpoint of each time interval
-2. Using **mid-point** expression above, create a table of \( x_i \) and\(f(x_i) \). 
-2. Compute the midpoint Riemann sum.
-3. Compare this value to the left- and right-hand sums.
-
----
-
-#### E. Effect of Changing the Number of Intervals {-}
-Now re-calculate the Left Hand Riemann Sum with **more sub-intervals** \(n = 6\).
-
-1. Calculate an approximate total biomass added using \(n = 6\)
-2. Comment on which you think is a better estimate?
-3. Do you think  going to \(n = 12\) for **this** dataset would give you better results? [trick question]
-
----
-
-#### F. Reflection {-}
-
-1. Which Riemann sum method do you trust most for this dataset? Why?
-
-
-
-### Environmental Context: Net Toxin Uptake vs. Elimination {-}
-
-A fish living in a contaminated lake sometimes **absorbs** toxin (through feeding/exposure) and sometimes**eliminates** toxin (through metabolism and excretion). Let \(r(t)\) represent the**net rate of toxin accumulation** in the fish (in mg/day), where:
-
-- \(r(t) > 0\): net uptake (toxin is increasing in the fish)
-- \(r(t) < 0\): net elimination (toxin is decreasing in the fish)
-
-Suppose the net rate is modeled by the cubic function:
-
-\[
-r(t) = (t-2)(6-t)(t-4)
-\quad \text{for } 0 \le t \le 6
-\]
-
-
-```{r toxin-rate, echo=FALSE, warning=FALSE, message=FALSE, fig.alt="Net toxin uptake rate r(t) over 6 days. It starts at 48 mg per day, falls to zero at day 2, dips slightly negative between days 2 and 4, rises slightly positive between days 4 and 6, and returns to zero at day 6."}
-# Create a time grid (days)
-t <- seq(0, 6, by = 0.01)
-
-# Define the cubic rate function (mg/day)
-r <- (t - 2) * (6 - t) * (t - 4)
-
-# Plot the rate function
-plot(
-  t, r,
-  type = "l",
-  lwd = 2,
-  col = "blue",
-  xlab = "Time (days)",
-  ylab = "Net toxin accumulation rate r(t) (mg/day)",
-  main = "Net Toxin Accumulation Rate Over Time"
-)
-
-# Add reference lines
-abline(h = 0, col = "gray", lty = 2)
-abline(v = c(2, 4, 6), col = "gray", lty = 3)
-
-# Add grid
-grid()
-```
-
----
-
-#### A. Left-Hand Riemann Sum (6 intervals) {-}
-
-Use a **left-hand Riemann sum** with**6 equal subintervals** on \([0,6]\) to approximate the accumulation.
-
-1. Compute \(\Delta t\).
-
-2. Instead of calculating the total sum, this time just generate a list of the 6 rectangles and their area.  In other words do the \( f(x_i) \Delta x \) part of the Riemann sum without adding everything together
-
----
-
-#### B. NET Accumulation (Signed Accumulation) {-}
-
-The **net change in toxin burden** over the 6-day period is approximated by the**signed area** under \(r(t)\). Signed means we**include** the signs.
-
-1. Using your left-hand Riemann sum from Part A, estimate the **NET accumulation** of toxin in the fish over \(0 \le t \le 6\).
-
-2. Interpret your answer:
-   - Is the fish ending the period with **more toxin** or**less toxin** than it started with?
-   - Include units.
-
----
-
-#### C. Total Exchange (Total Toxin Processed) {-}
-
-The **total exchange** counts *both* uptake and elimination as positive contributions. This corresponds to the area under \(|r(t)|\). The absolute function here **ignores** the signs.
-
-1. Using the **same 6-subinterval partition** and**left endpoints**, compute the left-hand Riemann sum approximation for:
-
-\[
-\int_{0}^{6} |r(t)|\,dt
-\]
-
-That is, compute:
-
-\[
-\sum_{i=1}^{6} |r(t_{i-1})|\,\Delta t
-\]
-
-2. Interpret your result:
-   - What does this number represent physically?
-   - Why is it always nonnegative?
-
----
-
-#### D. Compare NET vs TOTAL {-}
-
-1. Explain why the **total exchange** is always greater than or equal to the magnitude of the**net accumulation**:
-
-\[
-\int_0^6 |r(t)|\,dt \ge \left|\int_0^6 r(t)\,dt\right|
-\]
-
----
-
-
-
-
-## Practice: Differentiation Rules
-
-For each function, compute the derivative. Clearly indicate which rule(s) you are using.
-You can find the rules in the equation sheet tab of the textbook.
-
----
-
-### Product Rule
-
-An ecologist models total nutrient uptake as the product of plant biomass and nutrient concentration:
-
-\[
-f(t) = (2t^2 + 1)(5t - 3)
-\]
-
-Find \(f'(t)\).
-
----
-
-### Chain Rule
-
-Water temperature in a lake varies with depth, and a biological response depends exponentially on temperature:
-
-\[
-g(z) = e^{0.4z^2}
-\]
-
-Find \(g'(z)\).
-
----
-
-### Quotient Rule
-
-Pollutant concentration in a stream is modeled as the ratio of input mass to flow rate:
-
-\[
-h(t) = \frac{3t^2 + 1}{t + 2}
-\]
-
-Find \(h'(t)\).
-
----
-
-### Combined Rules (Product + Chain)
-
-A simplified model for carbon uptake combines light availability and temperature response:
-
-\[
-p(t) = t^2 \sin(3t)
-\]
-
-Find \(p'(t)\).
-
-*Be explicit about which rules you are using at each step.*
-
----
-
-## Practice: Very Simple Antiderivatives
-
-For each function, find **one** antiderivative.  
-(You do not need to include a constant of integration yet.)
-
----
-
-1.  
-\[
-f(x) = 3x^2
-\]
-
----
-
-2.  
-\[
-g(t) = 5
-\]
-
----
-
-3.  
-\[
-h(x) = 2x
-\]
-
----
-
-4.  
-\[
-p(t) = e^t
-\]
-
----
-
-5.  
-\[
-q(x) = \cos x
-\]
-
----
-
-Check your answers by taking the derivative of them (extra derivative practice)
-
-
-
-
-## SOLUTIONS {-}
-
-
-<details>
-<summary><strong>Click to Unlock Solutions</strong></summary>
-
-**Solution Key: Area Under the Curve (Streamflow After a Storm)**
-
-> **Note:** The function has a jump at \(t=2\). A single-point jump does**not** affect area, so the accumulated volume is still well-defined.
-
----
-
-**A. Understanding the Model**
-
-\[
-q(t) =
-\begin{cases}
-20 + 10t, & 0 \le t < 2 \\
-60 - 5(t - 2), & 2 \le t < 6 \\
-40 - 10(t - 6), & 6 \le t \le 8
-\end{cases}
-\]
-
-1. **\(0 \le t < 2\)**  
-   Streamflow is **increasing linearly**:
-   - \(q(0)=20\) m\(^3\)/hr
-   - \(q(2^-)=20+10(2)=40\) m\(^3\)/hr  
-   Interpretation: runoff is building after the storm begins.
-
-2. **\(2 \le t < 6\)**  
-   Streamflow **decreases slowly and linearly**:
-   - \(q(2)=60\) m\(^3\)/hr
-   - \(q(6)=60-5(6-2)=40\) m\(^3\)/hr  
-   Interpretation: flow recedes after the peak.
-
-3. **\(6 \le t \le 8\)**  
-   Streamflow **decreases faster**:
-   - \(q(6)=40\) m\(^3\)/hr
-   - \(q(8)=40-10(8-6)=20\) m\(^3\)/hr  
-   Interpretation: returning toward baseline.
-
----
-
-**B. Calculating Accumulated Water Volume**
-
-**B1. Why area under \(q(t)\) is volume (units)**
-
-- \(q(t)\) has units: \(\text{m}^3/\text{hour}\)
-- Multiply by time (hours):  
-  \[
-  \left(\frac{\text{m}^3}{\text{hr}}\right)(\text{hr})=\text{m}^3
-  \]
-So the area under \(q(t)\) over a time interval gives total water volume (m\(^3\)).
-
----
-
-**B2. Volume on each interval (rectangles + triangles)**
-
-Because the streamflow is **linear on each interval**, the area under \(q(t)\) can be computed by decomposing each region into**rectangles and triangles**.
-
----
-
-**Interval 1: \(0 \le t < 2\)**  
-
-- Minimum flow on this interval: \(20\) m\(^3\)/hr  
-- Flow increases by \(40 - 20 = 20\) m\(^3\)/hr over 2 hours  
-
-Break the region into:
-- A rectangle of height \(20\) and width \(2\)
-- A triangle with base \(2\) and height \(20\)
-
-\[
-V_1 = (20)(2) + \tfrac{1}{2}(2)(20) = 40 + 20 = 60\ \text{m}^3
-\]
-
----
-
-**Interval 2: \(2 \le t < 6\)**  
-
-- Flow decreases from \(60\) to \(40\) m\(^3\)/hr  
-- Minimum flow: \(40\) m\(^3\)/hr  
-- Decrease of \(20\) m\(^3\)/hr over 4 hours  
-
-Break the region into:
-- A rectangle of height \(40\) and width \(4\)
-- A triangle with base \(4\) and height \(20\)
-
-\[
-V_2 = (40)(4) + \tfrac{1}{2}(4)(20) = 160 + 40 = 200\ \text{m}^3
-\]
-
----
-
-**Interval 3: \(6 \le t \le 8\)**  
-
-- Flow decreases from \(40\) to \(20\) m\(^3\)/hr  
-- Minimum flow: \(20\) m\(^3\)/hr  
-- Decrease of \(20\) m\(^3\)/hr over 2 hours  
-
-Break the region into:
-- A rectangle of height \(20\) and width \(2\)
-- A triangle with base \(2\) and height \(20\)
-
-\[
-V_3 = (20)(2) + \tfrac{1}{2}(2)(20) = 40 + 20 = 60\ \text{m}^3
-\]
-
----
-
-**B3. Total volume from \(t=0\) to \(t=8\)**
-
-\[
-V_{\text{total}} = V_1+V_2+V_3 = 60+200+60 = 320\ \text{m}^3
-\]
-
-\[
-\boxed{V_{\text{total}} = 320\ \text{m}^3}
-\]
-
----
-
-**C. Interpretation**
-
-**C1. What does the final value represent?**
-
-\[
-\boxed{320\ \text{m}^3}
-\]
-is the **total volume of water** that flowed past the point during the 8-hour period.
-
----
-
-**C2. During which 1-hour interval is the volume largest?**
-
-
-Largest interval is:
-\[
-\boxed{[2,3]\ \text{hours} \text{ with } 57.5\ \text{m}^3}
-\]
-
-**Why:** it starts at the highest flow (60) and remains high through that hour.
-
----
-
-**C3. Overestimate vs underestimate using rectangles (graphical reasoning only)**
-
-We partition \([0,8]\) into \(n=8\) equal subintervals, so each rectangle has width
-\[
-\Delta t = \frac{8-0}{8} = 1\ \text{hour}.
-\]
-
-To decide the *height* of each rectangle, we must choose a sampling rule. Two common choices are:
-
-- **Left-hand rectangles:** height on \([k,k+1]\) is \(q(k)\)
-- **Right-hand rectangles:** height on \([k,k+1]\) is \(q(k+1)\)
-
-Now use only the **shape of the graph**:
-
-- On \(0 \le t < 2\), the streamflow is **increasing**.
-  - **Left-hand rectangles** use the *smaller* value at the start of each interval, so they will tend to **underestimate** the area here.
-  - **Right-hand rectangles** use the *larger* value at the end of each interval, so they will tend to **overestimate** the area here.
-
-- On \(2 \le t \le 8\), the streamflow is **decreasing**.
-  - **Left-hand rectangles** use the *larger* value at the start of each interval, so they will tend to **overestimate** the area here.
-  - **Right-hand rectangles** use the *smaller* value at the end of each interval, so they will tend to **underestimate** the area here.
-
-**Conclusion (graph-based):**
-- **Left-hand sum:** underestimate on \([0,2)\), overestimate on \([2,8]\).
-- **Right-hand sum:** overestimate on \([0,2)\), underestimate on \([2,8]\).
-
-Because the graph is decreasing for *most* of the interval (from \(t=2\) to \(t=8\)), you should expect the **left-hand method to have a stronger tendency to overestimate overall**, while the**right-hand method tends to underestimate overall**.
-
-*(If you want to visualize this: draw the rectangles on the graph and notice whether the tops of the rectangles mostly sit above or below the curve on each region.)*
-
----
-
-
-
-**Solution Key: Ocean Salt Concentration with Depth**
-
-> **Important note about the rotated plot:**  
-> Even though the plot puts depth \(z\) on the **vertical axis**, the accumulated quantity we want is still the same mathematical idea:
-> \[
-> \text{Total salt content per unit area} \;=\; \int_0^{300} C(z)\,dz.
-> \]
-> The “area under the curve” refers to multiplying **concentration** by**thickness**.  
-> Graph orientation does not change the calculation. Just be careful about what the axes represent.
-
----
-
-**A. Understanding the Model**
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 \[
 C(z) =
@@ -700,11 +418,47 @@ C(z) =
    This is a typical **halocline** region where stratification is stronger.
 
 3. **\(150 \le z \le 300\)**  
-   Salt concentration still **increases**, but only**very slowly** (nearly uniform deeper water).
+   Salt concentration still **increases**, but only **very slowly** (nearly uniform deeper water).
 
 ---
 
-**B. Calculating Accumulated Salt Content Over Depth**
+</details>
+
+</details>
+
+</details>
+
+
+---
+
+#### B. Calculating Accumulated Salt Content Over Depth {-}
+
+The **total salt content per unit horizontal area** in the water column can be represented by the **area under the concentration curve**.
+
+1. Explain why the area under \(C(z)\) represents total salt content per unit area.  
+   Use the units of the problem to support your explanation.
+
+2. Using simple geometric shapes (rectangles and triangles), calculate the accumulated salt content in the intervals:
+   - \(0 \le z < 30\)
+   - \(30 \le z < 150\)
+   - \(150 \le z \le 300\)
+
+3. Compute the total area under \(C(z)\) from \(z = 0\) to \(z = 300\).
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Turn your head sideways if it helps. It's still rectangles with triangles on top.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+982.5, 4056 and 5227.5 kg/m², for a total of 10,266 kg/m²
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The graph is on its side, with depth going down the page. That doesn't change the calculation. You're still multiplying a concentration by a thickness and adding it up.
 
 **B1. Why area under \(C(z)\) is “salt content per unit area” (units)**
 
@@ -728,7 +482,7 @@ has units \(\text{kg}/\text{m}^2\), meaning:
 
 **B2. Accumulated salt content on each interval (rectangles + triangles)**
 
-Because \(C(z)\) is **linear on each interval**, we compute area using**rectangles + triangles**.
+Because \(C(z)\) is **linear on each interval**, we compute area using **rectangles + triangles**.
 
 ---
 
@@ -840,17 +594,50 @@ A_{\text{total}} = A_1 + A_2 + A_3
 
 ---
 
-**Solution Key: Algal Biomass Growth Over Time**
+</details>
 
-**Observed Data**
+</details>
+
+</details>
+
+
+---
+
+
+## Riemann Sums
+
+### Environmental Context: Algal Biomass Growth Over Time {-}
+
+After a nutrient pulse, **algal biomass** in a lake or coastal system can increase rapidly. Ecologists often measure the growth rate at discrete time points and use these data to estimate **how much biomass was added** over a given time period.
+
+Let \(G(t)\) be the **algal growth rate** (in g/m\(^2\)/day): how fast biomass is being added at time \(t\) (in days) after the nutrient input.
+
+
+### Observed Data {-}
 
 | Time \(t\) (days) | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
 |:-----------------:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | \(G(t)\) (g/m\(^2\)/day) | 5 | 9 | 16 | 28 | 45 | 60 | 70 |
 
----
 
-**A. Plotting the Data**
+#### A. Plotting the Data {-}
+
+1. Sketch a plot of the growth rate versus time.
+
+2. Describe how the growth rate changes over time.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+How big is the jump from each day to the next?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It keeps going up, and it goes up fastest around days 2 to 5.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 1. **Sketch:** Plot the points \((t,G(t))\) and connect them with line segments.  
    The curve rises throughout the interval and gets steeper over the middle days.
@@ -880,7 +667,67 @@ grid()
 
 ---
 
-**B. Left-Hand Riemann Sum (n = 3)**
+</details>
+
+</details>
+
+</details>
+
+
+---
+
+#### B. Left-Hand Riemann Sum {-}
+
+A **Riemann sum** is written as
+\[
+\sum_{i=1}^{n} f(x_i^*)\,\Delta x.
+\]
+
+The width of the rectangles
+\[
+\Delta x = \frac{b - a}{n}.
+\]
+
+- **Left Riemann sum:**  
+  \[
+  x_i^* = a + (i - 1)\Delta x
+  \]
+
+- **Right Riemann sum:**  
+  \[
+  x_i^* = a + i\Delta x
+  \]
+
+- **Midpoint Riemann sum:**  
+  \[
+  x_i^* = a + \left(i - \tfrac{1}{2}\right)\Delta x
+  \]
+
+Note:
+
+- a is the left edge of the interval we are interested in 
+- b is the right edge of the interval
+
+Use the data to approximate the **total biomass added** from \(t = 0\) to \(t = 6\) using 
+\(n = 3\)
+
+1. Identify the subinterval width \(\Delta t\).
+2. Using **left endpoints** expression above, create a table of \( x_i \) and \(f(x_i) \). 
+3. Compute the numerical value of the Riemann sum. 
+4. State the units of your result and explain what the number represents physically.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Three rectangles in six days. How wide is each one? Which readings do you use?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+132 g/m²
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 We approximate the total biomass added from \(t=0\) to \(t=6\) with \(n=3\).
 
@@ -924,7 +771,38 @@ L_3 = \Delta t\,[G(0)+G(2)+G(4)]
 
 ---
 
-**C. Right-Hand Riemann Sum (n = 3)**
+</details>
+
+</details>
+
+</details>
+
+
+---
+
+#### C. Right-Hand Riemann Sum {-}
+
+Repeat the approximation using **right endpoints**.
+
+1. Write the right-hand Riemann sum,
+2. Using **right endpoints** expression above, create a table of \( x_i \) and \(f(x_i) \). 
+3. Compute the numerical value of the Riemann sum.
+4. Compare this result to the left-hand sum.
+   - Which is larger?
+   - Why does this make sense given the shape of the graph?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Same rectangles, but read the height at the end of each one.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+262 g/m². It's bigger because the growth rate is increasing.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 1. **Right endpoints**  
 Using \(x_i^* = a + i\Delta x\) with \(a=0\), \(\Delta t = 2\):
@@ -954,11 +832,40 @@ R_3 = \Delta t\,[G(2)+G(4)+G(6)]
 
 4. **Compare to left-hand**
 - \(R_3\) is larger than \(L_3\).
-- This makes sense because \(G(t)\) is **increasing**: right-endpoint rectangles tend to sit**above** the curve more than left-endpoint rectangles.
+- This makes sense because \(G(t)\) is **increasing**: right-endpoint rectangles tend to sit **above** the curve more than left-endpoint rectangles.
 
 ---
 
-**D. Midpoint Riemann Sum (n = 3)**
+</details>
+
+</details>
+
+</details>
+
+
+---
+
+#### D. Midpoint Riemann Sum {-}
+
+Now approximate the biomass added using the **midpoint rule**.
+
+1. Identify the midpoint of each time interval
+2. Using **mid-point** expression above, create a table of \( x_i \) and \(f(x_i) \). 
+2. Compute the midpoint Riemann sum.
+3. Compare this value to the left- and right-hand sums.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What day is halfway between day 0 and day 2?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+194 g/m². It's between the other two.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 1. **Midpoints of each interval**  
 Intervals are \([0,2]\), \([2,4]\), \([4,6]\). Midpoints:
@@ -999,7 +906,34 @@ The midpoint estimate lands between left and right, which is typical for increas
 
 ---
 
-**E. Effect of Changing the Number of Intervals**
+</details>
+
+</details>
+
+</details>
+
+
+---
+
+#### E. Effect of Changing the Number of Intervals {-}
+Now re-calculate the Left Hand Riemann Sum with **more sub-intervals** \(n = 6\).
+
+1. Calculate an approximate total biomass added using \(n = 6\)
+2. Comment on which you think is a better estimate?
+3. Do you think  going to \(n = 12\) for **this** dataset would give you better results? [trick question]
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You have seven readings. For \(n = 12\), what would you need to know at day 0.5?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. 163 g/m² 2. The one with \(n = 6\) 3. No. You don't have the data.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Now compute the **left-hand** sum with \(n=6\).
 
@@ -1036,7 +970,31 @@ So: **you can’t legitimately do \(n=12\) from this dataset alone** without mak
 
 ---
 
-**F. Reflection**
+</details>
+
+</details>
+
+</details>
+
+
+---
+
+#### F. Reflection {-}
+
+1. Which Riemann sum method do you trust most for this dataset? Why?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Which one missed by the least? Did you have to make anything up to use it?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+I'd go with the midpoint.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 1. **Which method do you trust most? Why?**  
 Typically the **midpoint rule** is most trusted because it samples the function in the *middle* of each interval, which often balances over/underestimation when the data trend is smooth.  
@@ -1045,20 +1003,80 @@ However, in a data-only setting, your confidence also depends on whether midpoin
 
 ---
 
-**Solution Key: Net Toxin Uptake vs. Elimination**
+</details>
 
-We are given the net toxin accumulation rate (mg/day):
+</details>
+
+</details>
+
+
+
+
+### Environmental Context: Net Toxin Uptake vs. Elimination {-}
+
+A fish living in a contaminated lake sometimes **absorbs** toxin (through feeding/exposure) and sometimes **eliminates** toxin (through metabolism and excretion). Let \(r(t)\) represent the **net rate of toxin accumulation** in the fish (in mg/day), where:
+
+- \(r(t) > 0\): net uptake (toxin is increasing in the fish)
+- \(r(t) < 0\): net elimination (toxin is decreasing in the fish)
+
+Suppose the net rate is modeled by the cubic function:
+
 \[
-r(t) = (t-2)(6-t)(t-4), \quad 0 \le t \le 6
+r(t) = (t-2)(6-t)(t-4)
+\quad \text{for } 0 \le t \le 6
 \]
 
-The sign of \(r(t)\) tells the direction of change in toxin burden:
-- \(r(t) > 0\): net uptake
-- \(r(t) < 0\): net elimination
+
+```{r toxin-rate, echo=FALSE, warning=FALSE, message=FALSE, fig.alt="Net toxin uptake rate r(t) over 6 days. It starts at 48 mg per day, falls to zero at day 2, dips slightly negative between days 2 and 4, rises slightly positive between days 4 and 6, and returns to zero at day 6."}
+# Create a time grid (days)
+t <- seq(0, 6, by = 0.01)
+
+# Define the cubic rate function (mg/day)
+r <- (t - 2) * (6 - t) * (t - 4)
+
+# Plot the rate function
+plot(
+  t, r,
+  type = "l",
+  lwd = 2,
+  col = "blue",
+  xlab = "Time (days)",
+  ylab = "Net toxin accumulation rate r(t) (mg/day)",
+  main = "Net Toxin Accumulation Rate Over Time"
+)
+
+# Add reference lines
+abline(h = 0, col = "gray", lty = 2)
+abline(v = c(2, 4, 6), col = "gray", lty = 3)
+
+# Add grid
+grid()
+```
 
 ---
 
-**A. Left-Hand Riemann Sum (6 intervals)**
+#### A. Left-Hand Riemann Sum (6 intervals) {-}
+
+Use a **left-hand Riemann sum** with **6 equal subintervals** on \([0,6]\) to approximate the accumulation.
+
+1. Compute \(\Delta t\).
+
+2. Instead of calculating the total sum, this time just generate a list of the 6 rectangles and their area.  In other words do the \( f(x_i) \Delta x \) part of the Riemann sum without adding everything together
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Each rectangle is one day wide, so its area is the same number as its height.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(\Delta t = 1\) day. The areas are 48, 15, 0, −3, 0 and 3 mg.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The rate is positive when the fish is taking up toxin and negative when it's getting rid of it.
 
 We split \([0,6]\) into \(n=6\) equal subintervals.
 
@@ -1099,7 +1117,37 @@ Rectangle areas \(r(t_i)\Delta t\) (mg) are:
 
 ---
 
-**B. NET Accumulation (Signed Accumulation)**
+</details>
+
+</details>
+
+</details>
+
+
+---
+
+#### B. NET Accumulation (Signed Accumulation) {-}
+
+The **net change in toxin burden** over the 6-day period is approximated by the **signed area** under \(r(t)\). Signed means we **include** the signs.
+
+1. Using your left-hand Riemann sum from Part A, estimate the **NET accumulation** of toxin in the fish over \(0 \le t \le 6\).
+
+2. Interpret your answer:
+   - Is the fish ending the period with **more toxin** or **less toxin** than it started with?
+   - Include units.
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Add up your list. Keep the minus sign.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+63 mg. The fish ends up with more toxin.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 The net accumulation is the **signed** sum of rectangle areas:
 
@@ -1118,12 +1166,52 @@ Using the areas from Part A:
 
 **Interpretation**
 
-- Because the net value is **positive**, the fish ends the 6-day period with**more toxin** than it started with.
+- Because the net value is **positive**, the fish ends the 6-day period with **more toxin** than it started with.
 - The negative rectangle (at \(t=3\)) represents a period of **net elimination**, which subtracts from the total.
 
 ---
 
-**C. Total Exchange (Total Toxin Processed)**
+</details>
+
+</details>
+
+</details>
+
+
+---
+
+#### C. Total Exchange (Total Toxin Processed) {-}
+
+The **total exchange** counts *both* uptake and elimination as positive contributions. This corresponds to the area under \(|r(t)|\). The absolute function here **ignores** the signs.
+
+1. Using the **same 6-subinterval partition** and **left endpoints**, compute the left-hand Riemann sum approximation for:
+
+\[
+\int_{0}^{6} |r(t)|\,dt
+\]
+
+That is, compute:
+
+\[
+\sum_{i=1}^{6} |r(t_{i-1})|\,\Delta t
+\]
+
+2. Interpret your result:
+   - What does this number represent physically?
+   - Why is it always nonnegative?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Same list, but this time everything counts as positive.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+69 mg
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Total exchange counts uptake and elimination as **positive contributions**, so we sum \(|r(t_i)|\Delta t\):
 
@@ -1151,11 +1239,39 @@ Using the same rectangle list:
 
 ---
 
-**D. Compare NET vs TOTAL**
+</details>
+
+</details>
+
+</details>
+
+
+---
+
+#### D. Compare NET vs TOTAL {-}
+
+1. Explain why the **total exchange** is always greater than or equal to the magnitude of the **net accumulation**:
+
+\[
+\int_0^6 |r(t)|\,dt \ge \left|\int_0^6 r(t)\,dt\right|
+\]
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What happens to the \(-3\) in each one?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+In the net, losses cancel gains. In the total, nothing cancels.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 1. Why is total exchange always at least as large as the magnitude of net accumulation?
 
-- The **net** accumulation adds positive and negative contributions together, so elimination can**cancel** uptake.
+- The **net** accumulation adds positive and negative contributions together, so elimination can **cancel** uptake.
 - The **total exchange** turns every contribution positive, so nothing cancels.
 
 That is why:
@@ -1168,11 +1284,47 @@ In plain language:
 
 ---
 
-**Solution Key: Differentiation Rules**
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
-**1. Product Rule**
+
+
+
+## Practice: Differentiation Rules
+
+For each function, compute the derivative. Clearly indicate which rule(s) you are using.
+You can find the rules in the equation sheet tab of the textbook.
+
+---
+
+### Product Rule
+
+An ecologist models total nutrient uptake as the product of plant biomass and nutrient concentration:
+
+\[
+f(t) = (2t^2 + 1)(5t - 3)
+\]
+
+Find \(f'(t)\).
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Two functions multiplied. Differentiate one at a time.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(f'(t) = 30t^2 - 12t + 5\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Given:
 \[
@@ -1205,7 +1357,37 @@ Simplify:
 
 ---
 
-**2. Chain Rule**
+</details>
+
+</details>
+
+</details>
+
+
+---
+
+### Chain Rule
+
+Water temperature in a lake varies with depth, and a biological response depends exponentially on temperature:
+
+\[
+g(z) = e^{0.4z^2}
+\]
+
+Find \(g'(z)\).
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What's inside the exponential?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(g'(z) = 0.8z\,e^{0.4z^2}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Given:
 \[
@@ -1229,7 +1411,37 @@ Apply the chain rule:
 
 ---
 
-**3. Quotient Rule**
+</details>
+
+</details>
+
+</details>
+
+
+---
+
+### Quotient Rule
+
+Pollutant concentration in a stream is modeled as the ratio of input mass to flow rate:
+
+\[
+h(t) = \frac{3t^2 + 1}{t + 2}
+\]
+
+Find \(h'(t)\).
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Low d high minus high d low, over low squared
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(h'(t) = \frac{3t^2 + 12t - 1}{(t+2)^2}\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Given:
 \[
@@ -1261,7 +1473,39 @@ Simplify the numerator:
 
 ---
 
-**4. Combined Rules (Product + Chain)**
+</details>
+
+</details>
+
+</details>
+
+
+---
+
+### Combined Rules (Product + Chain)
+
+A simplified model for carbon uptake combines light availability and temperature response:
+
+\[
+p(t) = t^2 \sin(3t)
+\]
+
+Find \(p'(t)\).
+
+*Be explicit about which rules you are using at each step.*
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+It's a product first. You'll need the Chain Rule when you get to \(\sin(3t)\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+\(p'(t) = 2t\sin(3t) + 3t^2\cos(3t)\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 Given:
 \[
@@ -1289,7 +1533,71 @@ p'(t) = f'(t)g(t) + f(t)g'(t)
 
 ---
 
-**Solution Key: Very Simple Antiderivatives**
+</details>
+
+</details>
+
+</details>
+
+
+---
+
+## Practice: Very Simple Antiderivatives
+
+For each function, find **one** antiderivative.  
+(You do not need to include a constant of integration yet.)
+
+---
+
+1.  
+\[
+f(x) = 3x^2
+\]
+
+---
+
+2.  
+\[
+g(t) = 5
+\]
+
+---
+
+3.  
+\[
+h(x) = 2x
+\]
+
+---
+
+4.  
+\[
+p(t) = e^t
+\]
+
+---
+
+5.  
+\[
+q(x) = \cos x
+\]
+
+---
+
+Check your answers by taking the derivative of them (extra derivative practice)
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What would you differentiate to get each of these?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. \(x^3\) 2. \(5t\) 3. \(x^2\) 4. \(e^t\) 5. \(\sin x\)
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
 
 For each function, find **one** antiderivative.
 
@@ -1358,5 +1666,18 @@ Since \(\frac{d}{dx}(\sin x) = \cos x\):
 **Note:**  
 Each antiderivative represents a *family* of functions. We omit the constant of integration here to focus on the core idea of “undoing” differentiation.
 
+</details>
 
 </details>
+
+</details>
+
+
+
+
+
+## SOLUTIONS {-}
+
+
+Every answer is now with its question. Open the hint, then the answer, then the full solution.
+

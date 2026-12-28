@@ -38,11 +38,45 @@ Summary:
 <br><br><br><br><br><br>
 :::
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What shape is it?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It's a flat line, so the area is a rectangle: 15. If \(f\) is a velocity, the area is the distance traveled.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**The graph** is a horizontal line at a height of 3, from 0 to 5.
+
+**The area** is the space between that line and the axis. It's a rectangle, 5 wide and 3 high:
+\[
+\text{Area} = 3 \times 5 = 15
+\]
+
+**If it's a velocity**, then height × width is velocity × time, and that's distance. At 3 m/s for 5 seconds:
+\[
+3 \; \frac{\text{m}}{\text{s}} \times 5 \text{ s} = 15 \text{ m}
+\]
+
+**What to put in the box:** when the rate is constant, the total is rate × time, and that's the area under the line.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Activity 1B: Area Under a Piecewise Linear Function {-}
 
-Consider the following piecewise description (a graph should be provided):
+Consider the following piecewise description (it's graphed below):
 
 - From \(x = 0\) to \(x = 2\): \(f(x) = 2\)
 - From \(x = 2\) to \(x = 5\): a straight line from \(f(2) = 2\) to \(f(5) = 6\)
@@ -90,6 +124,40 @@ Summary:
 
 <br><br><br><br><br><br>
 :::
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Cut it into shapes you know. You'll need a rectangle and a trapezoid (or two rectangles and a triangle).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+16
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**From 0 to 2** it's a rectangle:
+\[
+2 \times 2 = 4
+\]
+
+**From 2 to 5** it's a trapezoid. The two sides are 2 and 6, and it's 3 wide:
+\[
+\frac{2 + 6}{2} \times 3 = 12
+\]
+
+**Total:** \(4 + 12 = 16\)
+
+**What to put in the box:** if you can cut the area into simple shapes, you can work out each one and add them up.
+
+</details>
+
+</details>
+
+</details>
+
 
 
 ---
@@ -141,6 +209,45 @@ abline(v = 0, col = "gray80", lty = 2)
 <br><br><br><br><br><br>
 
 :::
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+You have five points and four gaps. How would you like to fill in the gaps?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+About 16, if you join the dots with straight lines. With rectangles you get 14 (left) or 18 (right).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+You don't know what happens between the points, so you have to assume something.
+
+**Use the left value for each gap:** \(2 + 3 + 5 + 4 = 14\)
+
+**Use the right value for each gap:** \(3 + 5 + 4 + 6 = 18\)
+
+**Join the dots with straight lines:** each gap is a trapezoid, and its area is the average of its two sides:
+\[
+\frac{2+3}{2} + \frac{3+5}{2} + \frac{5+4}{2} + \frac{4+6}{2} = 2.5 + 4 + 4.5 + 5 = 16
+\]
+
+```{r wb-discrete, fig.cap="Joining the dots with straight lines.", fig.alt="Five points at heights 2, 3, 5, 4 and 6, joined by straight lines. The area under the lines is split into four trapezoids.", echo=FALSE, fig.height=4}
+y <- c(2, 3, 5, 4, 6); plot(0:4, y, type = "n", ylim = c(0, 6.5), xlab = "x", ylab = "f(x)")
+for (i in 1:4) polygon(c(i - 1, i, i, i - 1), c(0, 0, y[i + 1], y[i]), col = "#2e6ec455", border = "#1a4b8c")
+points(0:4, y, pch = 19, cex = 1.4, col = "#9a2820")
+```
+
+**The reflection:** each method makes a different assumption about the gaps, and gives you a different answer. None of them is *the* answer. If something wild happened between two readings, all three would miss it.
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -200,6 +307,32 @@ abline(v = b, col = "gray50", lty = 3)
 - Ideas on how we could 'approximate this area'?
 <br><br><br><br><br><br>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What's the top of this shape?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The top is curved, so there's no simple shape that fits. We can fill it with thin rectangles instead.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Why not geometry?** You have formulas for rectangles, triangles and circles. There isn't one for the area under a parabola.
+
+**What's harder?** In 1A the top was flat, and in 1B it was straight. Here the height is different at every single \(x\).
+
+**How could we approximate it?** Fill it with rectangles or trapezoids and add up their areas. The thinner they are, the less you miss. We'll do that next, and you'll see the answers close in on \(\frac{8}{3} \approx 2.67\).
+
+</details>
+
+</details>
+
+</details>
+
+
 
 
 ---
@@ -217,6 +350,34 @@ abline(v = b, col = "gray50", lty = 3)
 \]
 <br><br><br><br><br><br>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Read it from right to left. What's \(f(x_i) \times \Delta x\)?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Work out the area of each rectangle and add them all up.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+- \(f(x_i)\) is the height of a rectangle.
+- \(\Delta x\) is its width.
+- \(f(x_i)\,\Delta x\) is height × width: the area of one rectangle.
+- \(\sum\) means add them up.
+- \(i = 1\) underneath and \(n\) on top mean start with the first rectangle and stop at the last one.
+
+So it says: find the area of every rectangle, from the first to the \(n\)th, and add them all together.
+
+</details>
+
+</details>
+
+</details>
+
+
 ### Activity 2A: Left-Hand Riemann Sum {-}
 
 We return to the function  
@@ -224,7 +385,7 @@ We return to the function
 f(x) = x^2 \quad \text{on } [0,2].
 \]
 
-Now lets pull together the variables we need
+Now let's pull together the variables we need
 
 **\( \Delta x \)**
 
@@ -239,6 +400,47 @@ Now lets pull together the variables we need
 **\(\sum_{i=1}^{n} f(x_i)\,\Delta x\)**
 
 <br><br><br><br><br><br><br><br><br><br><br><br>
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+First decide how many rectangles you want. Four is a good number to start with.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+With \(n = 4\): \(\Delta x = 0.5\) and the sum is 1.75.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**\(\Delta x\)** is the width of the interval divided by the number of rectangles:
+\[
+\Delta x = \frac{2 - 0}{4} = 0.5
+\]
+
+**\(f(x_i)\)**: use the left side of each rectangle.
+
+| Rectangle | Left side \(x_i\) | Height \(x_i^2\) |
+|:-:|:-:|:-:|
+| 1 | 0 | 0 |
+| 2 | 0.5 | 0.25 |
+| 3 | 1 | 1 |
+| 4 | 1.5 | 2.25 |
+
+**The sum:**
+\[
+0.5\,(0 + 0.25 + 1 + 2.25) = 0.5\,(3.5) = 1.75
+\]
+
+It's too low. The function is increasing, so the left side is always the shortest part of the slice. If you used a different \(n\), you'll have a different number. With \(n = 2\) you get 1.
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -260,6 +462,54 @@ f(x) = x^2 \quad \text{on } [0,2].
 *[Hint: Create a process, build a table of data points, their function values, then calculate the sum]*
 
 <br><br><br><br><br><br><br><br><br><br><br><br>
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Keep the same four slices. All you have to change is where you read the height.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+With \(n = 4\): the right-hand sum is 3.75 and the midpoint sum is 2.625.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+The right-hand sum reads the height at the right side of each slice. The midpoint sum reads it in the middle.
+
+| Slice | Right side | Height | Midpoint | Height |
+|:-:|:-:|:-:|:-:|:-:|
+| 1 | 0.5 | 0.25 | 0.25 | 0.0625 |
+| 2 | 1 | 1 | 0.75 | 0.5625 |
+| 3 | 1.5 | 2.25 | 1.25 | 1.5625 |
+| 4 | 2 | 4 | 1.75 | 3.0625 |
+
+**Right:**
+\[
+0.5\,(0.25 + 1 + 2.25 + 4) = 0.5\,(7.5) = 3.75
+\]
+
+**Midpoint:**
+\[
+0.5\,(0.0625 + 0.5625 + 1.5625 + 3.0625) = 0.5\,(5.25) = 2.625
+\]
+
+The exact area is \(\frac{8}{3} \approx 2.67\). Left was 1.75, right was 3.75, and the midpoint only missed by 0.04.
+
+```{r wb-lrm, fig.cap="Left, right and midpoint rectangles with n = 4.", fig.alt="Three copies of the parabola from 0 to 2 with four rectangles each. Left rectangles sit under the curve, right rectangles stick out above it, and midpoint rectangles cross it.", echo=FALSE, fig.width=9, fig.height=3.6}
+op <- par(mfrow = c(1, 3), mar = c(4, 4, 2, 1))
+for (k in 1:3) { o <- c(0, 0.5, 0.25)[k]; curve(x^2, 0, 2, ylim = c(0, 4.1), xlab = "x", ylab = "f(x)", main = c("Left: 1.75", "Right: 3.75", "Midpoint: 2.625")[k], type = "n")
+for (a in c(0, 0.5, 1, 1.5)) polygon(c(a, a + 0.5, a + 0.5, a), c(0, 0, (a + o)^2, (a + o)^2), col = "#2e6ec455", border = "#1a4b8c"); curve(x^2, 0, 2, lwd = 3, col = "#9a2820", add = TRUE) }
+par(op)
+```
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -431,6 +681,34 @@ p_left | p_mid | p_right
 
 ```
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Look at the gaps between the rectangles and the curve. Which picture has too much, and which one has too little?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Left is too low (conservative) and right is too high (optimistic).
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Conservative:** the left sum. The function is going up, so the left side of every slice is its lowest point.
+
+**Optimistic:** the right sum. It uses the highest point of every slice.
+
+**When is too high safer?** When you're estimating something that can hurt people. If you're sizing a flood channel or working out how much pollution is getting into a lake, you'd rather be ready for too much.
+
+**When is too low a problem?** In exactly the same places. If you guess too low on a flood, the channel overflows. On the other hand, if you're estimating how many fish you can catch, too low is the safe side.
+
+</details>
+
+</details>
+
+</details>
+
+
 
 **Small-Group Discussion Prompts:**
 
@@ -442,6 +720,7 @@ p_left | p_mid | p_right
 <br><br><br><br><br><br><br><br><br><br><br><br>
 
 **Assume the function is decreasing**
+
 ```{r riemann-under-over-triangles-decreasing2, echo=FALSE, message=FALSE, warning=FALSE, fig.width=10, fig.height=4, fig.alt="Two panels for the decreasing line f(t) = -0.2t + 3 on [2, 8] with 3 rectangles. Left-hand rectangles stick up above the line by small triangles. Right-hand rectangles sit below the line, missing similar triangles."}
 
 library(ggplot2)
@@ -600,6 +879,30 @@ p_left | p_mid | p_right
 
 ```
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Where's the tallest part of each slice now?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+They swap. Left is too high and right is too low.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+When the function is going down, the left side of each slice is the *highest* point. So the left sum is too high, and the right sum is too low.
+
+"Left is low" only works when the function is going up. Don't memorize it. Draw the picture.
+
+</details>
+
+</details>
+
+</details>
+
+
 **Prompt**
 
 - What about now?
@@ -613,9 +916,34 @@ p_left | p_mid | p_right
 ### Activity 4A (Discussion): Accuracy vs Cost {-}
 
 **Prompts:**
+
 - What happens to the Riemann sum as \(n\) increases?
 
 <br><br><br><br><br><br><br><br><br><br><br><br>
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Picture thinner and thinner rectangles.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It gets closer to the true area.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+As \(n\) goes up, \(\Delta x\) goes down. The function has less room to change inside each slice, so the gaps get smaller and the sum gets closer to the true area.
+
+It isn't free. More rectangles means more arithmetic. With field data, it means more measurements, and somebody has to go out and make them.
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -625,6 +953,30 @@ p_left | p_mid | p_right
 > In Calculus I, Newton moved from average rates of change to instantaneous rates by letting \(\Delta x \to 0\).
 
 - What do you think happens if we let the number of rectangles grow without bound?
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+What did we do with \(\Delta x\) in 291 to get from a secant line to a tangent line?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The gaps disappear and you get the exact area.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Each rectangle becomes infinitely thin, there are infinitely many of them, and there's no gap left between the rectangles and the curve. The sum settles on one number, and that number is the exact area.
+
+It's the same trick that gave us the derivative. There we shrank \(\Delta x\) to get the slope at a point. Here we shrink \(\Delta x\) to get the area under a curve.
+
+</details>
+
+</details>
+
+</details>
+
 
 <br><br><br><br><br><br><br><br><br><br><br><br>
 
@@ -705,6 +1057,34 @@ p1 | p2 | p3
 
 <br><br><br><br><br><br><br><br><br><br><br><br>
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Match up the pieces: \(\sum\) with \(\int\), and \(\Delta x\) with \(dx\).
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The integral is the limit of the Riemann sum.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+Look at what turns into what:
+
+- \(\sum\) turns into \(\int\). The integral sign is a stretched-out S, for "sum".
+- \(\Delta x\) turns into \(dx\), a width that's infinitely thin.
+- \(i = 1\) to \(n\) turns into \(a\) to \(b\): where you start and where you stop.
+
+So an integral says the same thing as a Riemann sum. Height times width, added up from \(a\) to \(b\). It just has infinitely many rectangles.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 
@@ -763,7 +1143,7 @@ abline(v = 0:3, col = "gray80", lty = 3)  # day markers at t = 0,1,2,3
 - What do the zeros of the function represent physically?
 <br><br><br><br><br>
 
-- Lets do a unit check, what are the units of the area under the curve?
+- Let's do a unit check, what are the units of the area under the curve?
 <br><br><br><br><br>
 
 - How much **net carbon** has accumulated over the full three days.
@@ -828,7 +1208,8 @@ lines(t, f(t), lwd = 2)
 ```
 
 
-- Now with a much smaller delta x
+- Now with a much smaller \(\Delta x\)
+
 ```{r carbon-sinusoid-lh-riemann-colored2, echo=FALSE, warning=FALSE, message=FALSE, fig.alt="The same carbon exchange wave with left-hand Riemann rectangles of width 0.01 day. The rectangles are so thin they almost fill the area between the curve and the axis."}
 # One-day period sinusoid (period = 1 day)
 f <- function(t) 2 * sin(2 * pi * t)
@@ -884,6 +1265,46 @@ lines(t, f(t), lwd = 2)
 
 ```
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+A forest breathes. What's it doing at noon, and what's it doing at midnight? Remember that \(t = 0\) is 6 AM.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+It's a sink from 6 AM to 6 PM and a source overnight. Over three full days the net is zero.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Why it varies smoothly:** photosynthesis follows the sun, and the sun doesn't switch on and off. Temperature changes gradually too.
+
+**When it's a sink:** when \(f(t) > 0\). That's the first half of each day: \(0 < t < 0.5\), \(1 < t < 1.5\) and \(2 < t < 2.5\), or 6 AM to 6 PM.
+
+**When it's a source:** when \(f(t) < 0\). That's the second half of each day, or 6 PM to 6 AM. There's no light, but everything in the forest is still respiring.
+
+**The zeros:** at 6 AM and 6 PM, uptake and release are equal. The forest is still busy. They just cancel at that moment.
+
+**Units:**
+\[
+\frac{\text{metric tons of CO}_2}{\text{day}} \times \text{day} = \text{metric tons of CO}_2
+\]
+
+**Net carbon:** each day has one hump above the axis and one matching dip below it. They're the same size, so they cancel, and the net over three days is **zero**. That's this model. A real growing forest would take up a bit more than it releases.
+
+**With a Riemann sum:** cut the three days into slices, multiply each height by \(\Delta t\), and add them up, *keeping the minus signs*. With \(\Delta t = 0.25\), the four left-hand heights each day are 0, 2, 0 and −2:
+\[
+0.25\,(0 + 2 + 0 - 2) = 0 \text{ each day}
+\]
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 
@@ -891,12 +1312,13 @@ lines(t, f(t), lwd = 2)
 **Key Idea**
 
 Environmental processes often involve **competing fluxes**:
+
 - Uptake vs release
 - Storage vs loss
 
-A definite integral does not measure “area” alone. It measures **net accumulation**.
+A definite integral measures **net accumulation**: the gains minus the losses.
 
-Signed area is the mathematical tool that allows calculus to track *both magnitude and direction* in real environmental systems.
+The sign tells you which way things went, and the size tells you how much.
 
 :::
 
@@ -904,8 +1326,7 @@ Signed area is the mathematical tool that allows calculus to track *both magnitu
 
 ## Closing Reflection {-}
 
-Riemann sums are not the destination.  
-They are the bridge between intuition, geometry, and the formal definition of the integral.
+Every integral you do from here on is one of these sums with infinitely many rectangles. If you ever forget what an integral means, come back and draw the rectangles.
 
 ## 2 min write {-}
 

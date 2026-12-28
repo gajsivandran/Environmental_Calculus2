@@ -1,9 +1,9 @@
 # Workbook: Introduction to Calculus II: Accumulation and Change
 
 > **Goal of this workbook:**  
-> To help you build intuition for accumulation, connect rates to totals, and begin thinking like a modeler of natural systems.
+> Get a feel for accumulation, and for how you get from a rate to a total.
 
-You are not expected to compute integrals yet. Instead, you will **reason**, **sketch**, **estimate**, and **explain**.
+There are no integrals to compute yet. We're going to sketch, estimate and explain.
 
 ---
 
@@ -23,6 +23,36 @@ You are not expected to compute integrals yet. Instead, you will **reason**, **s
 
 :::
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Question 1 is the first thing we learned in 291. For 2 and 3, think about what someone would do with the number.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. How fast it's changing right now
+2. How fast a wildfire is moving
+3. How much snow is in the mountains on April 1
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+There are lots of good answers to 2 and 3. Here's one of each.
+
+**1.** The derivative tells you the rate of change at one moment: how fast, and in which direction.
+
+**2.** If you're deciding whether to evacuate a town, you want to know how fast the fire is moving toward you. The total area burned so far doesn't help you much.
+
+**3.** If you're running a reservoir, you want to know the total amount of water stored in the snowpack. How fast it's snowing today doesn't tell you how much water you'll have in August.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Small-Group Discussion
@@ -40,7 +70,31 @@ Be ready to share one example with the class.
 
 :::
 
-![](images/Accumulation.png){fig.cap="" fig.alt="" style="display:block; width:450px; margin:10px auto;"}
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Who's asking, and what are they going to do about it? For the second one, think about a rate with no idea of how long it went on for.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+Rates help you react now. Totals help you plan. A rate on its own can fool you if you don't know how long it lasted.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Rates or totals?** If you need to act now, you usually want the rate. Is the river rising quickly enough to close the road? If you're planning or keeping accounts, you usually want the total. How much water did we use this year?
+
+**When a rate misleads you:** rain falling at 50 mm per hour sounds terrible. If it lasts for two minutes, that's less than 2 mm. A light drizzle of 2 mm per hour that goes all day gives you 48 mm. The scary rate gave you less water.
+
+</details>
+
+</details>
+
+</details>
+
+
+![](images/Accumulation.png){fig.cap="" fig.alt="A conceptual illustration of accumulation: small contributions adding up to a total." style="display:block; width:450px; margin:10px auto;"}
 
 ---
 
@@ -51,6 +105,7 @@ Be ready to share one example with the class.
 ::: promptbox
 
 Consider the 3-hour storm example from the chapter.
+
 - Hour 1: 4 mm/hour  
 - Hour 2: 7 mm/hour  
 - Hour 3: 5 mm/hour 
@@ -67,6 +122,40 @@ Consider the 3-hour storm example from the chapter.
 <br><br><br><br><br><br><br><br><br><br>
 
 :::
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Rate times time, once for each hour
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. That it's constant
+2. Because each hour really does add (rate) × (1 hour)
+3. mm/hour and mm
+4. 16 mm
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**1.** We're assuming the rain falls at a steady rate for the whole hour, and then jumps to the next rate.
+
+**2.** If the rate is constant during an hour, then rate × time gives you exactly what fell in that hour. The hours don't overlap and there are no gaps, so you can add them up.
+
+**3.** The rate is in mm per hour. Multiply by hours and you get mm.
+
+**4.**
+\[
+4(1) + 7(1) + 5(1) = 16 \text{ mm}
+\]
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -86,6 +175,37 @@ Why does “rate × time” produce a total?
 <br><br><br><br><br>
 
 :::
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Put time along the bottom. What goes up the side?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The height is the rate, the width is one hour, and the area is the rain that fell in that hour.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+```{r wb-storm-rect, fig.cap="The storm as three rectangles.", fig.alt="Three rectangles side by side, each one hour wide, with heights 4, 7 and 5 millimeters per hour. Each is labeled with its area: 4, 7 and 5 millimeters.", echo=FALSE, fig.height=4}
+b <- barplot(c(4, 7, 5), space = 0, names.arg = c("Hour 1", "Hour 2", "Hour 3"), col = "#2e6ec455", border = "#1a4b8c", ylab = "Rate (mm per hour)", ylim = c(0, 8))
+text(b, c(4, 7, 5)/2, c("4 mm", "7 mm", "5 mm"))
+```
+
+The height is a rate, in mm per hour. The width is a time, in hours. The area is height × width:
+\[
+\frac{\text{mm}}{\text{hour}} \times \text{hour} = \text{mm}
+\]
+The hours cancel, and you're left with an amount of rain. That's why rate × time gives you a total.
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -226,6 +346,37 @@ Answer the following without doing any calculations:
 
 :::
 
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Which bars are tallest? Then look for the gaps. For question 4, think about what the rain gauge actually measured.
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. Around hour 19, then around hours 68 and 43
+2. In the long gaps with no bars
+3. Yes, whenever the rate is zero
+4. The bars
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**1.** It's accumulating fastest where the rate is highest. The tallest bar is at about hour 19, when 0.74 cm fell in one hour. There are two more big bursts at about hours 43 and 68.
+
+**2.** It's slowest between the bursts, where the bars are short or missing.
+
+**3.** Yes. There are long stretches with no rain at all. The rate is zero, so the total doesn't change. It never goes *down*, though, because rain doesn't go back up.
+
+**4.** The gauge measured how much fell in each hour. That's exactly what a bar shows: one amount for one hour. The line joins the dots with sloping lines, so it looks like we know what happened between readings, and we don't.
+
+</details>
+
+</details>
+
+</details>
+
+
 ---
 
 ### Think–Pair–Share
@@ -241,6 +392,32 @@ Discuss with a partner:
 <br><br><br><br><br>
 
 :::
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Is there one number you can multiply by the time?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The rate keeps changing, so you can't just multiply. Rectangles would give you an estimate, and more rectangles would give you a better one for more work.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**Why it's harder:** there's no single rate. You can't do rate × time when the rate won't sit still.
+
+**With rectangles:** cut the time into pieces, pretend the rate is constant in each one, and add up the areas. You'd get close to the right answer.
+
+**The trade-off:** thinner rectangles follow the graph more closely, but you have more of them to work out. If you're measuring in the field, you also need more readings.
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -263,6 +440,34 @@ For each case:
 <br><br><br><br><br><br><br><br><br><br>
 
 :::
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+Would you want to do 100 of these by hand?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+The estimate gets better every time, and the work gets longer every time.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+| Rectangles | How good is the estimate? | How much work is it? |
+|:-:|:--|:--|
+| 3 | Rough. It misses most of the ups and downs. | A minute |
+| 10 | Better. It follows the main bursts. | A few minutes and some care |
+| 100 | Very good | Nobody wants to do this by hand |
+
+By hand it starts to feel silly somewhere around 10. For a computer, 100 is nothing, and neither is a million. And if you could use infinitely many, you'd have the exact answer. That's an integral.
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
@@ -291,6 +496,34 @@ An integral answers:
 <br><br><br><br><br><br><br><br><br><br>
 
 :::
+
+<details class="reveal reveal-hint">
+<summary>Hint</summary>
+
+If a derivative takes you from distance to speed, what does the reverse do?
+
+<details class="reveal reveal-answer">
+<summary>Answer</summary>
+
+1. Going from the rate back to the amount
+2. You can measure a rate in a moment.
+3. Streamflow is a good one: you measure flow, and you care about volume.
+
+<details class="reveal reveal-solution">
+<summary>Worked solution</summary>
+
+**1.** A derivative starts with an amount and gives you its rate of change. Reversing it means starting with the rate and working out the amount.
+
+**2.** A rate can be measured right now, with one instrument in one place. A total means watching the whole time and not missing anything.
+
+**3.** A stream gauge measures flow, in cubic meters per second. A water manager wants to know how many cubic meters went by this month. The same goes for carbon (measure the flux, want the total stored) and pollution (measure what's coming out of the pipe, want how much ended up in the lake).
+
+</details>
+
+</details>
+
+</details>
+
 
 ---
 
