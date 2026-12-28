@@ -1,0 +1,300 @@
+---
+output:
+  word_document: default
+  html_document: default
+  pdf_document: default
+---
+
+# Calculus II Equation Sheet {-}
+
+This is the same set of equations as the QSCI 292 equation sheet you are given on tests, organized by module. For derivative rules, see the equation sheet in the [QSCI 291 textbook](https://gajsivandran.github.io/Environmental_Calculus/).
+
+## Module 1: Accumulation and the Definite Integral {- #equations-module-1}
+
+**Riemann sums (\(n\) equal intervals on \([a,b]\))**
+
+\[
+\Delta x=\frac{b-a}{n},\qquad x_i=a+i\,\Delta x
+\]
+
+\[
+L_n=\Delta x\,\big[f(x_0)+f(x_1)+\cdots+f(x_{n-1})\big]
+\]
+
+\[
+R_n=\Delta x\,\big[f(x_1)+f(x_2)+\cdots+f(x_n)\big]
+\]
+
+\[
+M_n=\Delta x\,\big[f(m_1)+f(m_2)+\cdots+f(m_n)\big]
+\]
+
+\[
+m_i=\frac{x_{i-1}+x_i}{2}\quad\text{(midpoint of each interval)}
+\]
+
+**Trapezoidal rule**
+
+\[
+T_n=\frac{L_n+R_n}{2}
+\]
+
+\[
+T_n=\frac{\Delta x}{2}\big[f(x_0)+2f(x_1)+\cdots+2f(x_{n-1})+f(x_n)\big]
+\]
+
+**Fundamental Theorem of Calculus**
+
+\[
+\int_a^b f(x)\,dx=F(b)-F(a),\qquad F'=f
+\]
+
+\[
+\frac{d}{dx}\int_a^x f(t)\,dt=f(x)
+\]
+
+**Net change**
+
+\[
+\int_a^b r(t)\,dt=R(b)-R(a)
+\]
+
+**Properties of definite integrals**
+
+\[
+\int_a^b f\,dx=\int_a^c f\,dx+\int_c^b f\,dx
+\]
+
+\[
+\int_a^b \big[k f(x)\pm g(x)\big]dx=k\!\int_a^b f\,dx\pm\int_a^b g\,dx
+\]
+
+\[
+\int_a^b k\,dx=k(b-a),\qquad \int_a^a f\,dx=0
+\]
+
+**Basic antiderivatives**
+
+\[
+\int x^n\,dx=\frac{x^{n+1}}{n+1}+C\quad (n\neq -1)
+\]
+
+\[
+\int \frac{1}{x}\,dx=\ln|x|+C
+\]
+
+\[
+\int e^{x}\,dx=e^{x}+C,\qquad \int e^{kx}\,dx=\frac{1}{k}e^{kx}+C
+\]
+
+\[
+\int \sin x\,dx=-\cos x+C
+\]
+
+\[
+\int \cos x\,dx=\sin x+C
+\]
+
+**Useful values**
+
+\[
+e^0=1,\quad \ln 1=0,\quad \ln e=1
+\]
+
+\[
+\sin 0=0,\ \ \sin\tfrac{\pi}{2}=1,\ \ \cos 0=1,\ \ \cos\tfrac{\pi}{2}=0
+\]
+
+## Module 2: Techniques of Integration {- #equations-module-2}
+
+**Substitution**
+
+\[
+u=g(x),\qquad du=g'(x)\,dx
+\]
+
+\[
+\int f\big(g(x)\big)\,g'(x)\,dx=\int f(u)\,du
+\]
+
+\[
+\int_a^b f\big(g(x)\big)\,g'(x)\,dx=\int_{g(a)}^{g(b)} f(u)\,du
+\]
+
+**Integration by parts**
+
+\[
+\int u\,dv=uv-\int v\,du
+\]
+
+\[
+\int_a^b u\,dv=\big[uv\big]_a^b-\int_a^b v\,du
+\]
+
+**Partial fractions (distinct linear factors)**
+
+\[
+\frac{px+q}{(x-a)(x-b)}=\frac{A}{x-a}+\frac{B}{x-b}
+\]
+
+\[
+px+q=A(x-b)+B(x-a)
+\]
+
+\[
+\int \frac{A}{x-a}\,dx=A\ln|x-a|+C
+\]
+
+**Algebra**
+
+\[
+x^2-a^2=(x-a)(x+a)
+\]
+
+\[
+\ln a-\ln b=\ln\frac{a}{b},\qquad \ln a+\ln b=\ln(ab)
+\]
+
+\[
+x^{-1/2}=\frac{1}{\sqrt{x}},\qquad \int x^{-1/2}\,dx=2\sqrt{x}+C
+\]
+
+## Module 3: Applications of Integration {- #equations-module-3}
+
+**Net and total change**
+
+\[
+\text{Net change}=\int_a^b q(t)\,dt
+\]
+
+\[
+\text{Total change}=\int_a^b |q(t)|\,dt
+\]
+
+**Average value**
+
+\[
+f_{\text{avg}}=\frac{1}{b-a}\int_a^b f(x)\,dx
+\]
+
+**Area between curves (\(f\ge g\) on \([a,b]\))**
+
+\[
+A=\int_a^b \big[f(x)-g(x)\big]\,dx\quad\text{(top} - \text{bottom)}
+\]
+
+**Triple integrals**
+
+\[
+\iiint_E \rho(x,y,z)\,dV=\text{total amount in }E
+\]
+
+\[
+\iiint_E 1\,dV=\text{volume of }E
+\]
+
+\[
+\text{Box: }\int_{a}^{b}\!\int_{c}^{d}\!\int_{p}^{q} f\,dz\,dy\,dx
+\]
+
+\[
+\rho_{\text{avg}}=\frac{1}{V}\iiint_E \rho\,dV
+\]
+
+**Double integrals**
+
+\[
+\text{Rectangle: }\iint_R f\,dA=\int_a^b\!\int_c^d f\,dy\,dx
+\]
+
+\[
+\phantom{\text{Rectangle: }\iint_R f\,dA}=\int_c^d\!\int_a^b f\,dx\,dy
+\]
+
+\[
+\text{Type I: }\int_a^b\!\int_{g_1(x)}^{g_2(x)} f(x,y)\,dy\,dx
+\]
+
+\[
+\text{Type II: }\int_c^d\!\int_{h_1(y)}^{h_2(y)} f(x,y)\,dx\,dy
+\]
+
+\[
+\iint_R \rho(x,y)\,dA=\text{total amount on }R
+\]
+
+\[
+\iint_R 1\,dA=\text{area of }R
+\]
+
+\[
+f_{\text{avg}}=\frac{1}{\text{Area}(R)}\iint_R f(x,y)\,dA
+\]
+
+## Module 4: Differential Equations {- #equations-module-4}
+
+**Equilibrium solutions**
+
+\[
+\frac{dy}{dt}=f(y):\quad \text{equilibria where } f(y)=0
+\]
+
+**Separation of variables**
+
+\[
+\frac{dy}{dt}=g(t)\,h(y)\ \Longrightarrow\ \int\frac{1}{h(y)}\,dy=\int g(t)\,dt
+\]
+
+\[
+\ln|y|=G(t)+C\ \Longrightarrow\ y=Ae^{G(t)}
+\]
+
+**Exponential growth and decay**
+
+\[
+\frac{dP}{dt}=kP\ \Longrightarrow\ P(t)=P_0\,e^{kt}
+\]
+
+\[
+k=\frac{1}{t}\ln\frac{P(t)}{P_0}
+\]
+
+\[
+t_{1/2}=\frac{\ln 2}{|k|}\ \ (k<0),\qquad t_{\text{double}}=\frac{\ln 2}{k}\ \ (k>0)
+\]
+
+**Approach to a level \(M\)**
+
+\[
+\frac{dC}{dt}=k(M-C)\ \Longrightarrow\ C(t)=M+(C_0-M)\,e^{-kt}
+\]
+
+**Logistic growth**
+
+\[
+\frac{dP}{dt}=rP\left(1-\frac{P}{K}\right)
+\]
+
+\[
+\text{Equilibria: } P=0,\ P=K
+\]
+
+\[
+\text{Fastest growth at } P=\frac{K}{2},\quad \left.\frac{dP}{dt}\right|_{\max}=\frac{rK}{4}
+\]
+
+**Logistic growth with harvesting**
+
+\[
+\frac{dP}{dt}=rP\left(1-\frac{P}{K}\right)-H
+\]
+
+**Logs, exponentials and quadratics**
+
+\[
+\ln\!\left(e^{x}\right)=x,\quad e^{\ln x}=x,\quad \ln\!\left(a^{b}\right)=b\ln a
+\]
+
+\[
+ax^2+bx+c=0\ \Longrightarrow\ x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}
+\]
