@@ -23,7 +23,7 @@
 <meta name="author" content="Gaj Sivandran" />
 
 
-<meta name="date" content="2026-11-12" />
+<meta name="date" content="2026-12-28" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -597,7 +597,13 @@
 <li class="chapter" data-level="7.11.11" data-path="differential-equations-modeling-change-over-time.html"><a href="differential-equations-modeling-change-over-time.html#synthesis-and-interpretation"><i class="fa fa-check"></i><b>7.11.11</b> Synthesis and Interpretation</a></li>
 </ul></li>
 </ul></li>
-<li class="chapter" data-level="" data-path="calculus-ii-equation-sheet.html"><a href="calculus-ii-equation-sheet.html"><i class="fa fa-check"></i>Calculus II Equation Sheet</a></li>
+<li class="chapter" data-level="" data-path="calculus-ii-equation-sheet.html"><a href="calculus-ii-equation-sheet.html"><i class="fa fa-check"></i>Calculus II Equation Sheet</a>
+<ul>
+<li class="chapter" data-level="" data-path="calculus-ii-equation-sheet.html"><a href="calculus-ii-equation-sheet.html#equations-module-1"><i class="fa fa-check"></i>Module 1: Accumulation and the Definite Integral</a></li>
+<li class="chapter" data-level="" data-path="calculus-ii-equation-sheet.html"><a href="calculus-ii-equation-sheet.html#equations-module-2"><i class="fa fa-check"></i>Module 2: Techniques of Integration</a></li>
+<li class="chapter" data-level="" data-path="calculus-ii-equation-sheet.html"><a href="calculus-ii-equation-sheet.html#equations-module-3"><i class="fa fa-check"></i>Module 3: Applications of Integration</a></li>
+<li class="chapter" data-level="" data-path="calculus-ii-equation-sheet.html"><a href="calculus-ii-equation-sheet.html#equations-module-4"><i class="fa fa-check"></i>Module 4: Differential Equations</a></li>
+</ul></li>
 <li class="chapter" data-level="" data-path="test1-review-material.html"><a href="test1-review-material.html"><i class="fa fa-check"></i>Test1 Review Material</a>
 <ul>
 <li class="chapter" data-level="" data-path="test1-review-material.html"><a href="test1-review-material.html#test-instructions"><i class="fa fa-check"></i>Test Instructions</a></li>
@@ -1324,361 +1330,220 @@
             <section class="normal" id="section-">
 <div id="calculus-ii-equation-sheet" class="section level1 unnumbered hasAnchor">
 <h1>Calculus II Equation Sheet<a href="calculus-ii-equation-sheet.html#calculus-ii-equation-sheet" class="anchor-section" aria-label="Anchor link to header"></a></h1>
-<p><strong>Riemann Sums and Trapezoidal Rule</strong></p>
-<p><strong>Partition of an Interval</strong></p>
-<p>On the interval <span class="math inline">\([a,b]\)</span> with <span class="math inline">\(n\)</span> equal subintervals,
-<span class="math display">\[
-\Delta x = \frac{b-a}{n},
-\qquad
-x_i = a + i\Delta x,
-\quad i = 0,1,\dots,n.
-\]</span></p>
-<hr />
-<p><strong>General Riemann Sum</strong></p>
-<p>A Riemann sum for <span class="math inline">\(f(x)\)</span> on <span class="math inline">\([a,b]\)</span> is
-<span class="math display">\[
-\int_a^b f(x)\,dx
-\;\approx\;
-\sum_{i=1}^{n} f(x_i^*)\,\Delta x,
-\]</span>
-where <span class="math inline">\(x_i^*\)</span> is a sample point in the <span class="math inline">\(i\)</span>th subinterval.</p>
-<hr />
-<p><strong>Common Choices of Sample Points</strong></p>
-<ul>
-<li><p><strong>Left Riemann Sum</strong>
-<span class="math display">\[
-x_i^* = a + (i-1)\Delta x
-\]</span></p></li>
-<li><p><strong>Right Riemann Sum</strong>
-<span class="math display">\[
-x_i^* = a + i\Delta x
-\]</span></p></li>
-<li><p><strong>Midpoint Riemann Sum</strong>
-<span class="math display">\[
-x_i^* = a + \left(i-\tfrac{1}{2}\right)\Delta x
-\]</span></p></li>
-</ul>
-<hr />
-<p><strong>Trapezoidal Rule</strong></p>
-<p>The trapezoidal rule approximates the integral by connecting function values at adjacent endpoints with straight line segments.</p>
+<p>This is the same set of equations as the QSCI 292 equation sheet you are given on tests, organized by module. For derivative rules, see the equation sheet in the <a href="https://gajsivandran.github.io/Environmental_Calculus/">QSCI 291 textbook</a>.</p>
+<div id="equations-module-1" class="section level2 unnumbered hasAnchor">
+<h2>Module 1: Accumulation and the Definite Integral<a href="calculus-ii-equation-sheet.html#equations-module-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><strong>Riemann sums (<span class="math inline">\(n\)</span> equal intervals on <span class="math inline">\([a,b]\)</span>)</strong></p>
 <p><span class="math display">\[
-\int_a^b f(x)\,dx
-\;\approx\;
-\frac{\Delta x}{2}
-\left[
-f(x_0)
-+ 2f(x_1)
-+ 2f(x_2)
-+ \cdots
-+ 2f(x_{n-1})
-+ f(x_n)
-\right].
+\Delta x=\frac{b-a}{n},\qquad x_i=a+i\,\Delta x
 \]</span></p>
-<hr />
+<p><span class="math display">\[
+L_n=\Delta x\,\big[f(x_0)+f(x_1)+\cdots+f(x_{n-1})\big]
+\]</span></p>
+<p><span class="math display">\[
+R_n=\Delta x\,\big[f(x_1)+f(x_2)+\cdots+f(x_n)\big]
+\]</span></p>
+<p><span class="math display">\[
+M_n=\Delta x\,\big[f(m_1)+f(m_2)+\cdots+f(m_n)\big]
+\]</span></p>
+<p><span class="math display">\[
+m_i=\frac{x_{i-1}+x_i}{2}\quad\text{(midpoint of each interval)}
+\]</span></p>
+<p><strong>Trapezoidal rule</strong></p>
+<p><span class="math display">\[
+T_n=\frac{L_n+R_n}{2}
+\]</span></p>
+<p><span class="math display">\[
+T_n=\frac{\Delta x}{2}\big[f(x_0)+2f(x_1)+\cdots+2f(x_{n-1})+f(x_n)\big]
+\]</span></p>
 <p><strong>Fundamental Theorem of Calculus</strong></p>
-<p><strong>Part I (Accumulation)</strong></p>
-<p>If
-<span class="math display">\[
-F(x) = \int_a^x f(t)\,dt,
-\]</span>
-then
-<span class="math display">\[
-F&#39;(x) = f(x).
-\]</span></p>
-<hr />
-<p><strong>Part II (Evaluation)</strong></p>
-<p>If <span class="math inline">\(F&#39;(x) = f(x)\)</span>, then
-<span class="math display">\[
-\int_a^b f(x)\,dx = F(b) - F(a).
-\]</span></p>
-<hr />
-<p><strong>Properties of Definite Integrals</strong></p>
-<p><strong>Linearity</strong>
-<span class="math display">\[
-\int_a^b [f(x) + g(x)]\,dx
-=
-\int_a^b f(x)\,dx + \int_a^b g(x)\,dx
+<p><span class="math display">\[
+\int_a^b f(x)\,dx=F(b)-F(a),\qquad F&#39;=f
 \]</span></p>
 <p><span class="math display">\[
-\int_a^b c f(x)\,dx
-=
-c \int_a^b f(x)\,dx
+\frac{d}{dx}\int_a^x f(t)\,dt=f(x)
 \]</span></p>
-<hr />
-<p><strong>Additivity</strong>
-<span class="math display">\[
-\int_a^b f(x)\,dx
-=
-\int_a^c f(x)\,dx + \int_c^b f(x)\,dx
-\]</span></p>
-<hr />
-<p><strong>Reversing Limits</strong>
-<span class="math display">\[
-\int_a^b f(x)\,dx = -\int_b^a f(x)\,dx
-\]</span></p>
-<hr />
-<p><strong>Constant Functions</strong>
-<span class="math display">\[
-\int_a^b c\,dx = c(b-a)
-\]</span></p>
-<hr />
-<p><strong>Indefinite Integrals</strong></p>
+<p><strong>Net change</strong></p>
 <p><span class="math display">\[
-\int f(x)\,dx = F(x) + C
-\quad \text{where } F&#39;(x) = f(x).
+\int_a^b r(t)\,dt=R(b)-R(a)
 \]</span></p>
-<hr />
-<p><strong>Basic Antiderivative Rules</strong></p>
-<p><strong>Power Rule</strong> (<span class="math inline">\(n \neq -1\)</span>)
-<span class="math display">\[
-\int x^n\,dx = \frac{x^{n+1}}{n+1} + C
+<p><strong>Properties of definite integrals</strong></p>
+<p><span class="math display">\[
+\int_a^b f\,dx=\int_a^c f\,dx+\int_c^b f\,dx
 \]</span></p>
-<hr />
-<p><strong>Exponential</strong>
-<span class="math display">\[
-\int e^x\,dx = e^x + C
-\]</span>
-<span class="math display">\[
-\int a^x\,dx = \frac{a^x}{\ln a} + C
+<p><span class="math display">\[
+\int_a^b \big[k f(x)\pm g(x)\big]dx=k\!\int_a^b f\,dx\pm\int_a^b g\,dx
 \]</span></p>
-<hr />
-<p><strong>Logarithmic</strong>
-<span class="math display">\[
-\int \frac{1}{x}\,dx = \ln |x| + C
+<p><span class="math display">\[
+\int_a^b k\,dx=k(b-a),\qquad \int_a^a f\,dx=0
 \]</span></p>
-<hr />
-<p><strong>Trigonometric</strong>
-<span class="math display">\[
-\int \sin x\,dx = -\cos x + C
-\]</span>
-<span class="math display">\[
-\int \cos x\,dx = \sin x + C
+<p><strong>Basic antiderivatives</strong></p>
+<p><span class="math display">\[
+\int x^n\,dx=\frac{x^{n+1}}{n+1}+C\quad (n\neq -1)
 \]</span></p>
-<hr />
+<p><span class="math display">\[
+\int \frac{1}{x}\,dx=\ln|x|+C
+\]</span></p>
+<p><span class="math display">\[
+\int e^{x}\,dx=e^{x}+C,\qquad \int e^{kx}\,dx=\frac{1}{k}e^{kx}+C
+\]</span></p>
+<p><span class="math display">\[
+\int \sin x\,dx=-\cos x+C
+\]</span></p>
+<p><span class="math display">\[
+\int \cos x\,dx=\sin x+C
+\]</span></p>
+<p><strong>Useful values</strong></p>
+<p><span class="math display">\[
+e^0=1,\quad \ln 1=0,\quad \ln e=1
+\]</span></p>
+<p><span class="math display">\[
+\sin 0=0,\ \ \sin\tfrac{\pi}{2}=1,\ \ \cos 0=1,\ \ \cos\tfrac{\pi}{2}=0
+\]</span></p>
+</div>
+<div id="equations-module-2" class="section level2 unnumbered hasAnchor">
+<h2>Module 2: Techniques of Integration<a href="calculus-ii-equation-sheet.html#equations-module-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><strong>Substitution</strong></p>
-<p>If <span class="math inline">\(u = g(x)\)</span> and <span class="math inline">\(du = g&#39;(x)\,dx\)</span>, then
-<span class="math display">\[
-\int f(g(x))g&#39;(x)\,dx = \int f(u)\,du
-\]</span></p>
-<hr />
-<p><strong>Integration by Parts</strong></p>
 <p><span class="math display">\[
-\int u\,dv = uv - \int v\,du
+u=g(x),\qquad du=g&#39;(x)\,dx
 \]</span></p>
-<hr />
-<p><strong>Partial Fractions (General Forms)</strong></p>
-<p><strong>Distinct Linear Factors</strong>
-<span class="math display">\[
-\frac{A}{x-a} + \frac{B}{x-b}
-\]</span></p>
-<hr />
-<p><strong>Repeated Linear Factors</strong>
-<span class="math display">\[
-\frac{A_1}{x-a}
-+ \frac{A_2}{(x-a)^2}
-+ \cdots
-+ \frac{A_n}{(x-a)^n}
-\]</span></p>
-<hr />
-<p><strong>Irreducible Quadratic Factors</strong>
-<span class="math display">\[
-\frac{Ax + B}{x^2 + px + q}
-\]</span></p>
-<hr />
-<p><strong>Repeated Irreducible Quadratics</strong>
-<span class="math display">\[
-\frac{A_1x + B_1}{x^2 + px + q}
-+
-\frac{A_2x + B_2}{(x^2 + px + q)^2}
-+ \cdots
-\]</span></p>
-<hr />
-<p><strong>Basic Derivative Rules</strong></p>
-<table>
-<colgroup>
-<col width="12%" />
-<col width="40%" />
-<col width="46%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th align="center">Rule</th>
-<th align="center">Function Form</th>
-<th align="center">Derivative Form</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="center">Constant</td>
-<td align="center"><span class="math inline">\(c\)</span></td>
-<td align="center"><span class="math inline">\(0\)</span></td>
-</tr>
-<tr class="even">
-<td align="center">Power</td>
-<td align="center"><span class="math inline">\(x^n\)</span></td>
-<td align="center"><span class="math inline">\(n x^{n-1}\)</span></td>
-</tr>
-<tr class="odd">
-<td align="center">Constant Multiple</td>
-<td align="center"><span class="math inline">\(c \cdot f(x)\)</span></td>
-<td align="center"><span class="math inline">\(c \cdot f&#39;(x)\)</span></td>
-</tr>
-<tr class="even">
-<td align="center">Sum</td>
-<td align="center"><span class="math inline">\(f(x) + g(x)\)</span></td>
-<td align="center"><span class="math inline">\(f&#39;(x) + g&#39;(x)\)</span></td>
-</tr>
-<tr class="odd">
-<td align="center">Difference</td>
-<td align="center"><span class="math inline">\(f(x) - g(x)\)</span></td>
-<td align="center"><span class="math inline">\(f&#39;(x) - g&#39;(x)\)</span></td>
-</tr>
-<tr class="even">
-<td align="center">Product</td>
-<td align="center"><span class="math inline">\(f(x)g(x)\)</span></td>
-<td align="center"><span class="math inline">\(f&#39;(x)g(x) + f(x)g&#39;(x)\)</span></td>
-</tr>
-<tr class="odd">
-<td align="center">Quotient</td>
-<td align="center"><span class="math inline">\(\dfrac{f(x)}{g(x)}\)</span></td>
-<td align="center"><span class="math inline">\(\dfrac{f&#39;(x)g(x) - f(x)g&#39;(x)}{g(x)^2}\)</span></td>
-</tr>
-<tr class="even">
-<td align="center">Chain</td>
-<td align="center"><span class="math inline">\(f(g(x))\)</span></td>
-<td align="center"><span class="math inline">\(f&#39;(g(x)) \cdot g&#39;(x)\)</span></td>
-</tr>
-<tr class="odd">
-<td align="center">Inverse</td>
-<td align="center"><span class="math inline">\(f^{-1}(x)\)</span></td>
-<td align="center"><span class="math inline">\(\dfrac{1}{f&#39;(f^{-1}(x))}\)</span></td>
-</tr>
-</tbody>
-</table>
-<hr />
-<p><strong>Trigonometric Derivatives</strong></p>
-<table>
-<thead>
-<tr class="header">
-<th align="center">Function</th>
-<th align="center">Derivative</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="center"><span class="math inline">\(\sin x\)</span></td>
-<td align="center"><span class="math inline">\(\cos x\)</span></td>
-</tr>
-<tr class="even">
-<td align="center"><span class="math inline">\(\cos x\)</span></td>
-<td align="center"><span class="math inline">\(-\sin x\)</span></td>
-</tr>
-<tr class="odd">
-<td align="center"><span class="math inline">\(\tan x\)</span></td>
-<td align="center"><span class="math inline">\(\sec^2 x\)</span></td>
-</tr>
-<tr class="even">
-<td align="center"><span class="math inline">\(\sec x\)</span></td>
-<td align="center"><span class="math inline">\(\sec x \tan x\)</span></td>
-</tr>
-<tr class="odd">
-<td align="center"><span class="math inline">\(\csc x\)</span></td>
-<td align="center"><span class="math inline">\(-\csc x \cot x\)</span></td>
-</tr>
-<tr class="even">
-<td align="center"><span class="math inline">\(\cot x\)</span></td>
-<td align="center"><span class="math inline">\(-\csc^2 x\)</span></td>
-</tr>
-</tbody>
-</table>
-<hr />
-<p><strong>Exponential &amp; Logarithmic Derivatives</strong></p>
-<table>
-<thead>
-<tr class="header">
-<th align="center">Function</th>
-<th align="center">Derivative</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="center"><span class="math inline">\(a^x\)</span></td>
-<td align="center"><span class="math inline">\(a^x \ln(a)\)</span></td>
-</tr>
-<tr class="even">
-<td align="center"><span class="math inline">\(e^x\)</span></td>
-<td align="center"><span class="math inline">\(e^x\)</span></td>
-</tr>
-<tr class="odd">
-<td align="center"><span class="math inline">\(a^{g(x)}\)</span></td>
-<td align="center"><span class="math inline">\(g&#39;(x)\, a^{g(x)} \ln(a)\)</span></td>
-</tr>
-<tr class="even">
-<td align="center"><span class="math inline">\(e^{g(x)}\)</span></td>
-<td align="center"><span class="math inline">\(g&#39;(x)\, e^{g(x)}\)</span></td>
-</tr>
-<tr class="odd">
-<td align="center"><span class="math inline">\(\log_a(x)\)</span></td>
-<td align="center"><span class="math inline">\(\dfrac{1}{x \ln(a)}\)</span></td>
-</tr>
-<tr class="even">
-<td align="center"><span class="math inline">\(\ln(x)\)</span></td>
-<td align="center"><span class="math inline">\(\dfrac{1}{x}\)</span></td>
-</tr>
-<tr class="odd">
-<td align="center"><span class="math inline">\(\log_a(g(x))\)</span></td>
-<td align="center"><span class="math inline">\(\dfrac{g&#39;(x)}{g(x)\ln(a)}\)</span></td>
-</tr>
-<tr class="even">
-<td align="center"><span class="math inline">\(\ln(g(x))\)</span></td>
-<td align="center"><span class="math inline">\(\dfrac{g&#39;(x)}{g(x)}\)</span></td>
-</tr>
-</tbody>
-</table>
-<hr />
-<p><strong>Average Rate of Change</strong></p>
 <p><span class="math display">\[
-  AV_{[a,b]} = \frac{f(b) - f(a)}{b-a}
-  \]</span></p>
-<p><strong>Limit Definition of a Derivative</strong></p>
+\int f\big(g(x)\big)\,g&#39;(x)\,dx=\int f(u)\,du
+\]</span></p>
 <p><span class="math display">\[
-  f&#39;(a) = \lim_{h \to 0} \frac{f(a+h) - f(a)}{h}
-  \]</span></p>
-<hr />
-<p><strong>General Functions &amp; Forms</strong></p>
-<ul>
-<li><p><strong>Linear Forms:</strong><br />
-General: <span class="math inline">\(f(x) = ax+b\)</span>,<br />
-Point-slope: <span class="math inline">\(y-y_1 = m(x-x_1)\)</span>,<br />
-Slope-intercept: <span class="math inline">\(y=mx+b\)</span></p></li>
-<li><p><strong>Quadratic Forms:</strong><br />
-General: <span class="math inline">\(ax^2+bx+c\)</span>,<br />
-Vertex: <span class="math inline">\(a(x-h)^2+k\)</span>,<br />
-Roots: <span class="math inline">\(\dfrac{-b \pm \sqrt{b^2-4ac}}{2a}\)</span></p></li>
-<li><p><strong>Polynomial (nth-order):</strong><br />
-<span class="math inline">\(f(x) = a_nx^n + \dots + a_1x + a_0\)</span></p></li>
-<li><p><strong>Transformations:</strong><br />
-<span class="math inline">\(g(x) = a f(x-b) + c\)</span></p></li>
-<li><p><strong>Sinusoid:</strong><br />
-<span class="math inline">\(f(x) = a \sin(kx+b)+c,\ \ T=\dfrac{2\pi}{k}\)</span></p></li>
-</ul>
-<hr />
-<p><strong>Applications</strong></p>
-<ul>
-<li><strong>Slope of tangent line:</strong> <span class="math inline">\(m = f&#39;(a)\)</span><br />
-</li>
-<li><strong>Tangent line equation:</strong> <span class="math inline">\(y = f&#39;(a)(x-a)+f(a)\)</span><br />
-</li>
-<li><strong>Linear approximation:</strong> <span class="math inline">\(L(x)=f(a)+f&#39;(a)(x-a)\)</span><br />
-</li>
-<li><strong>Related rates:</strong> <span class="math inline">\(\dfrac{dy}{dt} = \dfrac{dy}{dx}\cdot\dfrac{dx}{dt}\)</span><br />
-</li>
-<li><strong>Concavity:</strong> <span class="math inline">\(f&#39;&#39;&gt;0 \Rightarrow\)</span> concave up, <span class="math inline">\(f&#39;&#39;&lt;0 \Rightarrow\)</span> concave down<br />
-</li>
-<li><strong>Extrema:</strong> solve <span class="math inline">\(f&#39;(x)=0\)</span>, check sign of <span class="math inline">\(f&#39;\)</span> or use <span class="math inline">\(f&#39;&#39;\)</span></li>
-</ul>
-<hr />
+\int_a^b f\big(g(x)\big)\,g&#39;(x)\,dx=\int_{g(a)}^{g(b)} f(u)\,du
+\]</span></p>
+<p><strong>Integration by parts</strong></p>
+<p><span class="math display">\[
+\int u\,dv=uv-\int v\,du
+\]</span></p>
+<p><span class="math display">\[
+\int_a^b u\,dv=\big[uv\big]_a^b-\int_a^b v\,du
+\]</span></p>
+<p><strong>Partial fractions (distinct linear factors)</strong></p>
+<p><span class="math display">\[
+\frac{px+q}{(x-a)(x-b)}=\frac{A}{x-a}+\frac{B}{x-b}
+\]</span></p>
+<p><span class="math display">\[
+px+q=A(x-b)+B(x-a)
+\]</span></p>
+<p><span class="math display">\[
+\int \frac{A}{x-a}\,dx=A\ln|x-a|+C
+\]</span></p>
+<p><strong>Algebra</strong></p>
+<p><span class="math display">\[
+x^2-a^2=(x-a)(x+a)
+\]</span></p>
+<p><span class="math display">\[
+\ln a-\ln b=\ln\frac{a}{b},\qquad \ln a+\ln b=\ln(ab)
+\]</span></p>
+<p><span class="math display">\[
+x^{-1/2}=\frac{1}{\sqrt{x}},\qquad \int x^{-1/2}\,dx=2\sqrt{x}+C
+\]</span></p>
+</div>
+<div id="equations-module-3" class="section level2 unnumbered hasAnchor">
+<h2>Module 3: Applications of Integration<a href="calculus-ii-equation-sheet.html#equations-module-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><strong>Net and total change</strong></p>
+<p><span class="math display">\[
+\text{Net change}=\int_a^b q(t)\,dt
+\]</span></p>
+<p><span class="math display">\[
+\text{Total change}=\int_a^b |q(t)|\,dt
+\]</span></p>
+<p><strong>Average value</strong></p>
+<p><span class="math display">\[
+f_{\text{avg}}=\frac{1}{b-a}\int_a^b f(x)\,dx
+\]</span></p>
+<p><strong>Area between curves (<span class="math inline">\(f\ge g\)</span> on <span class="math inline">\([a,b]\)</span>)</strong></p>
+<p><span class="math display">\[
+A=\int_a^b \big[f(x)-g(x)\big]\,dx\quad\text{(top} - \text{bottom)}
+\]</span></p>
+<p><strong>Triple integrals</strong></p>
+<p><span class="math display">\[
+\iiint_E \rho(x,y,z)\,dV=\text{total amount in }E
+\]</span></p>
+<p><span class="math display">\[
+\iiint_E 1\,dV=\text{volume of }E
+\]</span></p>
+<p><span class="math display">\[
+\text{Box: }\int_{a}^{b}\!\int_{c}^{d}\!\int_{p}^{q} f\,dz\,dy\,dx
+\]</span></p>
+<p><span class="math display">\[
+\rho_{\text{avg}}=\frac{1}{V}\iiint_E \rho\,dV
+\]</span></p>
+<p><strong>Double integrals</strong></p>
+<p><span class="math display">\[
+\text{Rectangle: }\iint_R f\,dA=\int_a^b\!\int_c^d f\,dy\,dx
+\]</span></p>
+<p><span class="math display">\[
+\phantom{\text{Rectangle: }\iint_R f\,dA}=\int_c^d\!\int_a^b f\,dx\,dy
+\]</span></p>
+<p><span class="math display">\[
+\text{Type I: }\int_a^b\!\int_{g_1(x)}^{g_2(x)} f(x,y)\,dy\,dx
+\]</span></p>
+<p><span class="math display">\[
+\text{Type II: }\int_c^d\!\int_{h_1(y)}^{h_2(y)} f(x,y)\,dx\,dy
+\]</span></p>
+<p><span class="math display">\[
+\iint_R \rho(x,y)\,dA=\text{total amount on }R
+\]</span></p>
+<p><span class="math display">\[
+\iint_R 1\,dA=\text{area of }R
+\]</span></p>
+<p><span class="math display">\[
+f_{\text{avg}}=\frac{1}{\text{Area}(R)}\iint_R f(x,y)\,dA
+\]</span></p>
+</div>
+<div id="equations-module-4" class="section level2 unnumbered hasAnchor">
+<h2>Module 4: Differential Equations<a href="calculus-ii-equation-sheet.html#equations-module-4" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><strong>Equilibrium solutions</strong></p>
+<p><span class="math display">\[
+\frac{dy}{dt}=f(y):\quad \text{equilibria where } f(y)=0
+\]</span></p>
+<p><strong>Separation of variables</strong></p>
+<p><span class="math display">\[
+\frac{dy}{dt}=g(t)\,h(y)\ \Longrightarrow\ \int\frac{1}{h(y)}\,dy=\int g(t)\,dt
+\]</span></p>
+<p><span class="math display">\[
+\ln|y|=G(t)+C\ \Longrightarrow\ y=Ae^{G(t)}
+\]</span></p>
+<p><strong>Exponential growth and decay</strong></p>
+<p><span class="math display">\[
+\frac{dP}{dt}=kP\ \Longrightarrow\ P(t)=P_0\,e^{kt}
+\]</span></p>
+<p><span class="math display">\[
+k=\frac{1}{t}\ln\frac{P(t)}{P_0}
+\]</span></p>
+<p><span class="math display">\[
+t_{1/2}=\frac{\ln 2}{|k|}\ \ (k&lt;0),\qquad t_{\text{double}}=\frac{\ln 2}{k}\ \ (k&gt;0)
+\]</span></p>
+<p><strong>Approach to a level <span class="math inline">\(M\)</span></strong></p>
+<p><span class="math display">\[
+\frac{dC}{dt}=k(M-C)\ \Longrightarrow\ C(t)=M+(C_0-M)\,e^{-kt}
+\]</span></p>
+<p><strong>Logistic growth</strong></p>
+<p><span class="math display">\[
+\frac{dP}{dt}=rP\left(1-\frac{P}{K}\right)
+\]</span></p>
+<p><span class="math display">\[
+\text{Equilibria: } P=0,\ P=K
+\]</span></p>
+<p><span class="math display">\[
+\text{Fastest growth at } P=\frac{K}{2},\quad \left.\frac{dP}{dt}\right|_{\max}=\frac{rK}{4}
+\]</span></p>
+<p><strong>Logistic growth with harvesting</strong></p>
+<p><span class="math display">\[
+\frac{dP}{dt}=rP\left(1-\frac{P}{K}\right)-H
+\]</span></p>
+<p><strong>Logs, exponentials and quadratics</strong></p>
+<p><span class="math display">\[
+\ln\!\left(e^{x}\right)=x,\quad e^{\ln x}=x,\quad \ln\!\left(a^{b}\right)=b\ln a
+\]</span></p>
+<p><span class="math display">\[
+ax^2+bx+c=0\ \Longrightarrow\ x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}
+\]</span></p>
 
+</div>
 </div>
             </section>
 
